@@ -18,7 +18,7 @@ import { getIngredientThumbnail } from '../../data/ingredientImages';
 import { useApp } from '../../context/AppContext';
 
 export function RecipeDetailModal({ recipe, onClose }) {
-  const { user, logMeal } = useApp();
+  const { logMeal } = useApp();
   const [servings, setServings] = useState(recipe.servings || 1);
   const [mealType, setMealType] = useState(recipe.category || 'lunch');
   const [checkedIngredients, setCheckedIngredients] = useState({});

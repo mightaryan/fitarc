@@ -27,7 +27,7 @@ function detectIsAppInstalled() {
   }
 }
 
-export function usePwaInstall() {
+function usePwaInstall() {
   const [deferredPrompt, setDeferredPrompt] = useState(() =>
     typeof window !== 'undefined' ? window.__fitarcInstallPrompt || null : null
   );

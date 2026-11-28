@@ -67,8 +67,6 @@ export function HomeSection() {
     setIsMealScannerOpen,
     setIsPlanModalOpen,
     setIsCustomPlanModalOpen,
-    isAuthModalOpen,
-    setIsAuthModalOpen,
     openAuthModal,
     openPlanUpgradeModal,
     hasPaidPlan,

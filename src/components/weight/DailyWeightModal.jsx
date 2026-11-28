@@ -9,7 +9,7 @@ import {
 import { useApp } from '../../context/AppContext';
 
 export function DailyWeightModal({ isOpen, onClose }) {
-  const { user, weightHistory, logDailyWeight, snoozeWeightReminder, snoozeUntil } = useApp();
+  const { user, weightHistory, logDailyWeight, snoozeWeightReminder } = useApp();
   const safeCurrentWeight = Number(user?.currentWeight) || 75;
   const safeTargetWeight = Number(user?.targetWeight) || safeCurrentWeight;
   const [weight, setWeight] = useState(safeCurrentWeight);

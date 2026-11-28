@@ -396,6 +396,20 @@ export function AiAndCustomPlanModal({ isOpen, onClose }) {
                 </div>
                 <div>
                   <label className="text-[10px] font-bold uppercase text-slate-400 block mb-1">
+                    Difficulty Level
+                  </label>
+                  <select
+                    value={aiLevel}
+                    onChange={(e) => setAiLevel(e.target.value)}
+                    className="w-full px-3 py-2.5 rounded-xl glass-input text-white"
+                  >
+                    <option className="bg-obsidian-900" value="Beginner">Beginner (Low-Impact Friendly)</option>
+                    <option className="bg-obsidian-900" value="Intermediate">Intermediate</option>
+                    <option className="bg-obsidian-900" value="Advanced">Advanced</option>
+                  </select>
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="text-[10px] font-bold uppercase text-slate-400 block mb-1">
                     Custom Prompt Focus (Optional)
                   </label>
                   <input

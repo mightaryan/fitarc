@@ -24,8 +24,8 @@ import { HIIT_CARDIO_EXERCISES } from '../../data/hiitAndLeapWorkouts';
 import { GlassCard } from '../common/GlassCard';
 import { mergeManagedCatalog } from '../../utils/adminCatalogHelpers';
 import { useApp } from '../../context/AppContext';
+import { WorkoutDetailModal } from './WorkoutDetailModal';
 
-const WorkoutDetailModal = lazy(() => import('./WorkoutDetailModal'));
 const HomeWorkoutHub = lazy(() => import('./HomeWorkoutHub').then((m) => ({ default: m.HomeWorkoutHub })));
 const YogaSanctuaryHub = lazy(() => import('./YogaSanctuaryHub').then((m) => ({ default: m.YogaSanctuaryHub })));
 const CalisthenicsHub = lazy(() => import('./CalisthenicsHub').then((m) => ({ default: m.CalisthenicsHub })));
@@ -66,7 +66,6 @@ export function FitnessSection() {
     setIsWeightModalOpen,
     setIsPlanModalOpen,
     setIsCustomPlanModalOpen,
-    hasPaidPlan,
     advancedUnlocked,
     openPlanUpgradeModal,
     t,
@@ -757,17 +756,15 @@ export function FitnessSection() {
       )}
 
       {/* Exercise Detail Guide Modal */}
-      <Suspense fallback={null}>
-        {(selectedExercise || selectedExerciseForModal) && (
-          <WorkoutDetailModal
-            exercise={selectedExercise || selectedExerciseForModal}
-            onClose={() => {
-              setSelectedExercise(null);
-              setSelectedExerciseForModal?.(null);
-            }}
-          />
-        )}
-      </Suspense>
+      {(selectedExercise || selectedExerciseForModal) && (
+        <WorkoutDetailModal
+          exercise={selectedExercise || selectedExerciseForModal}
+          onClose={() => {
+            setSelectedExercise(null);
+            setSelectedExerciseForModal?.(null);
+          }}
+        />
+      )}
     </div>
   );
 }

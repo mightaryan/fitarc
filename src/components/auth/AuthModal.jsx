@@ -1214,7 +1214,7 @@ export function AuthModal({ isOpen, onClose }) {
                           />
                         </div>
                       ) : (
-                        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                           <select
                             value={pastEntryMealType}
                             onChange={(e) => setPastEntryMealType(e.target.value)}
@@ -1256,6 +1256,14 @@ export function AuthModal({ isOpen, onClose }) {
                             value={pastEntrySugar}
                             onChange={(e) => setPastEntrySugar(e.target.value)}
                             placeholder="Sugar g"
+                            className="glass-input px-3 py-2 text-xs text-white rounded-xl"
+                          />
+                          <input
+                            type="number"
+                            min="0"
+                            value={pastEntryFats}
+                            onChange={(e) => setPastEntryFats(e.target.value)}
+                            placeholder="Fats g"
                             className="glass-input px-3 py-2 text-xs text-white rounded-xl"
                           />
                         </div>

@@ -33,7 +33,6 @@ export function FoodSection() {
     sugarLimitGrams,
     logMeal,
     deleteMeal,
-    isMealScannerOpen,
     setIsMealScannerOpen,
     customFoods,
     disabledFoodIds,

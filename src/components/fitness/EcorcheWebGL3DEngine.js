@@ -718,7 +718,6 @@ class EcorcheWebGLStudio {
     this.drawMesh(this.meshes.shorts, buildBoneMatrix(pose3D.rHip, rCuff, 0.074, 0.072, [0, 0, 1], 0.045, 0.01), vp, 1.0, 0, 0.0, pulse);
 
     // 5. Continuous Cervical Neck & Anchored Sculpted 3D Head (ZERO floating orb gap!)
-    const torsoUp = normalize3(sub3(pose3D.chest, pose3D.hips));
     const headBasePos = [lerp(pose3D.neck[0], pose3D.head[0], 0.48), lerp(pose3D.neck[1], pose3D.head[1], 0.48), lerp(pose3D.neck[2], pose3D.head[2], 0.48)];
     // Neck cylinder extends continuously from chest inside collar up into cranium skull base
     this.drawMesh(this.meshes.armForearm, buildBoneMatrix(pose3D.chest, headBasePos, 0.056, 0.054, [0, 0, 1], 0.04, 0.025), vp, 0.0, 0, 0.0, pulse);
