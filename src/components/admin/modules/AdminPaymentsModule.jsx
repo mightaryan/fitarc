@@ -1,36 +1,76 @@
 import React, { useState } from 'react';
-import { DollarSign, Award, Trash2 } from 'lucide-react';
+import { DollarSign, Award, Trash2, KeyRound } from 'lucide-react';
 import { useApp } from '../../../context/AppContext';
 
-export function AdminPaymentsModule({ onFlash }) {
+export function AdminPaymentsModule({ onFlash, onNavigateModule }) {
   const {
     profilesVault,
     siteSettings,
     paymentTransactions,
+    publicIntegrations,
     adminUpdateSiteSettings,
     adminUpdateTransactionStatus,
     adminRecordManualPayment,
     adminDeleteTransaction,
   } = useApp();
 
+  const [ledgerFilter, setLedgerFilter] = useState('All');
+
   const usersList = Object.entries(profilesVault || {}).map(([id, e]) => ({ id, ...e.profile }));
 
   const [manualPayForm, setManualPayForm] = useState({
-    userId: usersList[0]?.id || 'user_alex',
-    itemName: 'Manual Gold Elite Upgrade',
-    tierGranted: 'Gold Elite Pro',
-    amountINR: '2499',
+    userId: usersList[0]?.id || '',
+    itemName: 'All-Access Yearly Pass (₹249/yr)',
+    tierGranted: 'All-Access Pro',
+    amountINR: '249',
     method: 'Admin Direct Grant',
   });
+
+  const payMeta = publicIntegrations?.payments || {};
+  const filteredTransactions = (paymentTransactions || []).filter(
+    (trx) => ledgerFilter === 'All' || trx.status === ledgerFilter
+  );
 
   return (
     <div className="space-y-5">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div className="p-4 rounded-2xl bg-obsidian-900 border border-amber-500/25 space-y-3">
-          <h3 className="text-sm font-extrabold text-white flex items-center gap-2">
-            <DollarSign className="w-4 h-4 text-amber-400" />
-            Payment Gateway &amp; Promo Settings
-          </h3>
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="text-sm font-extrabold text-white flex items-center gap-2">
+              <DollarSign className="w-4 h-4 text-amber-400" />
+              Payment Gateway &amp; Promo Settings
+            </h3>
+            {onNavigateModule && (
+              <button
+                type="button"
+                onClick={() => onNavigateModule('integrations')}
+                className="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/30 text-[10px] font-bold text-amber-300 hover:bg-amber-500/25 flex items-center gap-1"
+              >
+                <KeyRound className="w-3 h-3" />
+                Manage API Keys
+              </button>
+            )}
+          </div>
+          <div className="flex flex-wrap gap-1.5 text-[10px] font-bold">
+            {[
+              ['razorpay', 'Razorpay'],
+              ['stripe', 'Stripe'],
+              ['cashfree', 'Cashfree'],
+              ['phonepe', 'PhonePe'],
+              ['upiDirect', 'UPI Direct'],
+            ].map(([key, label]) => (
+              <span
+                key={key}
+                className={`px-2 py-0.5 rounded-full border ${
+                  payMeta?.[key]?.enabled
+                    ? 'bg-emerald-500/15 border-emerald-500/35 text-emerald-300'
+                    : 'bg-white/5 border-white/10 text-slate-400'
+                }`}
+              >
+                {label}: {payMeta?.[key]?.enabled ? 'ON' : 'OFF'}
+              </span>
+            ))}
+          </div>
           <div className="grid grid-cols-2 gap-3 text-xs">
             <div>
               <label className="text-[10px] text-slate-400 uppercase block mb-1">Provider</label>
@@ -125,8 +165,7 @@ export function AdminPaymentsModule({ onFlash }) {
               onChange={(e) => setManualPayForm({ ...manualPayForm, tierGranted: e.target.value })}
               className="px-3 py-2 rounded-xl glass-input text-amber-300"
             >
-              <option className="bg-obsidian-900" value="Pro Athlete">Pro Athlete</option>
-              <option className="bg-obsidian-900" value="Gold Elite Pro">Gold Elite Pro</option>
+              <option className="bg-obsidian-900" value="All-Access Pro">All-Access Pro (₹249/yr)</option>
             </select>
           </div>
           <button type="submit" className="gold-btn px-4 py-2 rounded-xl text-xs font-black">
@@ -136,8 +175,35 @@ export function AdminPaymentsModule({ onFlash }) {
       </div>
 
       {/* Invoice Ledger */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="text-xs font-extrabold text-white">
+          Invoice &amp; Verification Ledger ({filteredTransactions.length})
+        </span>
+        <div className="flex gap-1.5">
+          {['All', 'Pending', 'Completed', 'Refunded'].map((statusTab) => (
+            <button
+              key={statusTab}
+              type="button"
+              onClick={() => setLedgerFilter(statusTab)}
+              className={`px-3 py-1 rounded-xl text-[11px] font-bold border transition ${
+                ledgerFilter === statusTab
+                  ? 'bg-amber-500 text-black border-amber-400'
+                  : 'bg-obsidian-900 text-slate-300 border-white/10 hover:text-white'
+              }`}
+            >
+              {statusTab}
+            </button>
+          ))}
+        </div>
+      </div>
+
       <div className="space-y-2.5">
-        {(paymentTransactions || []).map((trx) => (
+        {filteredTransactions.length === 0 ? (
+          <div className="p-5 rounded-2xl bg-obsidian-900 border border-white/10 text-xs text-slate-400 text-center">
+            No {ledgerFilter === 'All' ? '' : ledgerFilter.toLowerCase()} transactions recorded yet.
+          </div>
+        ) : (
+          filteredTransactions.map((trx) => (
           <div
             key={trx.id}
             className="p-4 rounded-2xl bg-obsidian-900 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
@@ -204,7 +270,7 @@ export function AdminPaymentsModule({ onFlash }) {
               </button>
             </div>
           </div>
-        ))}
+        )))}
       </div>
     </div>
   );

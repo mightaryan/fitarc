@@ -158,8 +158,8 @@ export function createSeededVault() {
         dailyWaterTargetLiters: 3.0,
         isLoggedIn: true,
         hasPaidPlan: true,
-        planBillingCycle: 'monthly',
-        memberTier: 'Gold Elite Pro',
+        planBillingCycle: 'yearly',
+        memberTier: 'All-Access Pro',
         loginMethod: 'phone',
         specialty: 'Vinyasa Yoga & Mobility Flow',
         activePlan: {
@@ -222,8 +222,8 @@ export function createSeededVault() {
         dailyWaterTargetLiters: 4.5,
         isLoggedIn: true,
         hasPaidPlan: true,
-        planBillingCycle: 'monthly',
-        memberTier: 'Gold Elite Pro',
+        planBillingCycle: 'yearly',
+        memberTier: 'All-Access Pro',
         loginMethod: 'email',
         specialty: 'Hypertrophy & Strength',
         activePlan: {
@@ -283,7 +283,7 @@ export function createSeededVault() {
         dailyWorkoutTargetMin: 55,
         dailyWaterTargetLiters: 3.5,
         isLoggedIn: true,
-        memberTier: 'Pro Athlete',
+        memberTier: 'All-Access Pro',
         loginMethod: 'email',
         specialty: 'Planche & Human Flag Mastery',
         activePlan: {
@@ -341,8 +341,8 @@ export function createSeededVault() {
         dailyWaterTargetLiters: 3.2,
         isLoggedIn: true,
         hasPaidPlan: true,
-        planBillingCycle: 'monthly',
-        memberTier: 'Gold Elite Pro',
+        planBillingCycle: 'yearly',
+        memberTier: 'All-Access Pro',
         loginMethod: 'phone',
         specialty: 'Glutes Lift & Pilates Core',
         activePlan: {
@@ -397,7 +397,7 @@ export function createSeededVault() {
         dailyWorkoutTargetMin: 45,
         dailyWaterTargetLiters: 4.0,
         isLoggedIn: true,
-        memberTier: 'Pro Athlete',
+        memberTier: 'All-Access Pro',
         loginMethod: 'phone',
         specialty: '400-600 kcal Extreme HIIT Shred',
         activePlan: {
@@ -508,7 +508,7 @@ export function createSeededVault() {
         dailyWorkoutTargetMin: 55,
         dailyWaterTargetLiters: 4.0,
         isLoggedIn: true,
-        memberTier: 'Pro Athlete',
+        memberTier: 'All-Access Pro',
         loginMethod: 'email',
         specialty: 'Powerbuilding & Cut',
         activePlan: {
@@ -562,8 +562,8 @@ export function createSeededVault() {
         dailyWaterTargetLiters: 3.4,
         isLoggedIn: true,
         hasPaidPlan: true,
-        planBillingCycle: 'monthly',
-        memberTier: 'Gold Elite Pro',
+        planBillingCycle: 'yearly',
+        memberTier: 'All-Access Pro',
         loginMethod: 'email',
         specialty: 'Pilates Core & Endurance',
         activePlan: {
@@ -618,8 +618,8 @@ export function createSeededVault() {
         dailyWaterTargetLiters: 4.0,
         isLoggedIn: true,
         hasPaidPlan: true,
-        planBillingCycle: 'monthly',
-        memberTier: 'Gold Elite Pro',
+        planBillingCycle: 'yearly',
+        memberTier: 'All-Access Pro',
         loginMethod: 'email',
         specialty: 'Hybrid Strength & Conditioning',
         activePlan: {
@@ -673,7 +673,7 @@ export function createSeededVault() {
         dailyWorkoutTargetMin: 35,
         dailyWaterTargetLiters: 3.0,
         isLoggedIn: true,
-        memberTier: 'Pro Athlete',
+        memberTier: 'All-Access Pro',
         loginMethod: 'email',
         specialty: 'Home Sculpt & Low-Impact HIIT',
         activePlan: {
@@ -726,7 +726,7 @@ export function createSeededVault() {
         dailyWorkoutTargetMin: 45,
         dailyWaterTargetLiters: 3.6,
         isLoggedIn: true,
-        memberTier: 'Pro Athlete',
+        memberTier: 'All-Access Pro',
         loginMethod: 'phone',
         specialty: 'Calisthenics & Clean Paneer Fuel',
         activePlan: {

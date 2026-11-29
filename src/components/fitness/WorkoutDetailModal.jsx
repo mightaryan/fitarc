@@ -153,17 +153,17 @@ export function WorkoutDetailModal({ exercise, onClose }) {
                 </div>
                 <h3 className="text-lg font-black text-white">Advanced Workout Locked</h3>
                 <p className="text-xs text-slate-300 max-w-md mx-auto leading-relaxed">
-                  You are currently on the Free plan. Switch from Free to a Paid plan (starting at ₹99/mo or yearly pass) to unlock all Advanced workouts and programs.
+                  You are currently in Free Mode. Switch to our single All-Access Yearly Plan (₹249/yr) to unlock all Advanced workouts and programs.
                 </p>
                 <button
                   type="button"
                   onClick={() => {
                     onClose();
-                    openPlanUpgradeModal(`Switch to Paid Plan to unlock "${exercise.name}"`);
+                    openPlanUpgradeModal(`Switch to ₹249/yr All-Access Plan to unlock "${exercise.name}"`);
                   }}
                   className="gold-btn px-6 py-2.5 rounded-xl text-xs font-black shadow-gold-glow-sm"
                 >
-                  Switch Free → Paid Plan (From ₹99)
+                  Unlock All Features · ₹249/yr
                 </button>
               </div>
             ) : (

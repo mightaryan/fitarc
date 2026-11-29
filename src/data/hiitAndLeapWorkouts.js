@@ -690,7 +690,18 @@ export function generateAiExercise({
   };
 }
 
+const WEEKLY_TRAINING_INDICES = {
+  1: [0],
+  2: [0, 3],
+  3: [0, 2, 4],
+  4: [0, 1, 3, 4],
+  5: [0, 1, 2, 4, 5],
+  6: [0, 1, 2, 3, 4, 5],
+  7: [0, 1, 2, 3, 4, 5, 6],
+};
+
 export function generateCustomUserPlan({
+  id = '',
   planName = '',
   goal = 'fat_loss',
   exerciseTypes = ['hiit_cardio', 'abs', 'yoga_mobility'],
@@ -699,7 +710,20 @@ export function generateCustomUserPlan({
   daysPerWeek = 5,
   userWeightKg = 75,
 }) {
-  const safeTypes = Array.isArray(exerciseTypes) && exerciseTypes.length > 0 ? exerciseTypes : ['hiit_cardio', 'full_body'];
+  const canonicalOrder = BODY_PART_SETS.map((b) => b.id);
+  const rawTypes = Array.isArray(exerciseTypes)
+    ? [...new Set(exerciseTypes.filter((t) => canonicalOrder.includes(t)))]
+    : [];
+  const safeTypes =
+    rawTypes.length > 0
+      ? rawTypes.sort((a, b) => canonicalOrder.indexOf(a) - canonicalOrder.indexOf(b))
+      : ['hiit_cardio', 'full_body'];
+
+  const safeDaysPerWeek = Math.max(1, Math.min(7, Math.round(Number(daysPerWeek) || 5)));
+  const safeDurationDays = Math.max(7, Math.min(365, Math.round(Number(durationDays) || 30)));
+  const safeDailyMinutes = Math.max(10, Math.min(120, Math.round(Number(dailyMinutes) || 30)));
+  const safeWeightKg = Math.max(25, Math.min(280, Number(userWeightKg) || 75));
+
   const goalLabels = {
     fat_loss: { title: 'Fat Loss', deficit: 450, sugar: 20, proteinPerKg: 1.8 },
     muscle_gain: { title: 'Strength & Tone', deficit: -200, sugar: 28, proteinPerKg: 2.0 },
@@ -707,32 +731,60 @@ export function generateCustomUserPlan({
     flexibility: { title: 'Mobility & Reset', deficit: 200, sugar: 22, proteinPerKg: 1.5 },
   };
   const g = goalLabels[goal] || goalLabels.fat_loss;
+  const trimmedName = String(planName || '').trim().slice(0, 80);
+  const typeTags = safeTypes
+    .map((t) => BODY_PART_SETS.find((b) => b.id === t)?.label.split(' ')[0] || t)
+    .slice(0, 2)
+    .join(' + ');
   const computedTitle =
-    planName.trim() || `${durationDays}-Day Custom ${g.title} (${safeTypes.map((t) => BODY_PART_SETS.find((b) => b.id === t)?.label.split(' ')[0] || t).slice(0, 2).join(' + ')})`;
+    trimmedName || `${safeDurationDays}-Day Custom ${g.title} (${typeTags})`;
 
-  const dailyProtein = Math.round((Number(userWeightKg) || 75) * g.proteinPerKg);
+  const dailyProtein = Math.round(safeWeightKg * g.proteinPerKg);
+  const activeIndices = new Set(WEEKLY_TRAINING_INDICES[safeDaysPerWeek] || WEEKLY_TRAINING_INDICES[5]);
+  let activeCursor = 0;
+
   const splitSchedule = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day, idx) => {
-    if (idx >= daysPerWeek) {
-      return { day, focus: 'Rest & Easy Walk (8k Steps)', type: 'recovery', minutes: 15 };
+    if (!activeIndices.has(idx)) {
+      return {
+        day,
+        dayIndex: idx,
+        focus: 'Active Rest & Light Mobility (15 min)',
+        type: 'recovery',
+        minutes: 15,
+        isRest: true,
+      };
     }
-    const assigned = safeTypes[idx % safeTypes.length];
+    const assigned = safeTypes[activeCursor % safeTypes.length];
+    activeCursor += 1;
     const meta = BODY_PART_SETS.find((b) => b.id === assigned) || BODY_PART_SETS[0];
     return {
       day,
-      focus: `${meta.label} (${dailyMinutes} min)`,
+      dayIndex: idx,
+      focus: `${meta.label} (${safeDailyMinutes} min)`,
       type: assigned,
-      minutes: dailyMinutes,
+      minutes: safeDailyMinutes,
+      isRest: false,
     };
   });
 
+  const resolvedId =
+    String(id || '').trim() ||
+    `custom-plan-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+
   return {
-    id: `custom-plan-${Date.now().toString(36)}`,
+    id: resolvedId,
     title: computedTitle,
-    targetArea: safeTypes.includes('abs') ? 'belly_fat' : safeTypes.includes('legs_glutes') ? 'thigh_fat' : safeTypes.includes('yoga_mobility') ? 'yoga_mobility' : 'overall_fat',
+    targetArea: safeTypes.includes('abs')
+      ? 'belly_fat'
+      : safeTypes.includes('legs_glutes')
+      ? 'thigh_fat'
+      : safeTypes.includes('yoga_mobility')
+      ? 'yoga_mobility'
+      : 'overall_fat',
     exerciseTypes: safeTypes,
-    goal,
-    durationDays: Number(durationDays) || 30,
-    dailySessionMinutes: Number(dailyMinutes) || 30,
+    goal: goalLabels[goal] ? goal : 'fat_loss',
+    durationDays: safeDurationDays,
+    dailySessionMinutes: safeDailyMinutes,
     workoutLocation: safeTypes.includes('yoga_mobility') && safeTypes.length === 1 ? 'yoga' : 'home',
     badge: 'My Custom Plan',
     priceINR: 0,
@@ -740,17 +792,54 @@ export function generateCustomUserPlan({
     dailyCalorieDeficit: g.deficit,
     dailySugarLimitGrams: g.sugar,
     dailyProteinTargetGrams: dailyProtein,
-    workoutDaysPerWeek: Number(daysPerWeek) || 5,
-    focus: `${daysPerWeek} days/week · ${dailyMinutes} min/day (${safeTypes.join(', ')})`,
-    description: `Beginner-friendly ${durationDays}-day custom schedule with ${dailyProtein}g daily protein and simple step-by-step sessions.`,
+    workoutDaysPerWeek: safeDaysPerWeek,
+    focus: `${safeDaysPerWeek} days/week · ${safeDailyMinutes} min/day (${safeTypes.length} focus areas)`,
+    description: `Beginner-friendly ${safeDurationDays}-day custom schedule with ${dailyProtein}g daily protein and step-by-step guided sessions.`,
     splitSchedule,
     dailyChecklist: [
-      `Finish ${dailyMinutes} min guided session`,
+      `Finish ${safeDailyMinutes} min guided session`,
       `Drink 3L+ water & hit ${dailyProtein}g protein`,
       'Keep added sugar balanced',
       'Track morning weigh-in',
     ],
     isCustomUserPlan: true,
     active: true,
+  };
+}
+
+export function getTodaysCustomPlanDay(plan) {
+  const schedule = Array.isArray(plan?.splitSchedule) ? plan.splitSchedule : [];
+  if (schedule.length === 0) return null;
+  const weekdayMap = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const todayShort = weekdayMap[new Date().getDay()];
+  return schedule.find((row) => row.day === todayShort) || schedule[0];
+}
+
+export function buildCustomPlanDaySession({
+  plan,
+  dayRow = null,
+  catalogExercises = [],
+  userWeightKg = 75,
+}) {
+  const chosenDay = dayRow || getTodaysCustomPlanDay(plan) || {
+    day: 'Today',
+    type: plan?.exerciseTypes?.[0] || 'hiit_cardio',
+    minutes: plan?.dailySessionMinutes || 30,
+    isRest: false,
+  };
+  const isRecovery = Boolean(chosenDay.isRest || chosenDay.type === 'recovery');
+  const session = buildBodyPartSession({
+    bodyPartId: isRecovery ? 'yoga_mobility' : chosenDay.type || 'full_body',
+    durationMinutes: isRecovery ? 15 : Number(chosenDay.minutes) || Number(plan?.dailySessionMinutes) || 30,
+    level: 'Beginner',
+    lowImpact: isRecovery || chosenDay.type === 'yoga_mobility',
+    catalogExercises,
+    userWeightKg,
+  });
+
+  return {
+    ...session,
+    routineTitle: `${chosenDay.day}: ${session.title}`,
+    badge: plan?.title || 'My Custom Plan',
   };
 }

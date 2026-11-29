@@ -291,7 +291,7 @@ export function AdminSeoModule({ onFlash }) {
     '@type': currentSeo.schemaType || 'WebPage',
     name: currentSeo.ogTitle || currentSeo.title,
     url: `https://thatsfitess.app${currentSeo.canonicalPath || '/'}`,
-    offers: { '@type': 'Offer', price: '99', priceCurrency: 'INR' },
+    offers: { '@type': 'Offer', price: '249', priceCurrency: 'INR' },
   },
   null,
   2

@@ -12,8 +12,8 @@ import { ThatsFitessLogo } from '../../common/ThatsFitessLogo';
 import { INITIAL_SITE_SETTINGS } from '../../../data/adminDefaults';
 
 const LOGO_STYLES = [
-  { id: 'flame_kinetic', label: 'Gold Flame & Motion (Default)' },
-  { id: 'emblem_badge', label: '3D Gold Crest Artwork' },
+  { id: 'emblem_badge', label: 'TF Gold Athlete Crest (Default)' },
+  { id: 'flame_kinetic', label: 'Gold Flame & Motion' },
   { id: 'kinetic_arc', label: 'Kinetic Arc Crest' },
   { id: 'crown_shield', label: 'Crown Shield' },
   { id: 'minimal_hex', label: 'Minimal Hex Node' },
@@ -21,7 +21,7 @@ const LOGO_STYLES = [
 ];
 
 const HOMEPAGE_SECTION_SWITCHES = [
-  { key: 'heroSectionEnabled', label: 'Landing Conversion Hero & ₹99 Metrics' },
+  { key: 'heroSectionEnabled', label: 'Landing Conversion Hero & ₹249/yr Plan Metrics' },
   { key: 'bodyPartLauncherEnabled', label: 'Body-Part & Duration Workout Launcher' },
   { key: 'activityRingsEnabled', label: '3-Ring Biometric & Activity Summary' },
   { key: 'healthifySuiteEnabled', label: 'Daily Hydration, Steps, Sleep & AI Coach Bar' },

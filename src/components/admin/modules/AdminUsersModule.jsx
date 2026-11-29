@@ -15,7 +15,7 @@ export function AdminUsersModule({ onFlash }) {
     email: '',
     phone: '',
     role: 'member',
-    memberTier: 'Pro Athlete',
+    memberTier: 'Free Starter',
     currentWeight: '74',
     targetWeight: '69',
     dailyCalorieTarget: '2200',
@@ -50,7 +50,7 @@ export function AdminUsersModule({ onFlash }) {
       email: '',
       phone: '',
       role: 'member',
-      memberTier: 'Pro Athlete',
+      memberTier: 'Free Starter',
       currentWeight: '74',
       targetWeight: '69',
       dailyCalorieTarget: '2200',
@@ -163,9 +163,8 @@ export function AdminUsersModule({ onFlash }) {
               onChange={(e) => setCreateForm({ ...createForm, memberTier: e.target.value })}
               className="px-3 py-2 rounded-xl glass-input text-white"
             >
-              <option className="bg-obsidian-900" value="Verified Starter">Verified Starter</option>
-              <option className="bg-obsidian-900" value="Pro Athlete">Pro Athlete</option>
-              <option className="bg-obsidian-900" value="Gold Elite Pro">Gold Elite Pro</option>
+              <option className="bg-obsidian-900" value="Free Starter">Free Starter</option>
+              <option className="bg-obsidian-900" value="All-Access Pro">All-Access Pro (₹249/yr)</option>
             </select>
             <select
               value={createForm.role}
@@ -182,7 +181,7 @@ export function AdminUsersModule({ onFlash }) {
               className="px-3 py-2 rounded-xl glass-input text-amber-300 font-bold"
             >
               <option className="bg-obsidian-900" value="free">Free Starter (Advanced Locked)</option>
-              <option className="bg-obsidian-900" value="paid">Paid Subscriber (Unlocked)</option>
+              <option className="bg-obsidian-900" value="paid">Paid Subscriber (₹249/yr — All Unlocked)</option>
             </select>
             <button type="submit" className="gold-btn py-2 px-4 rounded-xl font-black sm:col-span-2">
               Save Athlete to Vault
@@ -247,26 +246,20 @@ export function AdminUsersModule({ onFlash }) {
             <div>
               <label className="text-[10px] text-slate-400 block mb-1">Plan Billing Status</label>
               <select
-                value={editingUser.hasPaidPlan ? (editingUser.planBillingCycle || 'monthly') : 'free'}
+                value={editingUser.hasPaidPlan ? 'yearly' : 'free'}
                 onChange={(e) => {
                   const val = e.target.value;
                   setEditingUser({
                     ...editingUser,
                     hasPaidPlan: val !== 'free',
-                    planBillingCycle: val === 'free' ? null : val,
-                    memberTier:
-                      val === 'free'
-                        ? 'Free Starter'
-                        : editingUser.memberTier === 'Free Starter'
-                          ? 'Pro Athlete'
-                          : editingUser.memberTier,
+                    planBillingCycle: val === 'free' ? null : 'yearly',
+                    memberTier: val === 'free' ? 'Free Starter' : 'All-Access Pro',
                   });
                 }}
                 className="w-full px-3 py-2 rounded-xl glass-input text-emerald-300 font-bold"
               >
-                <option className="bg-obsidian-900" value="free">Free Starter (Advanced Locked)</option>
-                <option className="bg-obsidian-900" value="monthly">Paid Plan (Monthly)</option>
-                <option className="bg-obsidian-900" value="yearly">Paid Plan (Yearly)</option>
+                <option className="bg-obsidian-900" value="free">Free Mode (Advanced Locked)</option>
+                <option className="bg-obsidian-900" value="yearly">Paid All-Access (₹249/yr)</option>
               </select>
             </div>
             <div>
@@ -331,7 +324,7 @@ export function AdminUsersModule({ onFlash }) {
                         : 'bg-slate-800 text-slate-300 border border-white/10'
                       }`}
                   >
-                    {u.hasPaidPlan ? `Paid · ${u.planBillingCycle || 'monthly'}` : 'Free Starter'}
+                    {u.hasPaidPlan ? 'Paid · ₹249/yr' : 'Free Mode'}
                   </span>
                   <span
                     className={`px-2 py-0.5 rounded-full text-[9px] font-bold uppercase ${u.status === 'suspended'
@@ -371,39 +364,37 @@ export function AdminUsersModule({ onFlash }) {
               </select>
 
               <select
-                value={u.memberTier || 'Verified Starter'}
+                value={u.memberTier || 'Free Starter'}
                 onChange={(e) => {
                   adminUpsertUser(u.id, { memberTier: e.target.value });
                   onFlash(`Updated ${u.name}'s tier to ${e.target.value}`);
                 }}
                 className="px-2.5 py-1.5 rounded-xl glass-input text-[11px] font-bold text-amber-300"
               >
-                <option className="bg-obsidian-900" value="Verified Starter">Verified Starter</option>
-                <option className="bg-obsidian-900" value="Pro Athlete">Pro Athlete</option>
-                <option className="bg-obsidian-900" value="Gold Elite Pro">Gold Elite Pro</option>
+                <option className="bg-obsidian-900" value="Free Starter">Free Starter</option>
+                <option className="bg-obsidian-900" value="All-Access Pro">All-Access Pro</option>
               </select>
 
               <select
-                value={u.hasPaidPlan ? (u.planBillingCycle || 'monthly') : 'free'}
+                value={u.hasPaidPlan ? 'yearly' : 'free'}
                 onChange={(e) => {
                   const val = e.target.value;
                   if (val === 'free') {
                     adminUpsertUser(u.id, { hasPaidPlan: false, planBillingCycle: null, memberTier: 'Free Starter' });
-                    onFlash(`${u.name} downgraded to Free Starter`);
+                    onFlash(`${u.name} switched to Free Mode`);
                   } else {
                     adminUpsertUser(u.id, {
                       hasPaidPlan: true,
-                      planBillingCycle: val,
-                      memberTier: u.memberTier === 'Free Starter' ? 'Pro Athlete' : u.memberTier,
+                      planBillingCycle: 'yearly',
+                      memberTier: 'All-Access Pro',
                     });
-                    onFlash(`${u.name} unlocked Paid (${val})`);
+                    onFlash(`${u.name} unlocked All-Access Paid (₹249/yr)`);
                   }
                 }}
                 className="px-2.5 py-1.5 rounded-xl glass-input text-[11px] font-bold text-emerald-300"
               >
-                <option className="bg-obsidian-900" value="free">Plan: Free</option>
-                <option className="bg-obsidian-900" value="monthly">Paid: Monthly</option>
-                <option className="bg-obsidian-900" value="yearly">Paid: Yearly</option>
+                <option className="bg-obsidian-900" value="free">Mode: Free</option>
+                <option className="bg-obsidian-900" value="yearly">Mode: Paid ₹249/yr</option>
               </select>
 
               <select

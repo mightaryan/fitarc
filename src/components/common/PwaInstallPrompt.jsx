@@ -11,6 +11,7 @@ import {
 import { useApp } from '../../context/AppContext';
 
 const PWA_INSTALLED_KEY = 'THATSFITESS_PWA_INSTALLED';
+const PWA_FIRST_VISIT_PROMPTED_KEY = 'THATSFITESS_PWA_FIRST_VISIT_PROMPTED';
 
 function detectIsAppInstalled() {
   if (typeof window === 'undefined') return false;
@@ -22,11 +23,26 @@ function detectIsAppInstalled() {
       window.matchMedia('(display-mode: standalone)').matches ||
       window.matchMedia('(display-mode: fullscreen)').matches ||
       window.matchMedia('(display-mode: minimal-ui)').matches ||
-      window.navigator.standalone === true;
+      window.navigator.standalone === true ||
+      Boolean(document.referrer && document.referrer.startsWith('android-app://'));
     return standalone;
   } catch (e) {
     return false;
   }
+}
+
+function detectIsMobileDevice() {
+  if (typeof window === 'undefined') return false;
+  const ua = window.navigator.userAgent || '';
+  const isTouchMac =
+    window.navigator.platform === 'MacIntel' && (window.navigator.maxTouchPoints || 0) > 1;
+  const isMobileUa =
+    /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile/i.test(ua) || isTouchMac;
+  const isNarrowViewport =
+    typeof window.matchMedia === 'function'
+      ? window.matchMedia('(max-width: 767px)').matches
+      : window.innerWidth < 768;
+  return Boolean(isMobileUa || isNarrowViewport);
 }
 
 function usePwaInstall() {
@@ -92,6 +108,7 @@ function usePwaInstall() {
   const markAsInstalled = () => {
     try {
       localStorage.setItem(PWA_INSTALLED_KEY, '1');
+      localStorage.setItem(PWA_FIRST_VISIT_PROMPTED_KEY, '1');
     } catch (e) {}
     setIsInstalled(true);
   };
@@ -99,15 +116,51 @@ function usePwaInstall() {
   return { deferredPrompt, isInstalled, platform, triggerInstall, markAsInstalled };
 }
 
-export function PwaInstallPrompt({ compact = false }) {
+export function PwaInstallPrompt({ compact = false, autoPromptMobileOnly = false }) {
   const { siteSettings } = useApp();
   const { deferredPrompt, isInstalled, platform, triggerInstall, markAsInstalled } = usePwaInstall();
   const [showGuideModal, setShowGuideModal] = useState(false);
+
+  useEffect(() => {
+    if (!autoPromptMobileOnly || isInstalled || siteSettings?.pwaInstallEnabled === false) {
+      return undefined;
+    }
+    if (typeof window === 'undefined' || !detectIsMobileDevice()) {
+      return undefined;
+    }
+    try {
+      if (localStorage.getItem(PWA_FIRST_VISIT_PROMPTED_KEY) === '1') {
+        return undefined;
+      }
+    } catch {
+      return undefined;
+    }
+
+    const timer = setTimeout(() => {
+      if (detectIsAppInstalled() || !detectIsMobileDevice()) return;
+      try {
+        if (localStorage.getItem(PWA_FIRST_VISIT_PROMPTED_KEY) === '1') return;
+        localStorage.setItem(PWA_FIRST_VISIT_PROMPTED_KEY, '1');
+      } catch {
+        // Ignore storage write restriction
+      }
+      setShowGuideModal(true);
+    }, 650);
+
+    return () => clearTimeout(timer);
+  }, [autoPromptMobileOnly, isInstalled, siteSettings?.pwaInstallEnabled]);
 
   // Strictly visible ONLY to users who have NOT installed this app yet
   if (isInstalled || siteSettings?.pwaInstallEnabled === false) return null;
 
   const appName = siteSettings?.brandName || 'ThatsFitess';
+
+  const dismissGuideModal = () => {
+    try {
+      localStorage.setItem(PWA_FIRST_VISIT_PROMPTED_KEY, '1');
+    } catch {}
+    setShowGuideModal(false);
+  };
 
   const handleInstallClick = async () => {
     if (deferredPrompt) {
@@ -119,7 +172,7 @@ export function PwaInstallPrompt({ compact = false }) {
 
   return (
     <>
-      {compact ? (
+      {!autoPromptMobileOnly && (compact ? (
         <button
           type="button"
           onClick={handleInstallClick}
@@ -161,10 +214,15 @@ export function PwaInstallPrompt({ compact = false }) {
             <span>{deferredPrompt ? 'Install App Now' : 'Get Phone Shortcut'}</span>
           </button>
         </div>
-      )}
+      ))}
 
       {showGuideModal && (
-        <div className="fixed inset-0 z-[80] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/85 backdrop-blur-xl animate-in fade-in duration-200">
+        <div
+          onClick={(e) => {
+            if (e.target === e.currentTarget) dismissGuideModal();
+          }}
+          className="fixed inset-0 z-[80] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/85 backdrop-blur-xl animate-in fade-in duration-200"
+        >
           <div className="w-full max-w-md glass-panel-glow rounded-t-3xl sm:rounded-3xl border border-amber-500/30 p-6 space-y-5 text-slate-100">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
@@ -180,7 +238,8 @@ export function PwaInstallPrompt({ compact = false }) {
               </div>
               <button
                 type="button"
-                onClick={() => setShowGuideModal(false)}
+                onClick={dismissGuideModal}
+                aria-label="Close install instructions"
                 className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10"
               >
                 <X className="w-4 h-4" />
@@ -238,7 +297,7 @@ export function PwaInstallPrompt({ compact = false }) {
                 type="button"
                 onClick={() => {
                   markAsInstalled();
-                  setShowGuideModal(false);
+                  dismissGuideModal();
                 }}
                 className="flex-1 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-slate-400 transition"
               >
@@ -246,7 +305,7 @@ export function PwaInstallPrompt({ compact = false }) {
               </button>
               <button
                 type="button"
-                onClick={() => setShowGuideModal(false)}
+                onClick={dismissGuideModal}
                 className="flex-1 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-xs font-bold text-amber-300 transition"
               >
                 Got It

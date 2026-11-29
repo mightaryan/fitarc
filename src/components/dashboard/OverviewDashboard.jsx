@@ -228,7 +228,7 @@ export function OverviewDashboard() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
-            {leaderboardSummary.top10.slice(0, 5).map((row) => (
+            {(Array.isArray(leaderboardSummary?.top10) ? leaderboardSummary.top10 : []).slice(0, 5).map((row) => (
               <div
                 key={`${row.rank}-${row.initials}-${row.displayName}`}
                 className={`p-3 rounded-2xl border ${row.isCurrentUser

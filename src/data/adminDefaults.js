@@ -3,18 +3,18 @@
 export const INITIAL_SITE_SETTINGS = {
   brandName: 'ThatsFitess',
   tagline: 'AI Fitness · 30m HIIT · Verified Nutrition',
-  logoStyle: 'flame_kinetic', // 'flame_kinetic' | 'emblem_badge' | 'kinetic_arc' | 'crown_shield' | 'minimal_hex' | 'custom_url'
+  logoStyle: 'emblem_badge', // 'emblem_badge' | 'flame_kinetic' | 'kinetic_arc' | 'crown_shield' | 'minimal_hex' | 'custom_url'
   customLogoUrl: '',
   heroBadge: 'Production PWA · iOS & Android Ready',
   heroTitle: 'Train Smarter with Guided Workouts, 30-Min HIIT Voice Coach &',
-  heroHighlight: 'Plans from ₹99',
+  heroHighlight: 'All-Access ₹249/yr',
   heroSubtitle:
-    'Pick any body part & workout duration, train with HD animated movement guidance & live voice cues, track whole-food macros, water & steps, or shop Trustified™ proteins.',
-  heroPrimaryCta: 'Start Plan · ₹99',
+    'Train Free anytime with Beginner workouts & daily macro tracking — or unlock every Advanced program, AI Coach feature & Pro health guide for ₹249/year.',
+  heroPrimaryCta: 'Unlock All · ₹249/yr',
   heroSecondaryCta: 'Launch 30m HIIT Studio',
   announcementEnabled: true,
   announcementText:
-    'Launch Offer: All 30/60/90 Transformation Protocols now starting at just ₹99 + Trustified™ Protein Magazine Live!',
+    'Simple 2-Mode Access: Train Free forever, or unlock ALL Advanced workouts, AI Planner & Pro guides for ₹249/year!',
   maintenanceMode: false,
   heroSectionEnabled: true,
   bodyPartLauncherEnabled: true,
@@ -37,9 +37,8 @@ export const INITIAL_SITE_SETTINGS = {
   supportWhatsapp: '+91 98765 43210',
   supportHours: 'Mon–Sat · 9:00 AM – 8:00 PM IST',
   healthPointsMultiplier: 1.0,
-  adminPasscode: 'ThatsFitess@2026',
   footerDescription:
-    'Guided home & gym training, 30-minute HIIT cardio with voice coach, daily macro & wellness tracking, 200+ health guides, plans starting from ₹99, and Trustified™ certified supplements.',
+    'Guided home & gym training, 30-minute HIIT cardio with voice coach, daily macro & wellness tracking, 200+ health guides, Free forever mode + ₹249/yr All-Access pass, and Trustified™ certified supplements.',
   socialLinks: {
     instagram: 'https://www.instagram.com/',
     linkedin: 'https://www.linkedin.com/',
@@ -60,12 +59,12 @@ export const INITIAL_SEO_SETTINGS = {
   home: {
     pageLabel: 'Home & Landing Page',
     canonicalPath: '/',
-    title: 'ThatsFitess — Guided Fitness PWA, 30-Min HIIT Voice Coach & Nutrition from ₹99',
+    title: 'ThatsFitess — Free Fitness Mode & ₹249/yr All-Access AI Workouts & Nutrition',
     description:
-      'Install ThatsFitess on iPhone or Android. Choose body-part workouts & durations, crush 30-minute HIIT with HD animations & voice cues, track hydration/steps/macros, and build AI fitness plans.',
-    keywords: 'thatsfitess, fitness pwa, 30 min hiit cardio, body part workout app, ai meal tracker, ₹99 fitness plan',
+      'Install ThatsFitess on iPhone or Android. Start Free anytime with body-part workouts & nutrition tracking, or unlock all Advanced features for ₹249/year.',
+    keywords: 'thatsfitess, fitness pwa, 30 min hiit cardio, body part workout app, ai meal tracker, ₹249 yearly fitness plan',
     ogTitle: 'ThatsFitess — Golden Standard AI Fitness & Nutrition PWA',
-    ogDescription: 'Plans starting at just ₹99. 30-Min HIIT Cardio, Body-Part Workouts, Voice Coach & Trustified™ Store.',
+    ogDescription: 'Free forever mode + 1 simple All-Access Paid Plan at ₹249/year with all features unlocked.',
     ogImage: '/icons/icon-512.png',
     robots: 'index, follow',
     schemaType: 'WebApplication',
@@ -125,12 +124,12 @@ export const INITIAL_SEO_SETTINGS = {
   about: {
     pageLabel: 'About ThatsFitess & Feature Breakdown (/about)',
     canonicalPath: '/about',
-    title: 'About ThatsFitess — Features, Beginner Support, Architecture & ₹99 Plans',
+    title: 'About ThatsFitess — Free Mode, ₹249/yr All-Access & Full Features',
     description:
-      'Discover how ThatsFitess unites guided home workouts, daily nutrition & wellness telemetry, 200+ health guides, AI custom plan creation, and a Trustified™ supplement shop.',
+      'Discover how ThatsFitess unites guided home workouts, daily nutrition & wellness telemetry, 200+ health guides, AI custom plan creation, and a Trustified™ supplement shop — Free or ₹249/year All-Access.',
     keywords: 'about thatsfitess, fitness pwa features, guided home workout app, nutrition tracker pwa',
     ogTitle: 'About ThatsFitess — Complete All-in-One Fitness & Nutrition Ecosystem',
-    ogDescription: 'Feature-by-feature breakdown, offline PWA architecture, beginner support, and ₹99 plans.',
+    ogDescription: 'Feature-by-feature breakdown, offline PWA architecture, beginner support, and 1-tier ₹249/yr All-Access.',
     ogImage: '/icons/icon-512.png',
     robots: 'index, follow',
     schemaType: 'AboutPage',
@@ -170,10 +169,10 @@ export const INITIAL_PAYMENT_TRANSACTIONS = [
     userEmail: 'priya.sharma@thatsfitess.app',
     itemType: 'plan',
     itemId: 'yoga-mobility-60',
-    itemName: '60-Day Vinyasa Flow & Posture Overhaul (Monthly)',
-    tierGranted: 'Gold Elite Pro',
-    billingCycle: 'monthly',
-    amountINR: 199,
+    itemName: 'ThatsFitess All-Access Yearly Pass (60-Day Vinyasa Flow)',
+    tierGranted: 'All-Access Pro',
+    billingCycle: 'yearly',
+    amountINR: 249,
     discountApplied: 0,
     method: 'UPI Instant (GPay)',
     status: 'Completed',
@@ -186,10 +185,10 @@ export const INITIAL_PAYMENT_TRANSACTIONS = [
     userEmail: 'marcus.sterling@thatsfitess.app',
     itemType: 'plan',
     itemId: 'overall-fat-90',
-    itemName: '90-Day Master Recomposition (Yearly)',
-    tierGranted: 'Gold Elite Pro',
+    itemName: 'ThatsFitess All-Access Yearly Pass (90-Day Recomposition)',
+    tierGranted: 'All-Access Pro',
     billingCycle: 'yearly',
-    amountINR: 1999,
+    amountINR: 249,
     discountApplied: 0,
     method: 'Visa •••• 4242',
     status: 'Completed',
@@ -202,10 +201,10 @@ export const INITIAL_PAYMENT_TRANSACTIONS = [
     userEmail: 'rohan.mehta@thatsfitess.app',
     itemType: 'plan',
     itemId: 'belly-fat-60',
-    itemName: '60-Day Deep Core Hypertrophy (Monthly)',
-    tierGranted: 'Pro Athlete',
-    billingCycle: 'monthly',
-    amountINR: 199,
+    itemName: 'ThatsFitess All-Access Yearly Pass (Deep Core)',
+    tierGranted: 'All-Access Pro',
+    billingCycle: 'yearly',
+    amountINR: 249,
     discountApplied: 0,
     method: 'UPI Manual Verify',
     status: 'Pending',
@@ -218,10 +217,10 @@ export const INITIAL_PAYMENT_TRANSACTIONS = [
     userEmail: 'maya.lin@thatsfitess.app',
     itemType: 'plan',
     itemId: 'thigh-fat-30',
-    itemName: '30-Day Lean Thigh Burnout (Monthly)',
-    tierGranted: 'Pro Athlete',
-    billingCycle: 'monthly',
-    amountINR: 99,
+    itemName: 'ThatsFitess All-Access Yearly Pass (Lean Thigh Sculpt)',
+    tierGranted: 'All-Access Pro',
+    billingCycle: 'yearly',
+    amountINR: 249,
     discountApplied: 0,
     method: 'Mastercard •••• 8819',
     status: 'Completed',
@@ -229,21 +228,22 @@ export const INITIAL_PAYMENT_TRANSACTIONS = [
   },
 ];
 
-// Production monthly & yearly pricing tiers starting from just ₹99/mo
+// Two modes only: Free (₹0) or 1 Unified All-Access Yearly Plan (₹249/yr — All Features Unlocked)
 export function decoratePlansWithPricing(basePlans = []) {
   return basePlans.map((p) => {
-    const priceINR = p.durationDays >= 90 ? 299 : p.durationDays >= 60 ? 199 : 99;
-    const mrpINR = p.durationDays >= 90 ? 1499 : p.durationDays >= 60 ? 999 : 499;
-    const yearlyPriceINR = p.durationDays >= 90 ? 1999 : p.durationDays >= 60 ? 1299 : 799;
-    const yearlyMrpINR = p.durationDays >= 90 ? 7999 : p.durationDays >= 60 ? 4999 : 2999;
-    const tierGranted = p.durationDays >= 90 ? 'Gold Elite Pro' : 'Pro Athlete';
+    const priceINR = 249;
+    const mrpINR = 999;
+    const yearlyPriceINR = 249;
+    const yearlyMrpINR = 999;
+    const tierGranted = 'All-Access Pro';
     return {
       ...p,
-      priceINR: p.priceINR ?? priceINR,
-      mrpINR: p.mrpINR ?? mrpINR,
-      yearlyPriceINR: p.yearlyPriceINR ?? yearlyPriceINR,
-      yearlyMrpINR: p.yearlyMrpINR ?? yearlyMrpINR,
-      tierGranted: p.tierGranted || tierGranted,
+      priceINR: p.priceINR === 249 ? p.priceINR : priceINR,
+      mrpINR: p.mrpINR === 999 ? p.mrpINR : mrpINR,
+      yearlyPriceINR: p.yearlyPriceINR === 249 ? p.yearlyPriceINR : yearlyPriceINR,
+      yearlyMrpINR: p.yearlyMrpINR === 999 ? p.yearlyMrpINR : yearlyMrpINR,
+      tierGranted,
+      billingCycle: 'yearly',
       active: p.active !== false,
     };
   });
@@ -256,10 +256,10 @@ export const INITIAL_SUPPORT_TICKETS = [
     userName: 'Alex Mercer',
     userEmail: 'alex.mercer@thatsfitess.app',
     category: 'Plans & Billing',
-    subject: 'Upgrade options from ₹99 monthly to annual plan',
-    message: 'Hi team, if I subscribe to the ₹99 monthly beginner plan today, can I switch to the yearly pack next month inside my Vault?',
+    subject: 'What does the ₹249/year Paid mode unlock?',
+    message: 'Hi team, if I stay on Free mode today and switch to the ₹249/year Paid Plan later, does it unlock every Advanced workout and AI builder immediately?',
     status: 'Resolved',
-    adminReply: 'Yes! You can switch between Monthly and Yearly plans anytime from Athlete Vault -> Membership or via Switch to Paid on locked programs.',
+    adminReply: 'Yes! You can switch between Free Mode (₹0) and the ₹249/year All-Access Paid Plan anytime, unlocking 100% of Advanced workouts, AI generators, custom plans & Pro blog guides immediately.',
     createdAt: new Date(Date.now() - 86400000 * 2).toISOString().slice(0, 10),
     updatedAt: new Date(Date.now() - 86400000).toISOString().slice(0, 10),
   },

@@ -9,6 +9,8 @@ import {
   buildBodyPartSession,
   generateAiExercise,
   generateCustomUserPlan,
+  buildCustomPlanDaySession,
+  getTodaysCustomPlanDay,
 } from '../src/data/hiitAndLeapWorkouts.js';
 import {
   INITIAL_SITE_SETTINGS,
@@ -28,6 +30,7 @@ import {
   translate,
 } from '../src/utils/i18n.js';
 import { INITIAL_SHOP_PRODUCTS } from '../src/data/trustifiedShopCatalog.js';
+import { buildTopHealthLeaderboard } from '../src/utils/healthPointsEngine.js';
 import {
   INITIAL_BLOG_POSTS,
   BLOG_CATEGORIES,
@@ -98,19 +101,21 @@ for (const deadFile of [
 }
 console.log('   PASS: Angle & Joint Shear Simulator and complex workout jargon completely removed.');
 
-console.log('3. Verifying Free Beginner Default, Advanced Lock, Monthly & Yearly Plans (₹99+)...');
+console.log('3. Verifying Free Beginner Default, Advanced Lock, & Single Yearly Plan (₹249/yr All-Unlocked)...');
 const seeded = createSeededVault();
 assert.equal(seeded.user_alex.profile.hasPaidPlan, false, 'Default starter user should start as Free user');
 assert.equal(seeded.user_alex.profile.activePlan, null, 'Free starter user should start without a paid plan');
 assert.equal(seeded.user_priya.profile.hasPaidPlan, true, 'Paid member Priya retains paid status');
 
 const pricedPlans = decoratePlansWithPricing(TRANSFORMATION_PLANS);
-const minMonthly = Math.min(...pricedPlans.map((p) => p.priceINR));
-assert.equal(minMonthly, 99, `Expected monthly plans starting from ₹99, got ₹${minMonthly}`);
-assert.ok(pricedPlans.every((p) => p.yearlyPriceINR >= 799), 'All plans must include Yearly pricing');
+assert.ok(pricedPlans.every((p) => p.priceINR === 249 && p.yearlyPriceINR === 249), 'All paid plans must be unified at ₹249/year');
+assert.equal(INITIAL_SITE_SETTINGS.logoStyle, 'emblem_badge', 'Default logoStyle must use the glowing TF athlete emblem badge');
 const planModalSrc = fs.readFileSync('src/components/plans/PlanSelectorModal.jsx', 'utf8');
-assert.ok(planModalSrc.includes('billingCycle') && planModalSrc.includes('Yearly') && planModalSrc.includes('Monthly'));
-console.log('   PASS: Monthly (₹99+) & Yearly billing, Free beginner defaults & Advanced gating verified.');
+assert.ok(
+  planModalSrc.includes('Free Mode') && planModalSrc.includes('Paid All-Access') && planModalSrc.includes('249'),
+  'PlanSelectorModal must present only Free Mode and 1 Paid Yearly Plan (₹249/yr)'
+);
+console.log('   PASS: 2-Mode Access (Free Mode + ₹249/yr All-Access Yearly Plan), Advanced gating & TF emblem verified.');
 
 console.log('4. Verifying About & Blog Links in Footer Only & PWA Install Hidden When Active...');
 const navSrc = fs.readFileSync('src/components/layout/Navbar.jsx', 'utf8');
@@ -121,6 +126,12 @@ assert.ok(footerSrc.includes("navigateAndScrollTop('about')"), 'Footer must cont
 assert.ok(footerSrc.includes("navigateAndScrollTop('blog')"), 'Footer must contain Blog link');
 const pwaSrc = fs.readFileSync('src/components/common/PwaInstallPrompt.jsx', 'utf8');
 assert.ok(pwaSrc.includes('if (isInstalled || siteSettings?.pwaInstallEnabled === false) return null;'));
+assert.ok(
+  pwaSrc.includes('detectIsMobileDevice') && pwaSrc.includes('PWA_FIRST_VISIT_PROMPTED_KEY'),
+  'PwaInstallPrompt must restrict auto-popup to mobile first visit when not installed'
+);
+const appSrc = fs.readFileSync('src/App.jsx', 'utf8');
+assert.ok(appSrc.includes('autoPromptMobileOnly'), 'App must mount mobile first-visit PWA popup handler');
 console.log('   PASS: About & Blog links live in Footer and PWA Install prompt hides when installed.');
 
 console.log('5. Verifying AI Exercise, Custom Plan Architect, Routes, SEO & PWA Icons...');
@@ -340,4 +351,114 @@ for (const [ingKey, ingUrl] of Object.entries(INGREDIENT_IMAGE_MAP)) {
 }
 assert.ok(DIET_FILTERS[0].label.includes(String(MASSIVE_FOOD_CATALOG.length)), 'All Items filter label must match catalog count');
 console.log(`   PASS: Verified ${MASSIVE_FOOD_CATALOG.length} unique dish photos (${RECIPES_CATALOG.length} curated + ${MASSIVE_FOOD_CATALOG.length - RECIPES_CATALOG.length} whole foods) with 0 duplicates and 0 stock mismatches.`);
+
+console.log('\n10. Verifying Backend Security, Dual OTP Auth, Single Admin Creds & API Integrations...');
+assert.equal('adminPasscode' in INITIAL_SITE_SETTINGS, false, 'INITIAL_SITE_SETTINGS must not ship plaintext adminPasscode');
+assert.ok(authSrc.includes('requestAuthOtp') && authSrc.includes('verifyAuthOtp'), 'AuthModal must call real OTP backend handlers');
+const lbCheck = buildTopHealthLeaderboard(seeded, null, 10);
+assert.ok(Array.isArray(lbCheck.top10) && lbCheck.top10.length > 0, 'buildTopHealthLeaderboard must return array .top10');
+assert.equal(ctxSrc.includes('Array.isArray(result?.top10)'), true, 'AppContext getTopHealthLeaderboard must always guarantee array .top10');
+assert.equal(authSrc.includes("'8888'"), false, 'AuthModal must not include 8888 bypass backdoor');
+assert.equal(authSrc.includes('sentOtpCode'), false, 'AuthModal must not store or compare client-side demo OTPs');
+assert.equal(adminPortalSrc.includes('Fill Demo Admin'), false, 'AdminPortalPage must not include Fill Demo Admin button');
+assert.equal(adminPortalSrc.includes('ThatsFitess@2026'), false, 'AdminPortalPage must not hardcode demo passcodes');
+assert.ok(adminPortalSrc.includes('AdminIntegrationsModule') && adminPortalSrc.includes('adminImportBackup'), 'AdminPortalPage must wire API Integrations & Backup Import');
+assert.ok(adminSettingsSrc.includes('adminRotateCredentials') && adminSettingsSrc.includes('auditLogs'), 'AdminSettingsModule must support Admin credential rotation & audit logs');
+assert.equal(adminSettingsSrc.includes('adminPasscode'), false, 'AdminSettingsModule must not edit plaintext adminPasscode');
+const checkoutModalSrc = fs.readFileSync('src/components/plans/PlanSelectorModal.jsx', 'utf8');
+assert.ok(
+  checkoutModalSrc.includes('createPaymentOrderApi') && checkoutModalSrc.includes('verifyPaymentApi'),
+  'PlanSelectorModal must process payments through backend payment APIs'
+);
+for (const srvFile of [
+  'server/security.mjs',
+  'server/store.mjs',
+  'server/providers.mjs',
+  'server/apiHandler.mjs',
+  'server/index.mjs',
+  'src/components/admin/modules/AdminIntegrationsModule.jsx',
+  'src/utils/apiClient.js',
+]) {
+  assert.ok(fs.existsSync(srvFile), `Missing required security/backend file: ${srvFile}`);
+}
+console.log('   PASS: Dual OTP security, single scrypt Admin credentials, API Integrations & checkout verified.');
+
+console.log('\n11. Running Exhaustive Custom Plan Builder, Scheduling & Runner Test Cases...');
+// Test case A: Canonical ordering & rapid unique ID generation
+const rapidPlanA = generateCustomUserPlan({
+  planName: 'Mobility & Core Blend',
+  goal: 'flexibility',
+  exerciseTypes: ['yoga_mobility', 'chest', 'hiit_cardio'],
+  durationDays: 45,
+  dailyMinutes: 25,
+  daysPerWeek: 4,
+  userWeightKg: 68,
+});
+const rapidPlanB = generateCustomUserPlan({
+  planName: 'Mobility & Core Blend',
+  goal: 'flexibility',
+  exerciseTypes: ['yoga_mobility', 'chest', 'hiit_cardio'],
+});
+assert.notEqual(rapidPlanA.id, rapidPlanB.id, 'Rapidly saved custom plans must receive unique IDs');
+assert.deepEqual(rapidPlanA.exerciseTypes, ['hiit_cardio', 'chest', 'yoga_mobility'], 'Selected types must follow canonical BODY_PART_SETS order');
+
+// Test case B: Empty / invalid exerciseTypes fallback + clamped inputs
+const fallbackPlan = generateCustomUserPlan({
+  planName: '   ',
+  goal: 'unknown_goal',
+  exerciseTypes: ['not_a_real_type'],
+  durationDays: -5,
+  dailyMinutes: 2,
+  daysPerWeek: 99,
+  userWeightKg: 5,
+});
+assert.equal(fallbackPlan.durationDays, 7);
+assert.equal(fallbackPlan.dailySessionMinutes, 10);
+assert.equal(fallbackPlan.workoutDaysPerWeek, 7);
+assert.ok(fallbackPlan.title.length > 0 && fallbackPlan.splitSchedule.length === 7);
+
+// Test case C: Exact day counts & balanced rest days across all 1..7 days/week + runnable sessions on EVERY day (including Recovery)
+for (let dpw = 1; dpw <= 7; dpw++) {
+  const cp = generateCustomUserPlan({
+    goal: 'fat_loss',
+    exerciseTypes: ['hiit_cardio', 'abs', 'full_body'],
+    durationDays: 30,
+    dailyMinutes: 30,
+    daysPerWeek: dpw,
+    userWeightKg: 75,
+  });
+  assert.equal(cp.splitSchedule.length, 7);
+  const trainingCount = cp.splitSchedule.filter((d) => !d.isRest).length;
+  const restCount = cp.splitSchedule.filter((d) => d.isRest).length;
+  assert.equal(trainingCount, dpw, `Expected ${dpw} active days, got ${trainingCount}`);
+  assert.equal(restCount, 7 - dpw, `Expected ${7 - dpw} recovery days, got ${restCount}`);
+
+  for (const dayRow of cp.splitSchedule) {
+    const sess = buildCustomPlanDaySession({
+      plan: cp,
+      dayRow,
+      catalogExercises: HIIT_CARDIO_EXERCISES,
+      userWeightKg: 75,
+    });
+    assert.ok(Array.isArray(sess.exercises) && sess.exercises.length >= 6, `Missing session exercises for ${dayRow.day}`);
+    assert.equal(sess.level, 'Beginner', 'Custom plan workout sessions must remain Beginner-unlocked for Free users');
+    assert.ok(Number.isFinite(sess.estimatedCalories) && sess.estimatedCalories > 0, `Invalid calories on ${dayRow.day}`);
+  }
+}
+assert.ok(getTodaysCustomPlanDay(rapidPlanA)?.day, 'getTodaysCustomPlanDay must resolve a day row cleanly');
+
+// Test case D: Modal scroll safety, Save AI Exercise wiring, Guest persistence & Home/Fitness launch UI
+const customModalSrc = fs.readFileSync('src/components/fitness/AiAndCustomPlanModal.jsx', 'utf8');
+assert.ok(
+  customModalSrc.includes('flex-1 min-h-0') &&
+    customModalSrc.includes('shrink-0 p-4 sm:p-5') &&
+    customModalSrc.includes('saveUserAiExercise'),
+  'AiAndCustomPlanModal must prevent header/footer clipping and wire saveUserAiExercise'
+);
+assert.ok(ctxSrc.includes('GUEST_WORKSPACE_KEY') && ctxSrc.includes('saveUserAiExercise'), 'AppContext must persist guest custom plans & AI exercises');
+const homeSrc = fs.readFileSync('src/components/home/HomeSection.jsx', 'utf8');
+assert.ok(homeSrc.includes('launchCustomPlanDaySession') && homeSrc.includes('Start Today&apos;s Workout'), 'HomeSection must let users start their custom plan directly');
+const fitnessSrc = fs.readFileSync('src/components/fitness/FitnessSection.jsx', 'utf8');
+assert.ok(fitnessSrc.includes('buildCustomPlanDaySession') && fitnessSrc.includes('user?.customAiExercises'), 'FitnessSection must display active custom plans and saved AI exercises');
+console.log('   PASS: All 1..7 days/week custom plans, recovery runners, modal flex layout, guest persistence & AI exercise storage verified!');
 console.log('\nALL PRODUCTION TESTS & CHECKS PASSED!');

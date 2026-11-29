@@ -27,12 +27,15 @@ export function AdminPlansModule({ onFlash }) {
               targetArea: 'belly_fat',
               badge: 'Custom Protocol',
               durationDays: 30,
-              priceINR: 99,
-              mrpINR: 499,
+              priceINR: 249,
+              mrpINR: 999,
+              yearlyPriceINR: 249,
+              yearlyMrpINR: 999,
               dailyCalorieDeficit: 450,
               dailySugarLimitGrams: 22,
               workoutDaysPerWeek: 5,
-              tierGranted: 'Pro Athlete',
+              tierGranted: 'All-Access Pro',
+              billingCycle: 'yearly',
               description: '',
               active: true,
             })
@@ -105,13 +108,12 @@ export function AdminPlansModule({ onFlash }) {
               className="px-3 py-2 rounded-xl glass-input text-white"
             />
             <select
-              value={editingPlan.tierGranted || 'Pro Athlete'}
+              value={editingPlan.tierGranted || 'All-Access Pro'}
               onChange={(e) => setEditingPlan({ ...editingPlan, tierGranted: e.target.value })}
               className="px-3 py-2 rounded-xl glass-input text-white"
             >
-              <option className="bg-obsidian-900" value="Verified Starter">Verified Starter</option>
-              <option className="bg-obsidian-900" value="Pro Athlete">Pro Athlete</option>
-              <option className="bg-obsidian-900" value="Gold Elite Pro">Gold Elite Pro</option>
+              <option className="bg-obsidian-900" value="Free Starter">Free Mode</option>
+              <option className="bg-obsidian-900" value="All-Access Pro">Paid: All-Access Pro</option>
             </select>
             <input
               type="number"
@@ -160,14 +162,11 @@ export function AdminPlansModule({ onFlash }) {
             <div>
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[10px] font-bold uppercase text-amber-400">
-                  {plan.durationDays} Days · {plan.tierGranted || 'Pro'}
+                  {plan.durationDays} Days · All-Access Yearly
                 </span>
                 <div className="text-right">
-                  <span className="text-sm font-black text-emerald-300 block leading-none">
-                    ₹{(plan.priceINR ?? 99).toLocaleString('en-IN')}/mo
-                  </span>
-                  <span className="text-[10px] font-bold text-amber-300">
-                    ₹{(plan.yearlyPriceINR ?? 799).toLocaleString('en-IN')}/yr
+                  <span className="text-sm font-black text-amber-300 block leading-none">
+                    ₹{(plan.yearlyPriceINR ?? plan.priceINR ?? 249).toLocaleString('en-IN')}/yr
                   </span>
                 </div>
               </div>

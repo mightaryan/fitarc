@@ -15,10 +15,12 @@ import {
   MapPin,
   CreditCard,
   Smartphone,
-  Building2,
   Lock,
   Tag,
-  Calendar,
+  Crown,
+  AlertTriangle,
+  ExternalLink,
+  QrCode,
 } from 'lucide-react';
 import { TARGET_AREAS, WORKOUT_LOCATIONS } from '../../data/transformationPlans';
 import { useApp } from '../../context/AppContext';
@@ -26,25 +28,27 @@ import { useApp } from '../../context/AppContext';
 export function PlanSelectorModal({ isOpen, onClose }) {
   const {
     user,
-    selectTransformationPlan,
     managedPlans,
     siteSettings,
     hasPaidPlan,
     upgradeModalReason,
     setUpgradeModalReason,
-    setIsCustomPlanModalOpen,
+    publicIntegrations,
+    createPaymentOrderApi,
+    verifyPaymentApi,
+    openAuthModal,
   } = useApp();
 
-  const [billingCycle, setBillingCycle] = useState('monthly'); // 'monthly' | 'yearly'
   const [selectedArea, setSelectedArea] = useState(user.activePlan?.targetArea || 'belly_fat');
-  const [selectedDuration, setSelectedDuration] = useState(user.activePlan?.durationDays || 30);
   const [selectedLocation, setSelectedLocation] = useState(user.activePlan?.workoutLocation || 'home');
   const [step, setStep] = useState('configure'); // 'configure' | 'checkout'
-  const [paymentMethod, setPaymentMethod] = useState('upi');
+  const [paymentMethod, setPaymentMethod] = useState('razorpay');
   const [promoInput, setPromoInput] = useState('');
   const [promoApplied, setPromoApplied] = useState(false);
-  const [cardLast4, setCardLast4] = useState('4242');
-  const [upiIdInput, setUpiIdInput] = useState('');
+  const [upiOrder, setUpiOrder] = useState(null);
+  const [utrInput, setUtrInput] = useState('');
+  const [checkoutError, setCheckoutError] = useState('');
+  const [isProcessing, setIsProcessing] = useState(false);
   const [checkoutSuccess, setCheckoutSuccess] = useState(null);
 
   const activeCatalogPlans = useMemo(
@@ -54,28 +58,40 @@ export function PlanSelectorModal({ isOpen, onClose }) {
 
   const currentPlan = useMemo(() => {
     return (
-      activeCatalogPlans.find(
-        (p) => p.targetArea === selectedArea && p.durationDays === selectedDuration
-      ) ||
+      activeCatalogPlans.find((p) => p.targetArea === selectedArea && p.durationDays === 30) ||
       activeCatalogPlans.find((p) => p.targetArea === selectedArea) ||
       activeCatalogPlans[0]
     );
-  }, [activeCatalogPlans, selectedArea, selectedDuration]);
+  }, [activeCatalogPlans, selectedArea]);
+
+  const enabledGateways = useMemo(() => {
+    const pay = publicIntegrations?.payments || {};
+    const list = [];
+    if (pay.razorpay?.enabled) list.push({ id: 'razorpay', label: 'Razorpay', sub: 'UPI / Cards / NetBanking', icon: CreditCard });
+    if (pay.stripe?.enabled) list.push({ id: 'stripe', label: 'Stripe', sub: 'Cards / Apple Pay', icon: CreditCard });
+    if (pay.cashfree?.enabled) list.push({ id: 'cashfree', label: 'Cashfree', sub: 'Indian PG Instant', icon: Smartphone });
+    if (pay.upiDirect?.enabled) list.push({ id: 'upiDirect', label: 'Direct UPI', sub: pay.upiDirect.upiId || 'GPay / PhonePe', icon: QrCode });
+    return list;
+  }, [publicIntegrations]);
 
   if (!isOpen) return null;
+
+  const activeProvider = enabledGateways.some((g) => g.id === paymentMethod)
+    ? paymentMethod
+    : enabledGateways[0]?.id || '';
 
   const gateway = siteSettings?.paymentGateway || {};
   const validPromo = (gateway.promoCode || 'THATSFITESS20').toUpperCase();
   const discountPercent = promoApplied ? Number(gateway.promoDiscountPercent || 20) : 0;
-  const monthlyPrice = Number(currentPlan?.priceINR ?? 99);
-  const yearlyPrice = Number(currentPlan?.yearlyPriceINR ?? (monthlyPrice * 8));
-  const basePrice = billingCycle === 'yearly' ? yearlyPrice : monthlyPrice;
-  const baseMrp = billingCycle === 'yearly' ? Number(currentPlan?.yearlyMrpINR ?? 2999) : Number(currentPlan?.mrpINR ?? 499);
-  const discountedPrice = Math.max(0, Math.round(basePrice * (1 - discountPercent / 100)));
-  const finalAmount = discountedPrice;
+  const yearlyPrice = Number(currentPlan?.yearlyPriceINR ?? currentPlan?.priceINR ?? 249);
+  const yearlyMrp = Number(currentPlan?.yearlyMrpINR ?? currentPlan?.mrpINR ?? 999);
+  const finalAmount = Math.max(0, Math.round(yearlyPrice * (1 - discountPercent / 100)));
 
   const handleClose = () => {
     setStep('configure');
+    setUpiOrder(null);
+    setUtrInput('');
+    setCheckoutError('');
     setUpgradeModalReason?.(null);
     onClose();
   };
@@ -87,83 +103,200 @@ export function PlanSelectorModal({ isOpen, onClose }) {
     }
   };
 
-  const handleCompletePurchase = () => {
-    const methodLabel =
-      paymentMethod === 'upi'
-        ? `UPI Instant (${upiIdInput.trim() || 'GPay/PhonePe'})`
-        : paymentMethod === 'card'
-        ? `Card •••• ${cardLast4 || '4242'}`
-        : 'NetBanking Instant';
-
-    selectTransformationPlan(
-      {
-        ...currentPlan,
-        workoutLocation: selectedLocation,
-      },
-      {
-        billingCycle,
-        amountINR: finalAmount,
-        discountPercent,
-        method: methodLabel,
-        tierGranted: billingCycle === 'yearly' ? 'Gold Elite Pro' : currentPlan?.tierGranted || 'Pro Athlete',
-        status: 'Completed',
+  const loadRazorpaySdk = () =>
+    new Promise((resolve) => {
+      if (window.Razorpay) {
+        resolve(true);
+        return;
       }
-    );
+      const script = document.createElement('script');
+      script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+      script.onload = () => resolve(true);
+      script.onerror = () => resolve(false);
+      document.body.appendChild(script);
+    });
+
+  const activePlanPayload = {
+    ...(currentPlan || { id: 'all-access-30', title: 'ThatsFitess All-Access Protocol', durationDays: 30 }),
+    workoutLocation: selectedLocation,
+  };
+
+  const handleCompletePurchase = async () => {
+    setCheckoutError('');
+    if (!user?.isLoggedIn) {
+      setCheckoutError('Verify your Phone & Email OTP first so your ₹249/yr pass binds securely to your Vault account.');
+      return;
+    }
+    if (!activeProvider) {
+      setCheckoutError('No live payment gateway is configured yet. Admin must enable keys inside /admin -> API & Payment Keys.');
+      return;
+    }
+
+    setIsProcessing(true);
+    try {
+      const res = await createPaymentOrderApi?.({
+        provider: activeProvider,
+        promoCode: promoApplied ? validPromo : '',
+      });
+
+      if (!res?.ok) {
+        setIsProcessing(false);
+        setCheckoutError(res?.error || 'Could not initiate payment order.');
+        return;
+      }
+
+      if (activeProvider === 'upiDirect') {
+        setIsProcessing(false);
+        setUpiOrder(res.order);
+        return;
+      }
+
+      if (activeProvider === 'stripe') {
+        if (res.order?.checkoutUrl) {
+          window.location.href = res.order.checkoutUrl;
+          return;
+        }
+        setIsProcessing(false);
+        setCheckoutError('Stripe checkout URL missing from session response.');
+        return;
+      }
+
+      if (activeProvider === 'razorpay') {
+        const sdkOk = await loadRazorpaySdk();
+        if (!sdkOk || !window.Razorpay) {
+          setIsProcessing(false);
+          setCheckoutError('Could not load Razorpay Checkout SDK. Check internet connection or try Direct UPI.');
+          return;
+        }
+        const rzp = new window.Razorpay({
+          key: res.order.keyId,
+          amount: res.order.amountPaise,
+          currency: res.order.currency || 'INR',
+          name: siteSettings?.brandName || 'ThatsFitess',
+          description: 'All-Access Yearly Plan (₹249/yr)',
+          order_id: res.order.orderId,
+          prefill: {
+            name: user.name || '',
+            email: user.email || '',
+            contact: user.phone || '',
+          },
+          handler: async (rzpResp) => {
+            const ver = await verifyPaymentApi?.({
+              provider: 'razorpay',
+              razorpay_order_id: rzpResp.razorpay_order_id,
+              razorpay_payment_id: rzpResp.razorpay_payment_id,
+              razorpay_signature: rzpResp.razorpay_signature,
+              amountINR: res.finalAmountINR,
+              discountPercent,
+              planId: activePlanPayload.id,
+              planTitle: activePlanPayload.title,
+              activePlan: activePlanPayload,
+            });
+            setIsProcessing(false);
+            if (!ver?.ok) {
+              setCheckoutError(ver?.error || 'Payment signature verification failed.');
+              return;
+            }
+            setCheckoutSuccess(
+              `All-Access Yearly Pass activated (₹${res.finalAmountINR}/yr) — Every feature is now unlocked!`
+            );
+            setTimeout(() => {
+              setCheckoutSuccess(null);
+              handleClose();
+            }, 1300);
+          },
+          modal: {
+            ondismiss: () => setIsProcessing(false),
+          },
+        });
+        rzp.open();
+        return;
+      }
+
+      setIsProcessing(false);
+      setCheckoutError('Please use Razorpay, Stripe, or Direct UPI to complete checkout.');
+    } catch {
+      setIsProcessing(false);
+      setCheckoutError('Network error initializing checkout. Please try again.');
+    }
+  };
+
+  const handleSubmitUtr = async (e) => {
+    e.preventDefault();
+    setCheckoutError('');
+    const cleanUtr = utrInput.trim();
+    if (cleanUtr.length < 8) {
+      setCheckoutError('Enter a valid 12-digit UPI UTR / Transaction ID.');
+      return;
+    }
+    setIsProcessing(true);
+    const ver = await verifyPaymentApi?.({
+      provider: 'upiDirect',
+      utrReference: cleanUtr,
+      amountINR: upiOrder?.amountINR || finalAmount,
+      discountPercent,
+      planId: activePlanPayload.id,
+      planTitle: activePlanPayload.title,
+      activePlan: activePlanPayload,
+    });
+    setIsProcessing(false);
+    if (!ver?.ok) {
+      setCheckoutError(ver?.error || 'Could not submit UTR reference.');
+      return;
+    }
+    setUpiOrder(null);
+    setUtrInput('');
     setCheckoutSuccess(
-      `Switched to ${billingCycle === 'yearly' ? 'Yearly' : 'Monthly'} Paid Plan (₹${finalAmount.toLocaleString('en-IN')}) — Advanced workouts unlocked!`
+      `UPI Reference (${cleanUtr}) submitted! Status is Pending Admin approval in Payments Ledger.`
     );
     setTimeout(() => {
       setCheckoutSuccess(null);
       handleClose();
-    }, 1100);
+    }, 2000);
   };
 
   const getAreaIcon = (id) => {
     switch (id) {
-      case 'belly_fat': return <Flame className="w-4 h-4 text-amber-400" />;
-      case 'hiit_600': return <Zap className="w-4 h-4 text-rose-400" />;
-      case 'calisthenics': return <Award className="w-4 h-4 text-amber-400" />;
-      case 'thigh_fat': return <Target className="w-4 h-4 text-emerald-400" />;
-      case 'back_fat': return <Shield className="w-4 h-4 text-sky-400" />;
-      case 'overall_fat': return <Activity className="w-4 h-4 text-rose-400" />;
-      case 'yoga_mobility': return <Sparkles className="w-4 h-4 text-amber-300" />;
-      default: return <Target className="w-4 h-4 text-amber-400" />;
+      case 'belly_fat': return <Flame className="w-3.5 h-3.5 text-amber-400" />;
+      case 'hiit_600': return <Zap className="w-3.5 h-3.5 text-rose-400" />;
+      case 'calisthenics': return <Award className="w-3.5 h-3.5 text-amber-400" />;
+      case 'thigh_fat': return <Target className="w-3.5 h-3.5 text-emerald-400" />;
+      case 'back_fat': return <Shield className="w-3.5 h-3.5 text-sky-400" />;
+      case 'overall_fat': return <Activity className="w-3.5 h-3.5 text-rose-400" />;
+      case 'yoga_mobility': return <Sparkles className="w-3.5 h-3.5 text-amber-300" />;
+      default: return <Target className="w-3.5 h-3.5 text-amber-400" />;
     }
   };
 
   const getLocationIcon = (id) => {
     switch (id) {
-      case 'home': return <Home className="w-4 h-4 text-amber-400" />;
-      case 'gym': return <Dumbbell className="w-4 h-4 text-sky-400" />;
-      case 'calisthenics': return <Award className="w-4 h-4 text-emerald-400" />;
-      case 'yoga': return <Sun className="w-4 h-4 text-amber-300" />;
-      default: return <MapPin className="w-4 h-4 text-amber-400" />;
+      case 'home': return <Home className="w-3.5 h-3.5 text-amber-400" />;
+      case 'gym': return <Dumbbell className="w-3.5 h-3.5 text-sky-400" />;
+      case 'calisthenics': return <Award className="w-3.5 h-3.5 text-emerald-400" />;
+      case 'yoga': return <Sun className="w-3.5 h-3.5 text-amber-300" />;
+      default: return <MapPin className="w-3.5 h-3.5 text-amber-400" />;
     }
   };
 
   return (
     <div className="fixed inset-0 z-[75] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/85 backdrop-blur-xl animate-in fade-in duration-200">
-      <div className="relative w-full max-w-xl max-h-[92vh] glass-panel-glow rounded-t-3xl sm:rounded-3xl border border-amber-500/30 text-slate-100 shadow-2xl flex flex-col overflow-hidden">
+      <div className="relative w-full max-w-2xl max-h-[92vh] glass-panel-glow rounded-t-3xl sm:rounded-3xl border border-amber-500/30 text-slate-100 shadow-2xl flex flex-col overflow-hidden">
         {/* Header */}
         <div className="sticky top-0 z-20 flex items-center justify-between p-4 sm:p-5 bg-obsidian-900/95 backdrop-blur-md border-b border-amber-500/15">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-2xl bg-amber-500/20 text-amber-400 border border-amber-500/30 shadow-gold-glow-sm">
-              {step === 'checkout' ? <CreditCard className="w-5 h-5" /> : <Target className="w-5 h-5" />}
+              {step === 'checkout' ? <CreditCard className="w-5 h-5" /> : <Crown className="w-5 h-5" />}
             </div>
             <div>
               <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400">
                 {step === 'checkout'
-                  ? 'Secure Checkout'
-                  : !hasPaidPlan
-                  ? 'Switch From Free To Paid Plan'
-                  : 'Your Active Plan Options'}
+                  ? 'Secure Checkout · 1-Year Pass'
+                  : 'Simple 2-Mode Access'}
               </span>
               <h2 className="text-base sm:text-xl font-black text-white tracking-tight">
                 {step === 'checkout'
-                  ? 'Complete Plan Activation'
-                  : !hasPaidPlan
-                  ? 'Choose Monthly or Yearly Plan'
-                  : 'Transformation Plan Settings'}
+                  ? 'Activate All-Access Plan (₹249/yr)'
+                  : 'Free Mode or Paid All-Access'}
               </h2>
             </div>
           </div>
@@ -178,7 +311,7 @@ export function PlanSelectorModal({ isOpen, onClose }) {
         </div>
 
         {/* Body */}
-        <div className="p-4 sm:p-6 space-y-5 overflow-y-auto">
+        <div className="p-4 sm:p-6 space-y-4 overflow-y-auto">
           {checkoutSuccess && (
             <div className="p-4 rounded-2xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 text-xs font-bold flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
@@ -187,12 +320,12 @@ export function PlanSelectorModal({ isOpen, onClose }) {
           )}
 
           {upgradeModalReason && step === 'configure' && (
-            <div className="p-3.5 rounded-2xl bg-amber-500/15 border border-amber-400/40 text-amber-200 text-xs flex items-center gap-2.5">
+            <div className="p-3 rounded-2xl bg-amber-500/15 border border-amber-400/40 text-amber-200 text-xs flex items-center gap-2.5">
               <Lock className="w-4 h-4 text-amber-300 shrink-0" />
               <div>
                 <span className="font-bold block text-white">{upgradeModalReason}</span>
                 <span className="text-[11px] text-amber-200/80">
-                  Switch from Free to a Paid Monthly (from ₹99/mo) or Yearly pass below to unlock Advanced workouts immediately.
+                  Switch from Free Mode to our single ₹249/year Paid Plan to unlock everything.
                 </span>
               </div>
             </div>
@@ -200,192 +333,204 @@ export function PlanSelectorModal({ isOpen, onClose }) {
 
           {step === 'configure' ? (
             <>
-              {/* Monthly vs Yearly Billing Toggle */}
-              <div className="p-1.5 rounded-2xl bg-black/60 border border-amber-500/25 grid grid-cols-2 gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => setBillingCycle('monthly')}
-                  className={`py-2.5 px-3 rounded-xl text-xs font-black transition flex items-center justify-center gap-2 ${
-                    billingCycle === 'monthly'
-                      ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-black shadow-gold-glow-sm'
-                      : 'text-slate-300 hover:text-white'
+              {/* STRICT 2-MODE SELECTOR: FREE MODE vs 1 YEARLY PAID PLAN (₹249/yr) */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                {/* MODE 1: FREE */}
+                <div
+                  className={`p-4 rounded-2xl border flex flex-col justify-between space-y-3 ${
+                    !hasPaidPlan
+                      ? 'bg-emerald-950/20 border-emerald-500/45 shadow-lg'
+                      : 'bg-obsidian-900/75 border-white/10'
                   }`}
                 >
-                  <Calendar className="w-3.5 h-3.5" />
-                  <span>Monthly · From ₹99/mo</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setBillingCycle('yearly')}
-                  className={`py-2.5 px-3 rounded-xl text-xs font-black transition flex items-center justify-center gap-1.5 ${
-                    billingCycle === 'yearly'
-                      ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-black shadow-lg'
-                      : 'text-slate-300 hover:text-white'
-                  }`}
-                >
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>Yearly · Save 35%</span>
-                </button>
-              </div>
+                  <div className="space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-black uppercase tracking-wider text-emerald-300">
+                        Free Mode
+                      </span>
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/10 text-slate-200">
+                        {!hasPaidPlan ? 'Active' : '₹0 Forever'}
+                      </span>
+                    </div>
+                    <div className="flex items-baseline gap-1">
+                      <span className="text-2xl font-black text-white">₹0</span>
+                      <span className="text-xs text-slate-400">/ forever</span>
+                    </div>
+                    <ul className="space-y-1.5 text-[11px] text-slate-300">
+                      <li className="flex items-start gap-1.5">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                        <span>Beginner &amp; Intermediate Exercises</span>
+                      </li>
+                      <li className="flex items-start gap-1.5">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                        <span>Body-Part Timers &amp; Voice Cues</span>
+                      </li>
+                      <li className="flex items-start gap-1.5">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                        <span>Food Diary, Water, Steps &amp; Weight Logs</span>
+                      </li>
+                      <li className="flex items-start gap-1.5 text-slate-500">
+                        <Lock className="w-3.5 h-3.5 text-slate-500 shrink-0 mt-0.5" />
+                        <span>Advanced Programs &amp; AI Plans Locked</span>
+                      </li>
+                    </ul>
+                  </div>
 
-              <div className="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-                <div>
-                  <span className="font-bold text-emerald-300">Beginner Free vs Paid Comparison</span>
-                  <span className="text-slate-300 block text-[11px]">
-                    Free includes Beginner/Inter. workouts &amp; custom builder · Paid unlocks all Advanced training &amp; guidance.
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    handleClose();
-                    setIsCustomPlanModalOpen?.(true);
-                  }}
-                  className="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-white font-bold hover:bg-white/15 transition shrink-0"
-                >
-                  Free Custom Plan
-                </button>
-              </div>
-
-              <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400 block mb-2">
-                  1 · Choose Your Focus Goal
-                </span>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                  {TARGET_AREAS.map((area) => (
+                  {hasPaidPlan ? (
                     <button
-                      key={area.id}
-                      onClick={() => setSelectedArea(area.id)}
-                      className={`p-3 rounded-2xl border text-left transition-all active:scale-95 flex flex-col justify-between ${
-                        selectedArea === area.id
-                          ? 'bg-amber-500/20 border-amber-400 text-white shadow-gold-glow-sm'
-                          : 'bg-obsidian-850/80 border-white/5 text-slate-300 hover:border-amber-500/30'
-                      }`}
+                      type="button"
+                      onClick={() => {
+                        downgradeToFreePlan?.();
+                        handleClose();
+                      }}
+                      className="w-full py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-slate-300 transition"
                     >
-                      <div className="flex items-center justify-between w-full mb-1">
-                        {getAreaIcon(area.id)}
-                        {selectedArea === area.id && <CheckCircle2 className="w-3.5 h-3.5 text-amber-400" />}
-                      </div>
-                      <span className="text-xs font-bold leading-tight">{area.label}</span>
+                      Switch to Free Mode
                     </button>
-                  ))}
+                  ) : (
+                    <div className="w-full py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-center text-xs font-bold text-emerald-300">
+                      Current Mode
+                    </div>
+                  )}
+                </div>
+
+                {/* MODE 2: PAID ALL-ACCESS (ONLY 1 PLAN — ₹249/YEAR) */}
+                <div
+                  className={`p-4 rounded-2xl border flex flex-col justify-between space-y-3 relative ${
+                    hasPaidPlan
+                      ? 'bg-amber-500/15 border-amber-400 shadow-gold-glow-sm'
+                      : 'bg-gradient-to-br from-amber-500/15 via-obsidian-900 to-black border-amber-400/60 shadow-gold-glow-sm'
+                  }`}
+                >
+                  <div className="space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-black uppercase tracking-wider text-amber-300 flex items-center gap-1">
+                        <Sparkles className="w-3.5 h-3.5" /> Paid All-Access
+                      </span>
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-500 text-black uppercase">
+                        1 Year · All Unlocked
+                      </span>
+                    </div>
+                    <div className="flex items-baseline gap-2">
+                      <span className="text-3xl font-black text-white">
+                        ₹{yearlyPrice.toLocaleString('en-IN')}
+                      </span>
+                      <span className="text-xs font-bold text-amber-300">/ year</span>
+                      {yearlyMrp > yearlyPrice && (
+                        <span className="text-xs text-slate-500 line-through">
+                          ₹{yearlyMrp.toLocaleString('en-IN')}
+                        </span>
+                      )}
+                    </div>
+                    <ul className="space-y-1.5 text-[11px] text-slate-200">
+                      <li className="flex items-start gap-1.5">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
+                        <span>Every Advanced &amp; Pro Exercise Unlocked</span>
+                      </li>
+                      <li className="flex items-start gap-1.5">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
+                        <span>Unlimited AI Exercise &amp; Custom Plan Builder</span>
+                      </li>
+                      <li className="flex items-start gap-1.5">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
+                        <span>All 210+ Health Blog Pro Action Guides</span>
+                      </li>
+                      <li className="flex items-start gap-1.5">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
+                        <span>AI Meal Photo Scanner &amp; Priority Support</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setStep('checkout')}
+                    className="w-full py-2.5 rounded-xl gold-btn text-xs font-black flex items-center justify-center gap-1.5 shadow-gold-glow-sm active:scale-95 transition"
+                  >
+                    <Crown className="w-3.5 h-3.5" />
+                    <span>
+                      {hasPaidPlan
+                        ? 'Update Active Routine'
+                        : `Unlock Everything · ₹${yearlyPrice}/yr →`}
+                    </span>
+                  </button>
                 </div>
               </div>
 
-              <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400 block mb-2">
-                  2 · Program Tier
-                </span>
-                <div className="grid grid-cols-3 gap-2.5">
-                  {[
-                    { days: 30, name: 'Starter', m: 99, y: 799 },
-                    { days: 60, name: 'Pro', m: 199, y: 1299 },
-                    { days: 90, name: 'Gold Elite', m: 299, y: 1999 },
-                  ].map((d) => {
-                    const matched = activeCatalogPlans.find(
-                      (p) => p.targetArea === selectedArea && p.durationDays === d.days
-                    );
-                    const dispPrice =
-                      billingCycle === 'yearly'
-                        ? matched?.yearlyPriceINR ?? d.y
-                        : matched?.priceINR ?? d.m;
-                    return (
+              {/* Optional Personal Starting Focus & Location */}
+              <div className="p-3.5 rounded-2xl bg-black/45 border border-white/10 space-y-3">
+                <div>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400 block mb-1.5">
+                    Choose Starting Focus (Included inside Paid Pass)
+                  </span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {TARGET_AREAS.map((area) => (
                       <button
-                        key={d.days}
-                        onClick={() => setSelectedDuration(d.days)}
-                        className={`p-3 rounded-2xl border text-center transition-all active:scale-95 ${
-                          selectedDuration === d.days
-                            ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-black border-amber-400 font-bold shadow-gold-glow-sm'
-                            : 'bg-obsidian-850 border-white/5 text-slate-300 hover:border-amber-500/30'
+                        key={area.id}
+                        type="button"
+                        onClick={() => setSelectedArea(area.id)}
+                        className={`px-2.5 py-1.5 rounded-xl border text-[11px] font-bold transition flex items-center gap-1.5 ${
+                          selectedArea === area.id
+                            ? 'bg-amber-500/20 border-amber-400 text-white'
+                            : 'bg-obsidian-900 border-white/10 text-slate-300'
                         }`}
                       >
-                        <div className="text-sm sm:text-base font-black">{d.name}</div>
-                        <div className="text-xs font-extrabold mt-0.5">
-                          ₹{dispPrice.toLocaleString('en-IN')}/{billingCycle === 'yearly' ? 'yr' : 'mo'}
-                        </div>
-                        <div className={`text-[10px] mt-0.5 ${selectedDuration === d.days ? 'text-black/75' : 'text-slate-400'}`}>
-                          {d.days}d Split · Unlocks Adv.
-                        </div>
+                        {getAreaIcon(area.id)}
+                        <span>{area.label}</span>
                       </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400 block mb-2">
-                  3 · Workout Environment
-                </span>
-                <div className="grid grid-cols-2 gap-2.5">
-                  {WORKOUT_LOCATIONS.map((loc) => (
-                    <button
-                      key={loc.id}
-                      onClick={() => setSelectedLocation(loc.id)}
-                      className={`p-3 rounded-2xl border text-left transition-all active:scale-95 flex flex-col justify-between ${
-                        selectedLocation === loc.id
-                          ? 'bg-amber-500/20 border-amber-400 text-white shadow-gold-glow-sm'
-                          : 'bg-obsidian-850/80 border-white/5 text-slate-300 hover:border-amber-500/30'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between w-full mb-1">
-                        <div className="flex items-center gap-1.5">
-                          {getLocationIcon(loc.id)}
-                          <span className="text-xs font-bold leading-tight">{loc.label}</span>
-                        </div>
-                        {selectedLocation === loc.id && <CheckCircle2 className="w-3.5 h-3.5 text-amber-400" />}
-                      </div>
-                      <p className="text-[10px] text-slate-400 line-clamp-1">{loc.desc}</p>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {currentPlan && (
-                <div className="p-4 rounded-2xl bg-gradient-to-br from-obsidian-850 to-obsidian-900 border border-amber-500/30 space-y-2">
-                  <div className="flex items-center justify-between gap-2">
-                    <div>
-                      <h3 className="text-base font-black text-white">{currentPlan.title}</h3>
-                      <span className="text-[11px] text-emerald-300 font-semibold">
-                        Unlocks all Advanced Workouts + Personalized Macros
-                      </span>
-                    </div>
-                    <div className="text-right shrink-0">
-                      <span className="text-[10px] line-through text-slate-500 block">
-                        ₹{baseMrp.toLocaleString('en-IN')}
-                      </span>
-                      <span className="text-lg font-black text-amber-300">
-                        ₹{basePrice.toLocaleString('en-IN')}/{billingCycle === 'yearly' ? 'yr' : 'mo'}
-                      </span>
-                    </div>
+                    ))}
                   </div>
                 </div>
-              )}
+
+                <div>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400 block mb-1.5">
+                    Training Environment
+                  </span>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                    {WORKOUT_LOCATIONS.map((loc) => (
+                      <button
+                        key={loc.id}
+                        type="button"
+                        onClick={() => setSelectedLocation(loc.id)}
+                        className={`px-2.5 py-1.5 rounded-xl border text-[11px] font-bold transition flex items-center gap-1.5 ${
+                          selectedLocation === loc.id
+                            ? 'bg-amber-500/20 border-amber-400 text-white'
+                            : 'bg-obsidian-900 border-white/10 text-slate-300'
+                        }`}
+                      >
+                        {getLocationIcon(loc.id)}
+                        <span className="truncate">{loc.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
             </>
           ) : (
             <div className="space-y-4">
-              {currentPlan && (
-                <div className="p-4 rounded-2xl bg-black/50 border border-amber-500/25 flex items-center justify-between gap-2">
-                  <div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400">
-                      {billingCycle === 'yearly' ? 'Yearly Subscription' : 'Monthly Plan'} · Switching Free → Paid
-                    </span>
-                    <h3 className="text-base font-extrabold text-white">{currentPlan.title}</h3>
-                    <span className="text-[11px] text-slate-400">
-                      Unlocks all Advanced Exercises &amp; Voice Coaching
-                    </span>
-                  </div>
-                  <div className="text-right">
-                    <span className="text-xl font-black text-amber-300">
-                      ₹{finalAmount.toLocaleString('en-IN')}
-                    </span>
-                    {promoApplied && (
-                      <span className="block text-[10px] text-emerald-400 font-bold">
-                        {discountPercent}% Off Applied
-                      </span>
-                    )}
-                  </div>
+              <div className="p-4 rounded-2xl bg-black/50 border border-amber-500/25 flex items-center justify-between gap-2">
+                <div>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400">
+                    Yearly Subscription · All Features Unlocked
+                  </span>
+                  <h3 className="text-base font-extrabold text-white">
+                    {currentPlan?.title || 'ThatsFitess All-Access Pass'}
+                  </h3>
+                  <span className="text-[11px] text-slate-400">
+                    Unlocks every Advanced workout, AI exercise &amp; 1-year Pro access
+                  </span>
                 </div>
-              )}
+                <div className="text-right shrink-0">
+                  <span className="text-xl font-black text-amber-300">
+                    ₹{finalAmount.toLocaleString('en-IN')}/yr
+                  </span>
+                  {promoApplied && (
+                    <span className="block text-[10px] text-emerald-400 font-bold">
+                      {discountPercent}% Off Applied
+                    </span>
+                  )}
+                </div>
+              </div>
 
               <form onSubmit={handleApplyPromo} className="flex gap-2">
                 <div className="relative flex-1">
@@ -406,54 +551,108 @@ export function PlanSelectorModal({ isOpen, onClose }) {
                 </button>
               </form>
 
+              {checkoutError && (
+                <div className="p-3 rounded-2xl bg-rose-500/15 border border-rose-500/35 text-xs font-semibold text-rose-200 flex items-start gap-2">
+                  <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                  <span>{checkoutError}</span>
+                </div>
+              )}
+
+              {!user?.isLoggedIn && (
+                <div className="p-4 rounded-2xl bg-amber-500/15 border border-amber-400/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="text-xs text-slate-200">
+                    <strong className="text-amber-300 block mb-0.5">Verify Your Account First</strong>
+                    Sign in with compulsory Phone + Email OTP so your ₹249/yr subscription stays securely linked.
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      handleClose();
+                      openAuthModal?.('auth');
+                    }}
+                    className="px-3.5 py-2 rounded-xl gold-btn text-xs font-black shrink-0"
+                  >
+                    Verify OTP →
+                  </button>
+                </div>
+              )}
+
               <div className="space-y-2">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400 block">
-                  Payment Method ({gateway.provider || 'Razorpay / UPI'}):
+                  Select Live Payment Method:
                 </span>
-                <div className="grid grid-cols-3 gap-2">
-                  {[
-                    { id: 'upi', label: 'UPI', sub: 'GPay / PhonePe', icon: Smartphone },
-                    { id: 'card', label: 'Card', sub: 'Visa / RuPay', icon: CreditCard },
-                    { id: 'netbanking', label: 'Bank', sub: 'NetBanking', icon: Building2 },
-                  ].map((m) => {
-                    const Icon = m.icon;
-                    return (
-                      <button
-                        key={m.id}
-                        type="button"
-                        onClick={() => setPaymentMethod(m.id)}
-                        className={`p-3 rounded-2xl border text-left transition flex flex-col gap-1 ${
-                          paymentMethod === m.id
-                            ? 'bg-amber-500/20 border-amber-400 text-white'
-                            : 'bg-obsidian-850 border-white/10 text-slate-300'
-                        }`}
-                      >
-                        <Icon className="w-4 h-4 text-amber-400" />
-                        <span className="text-xs font-bold">{m.label}</span>
-                        <span className="text-[10px] text-slate-400">{m.sub}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {paymentMethod === 'upi' && (
-                  <input
-                    type="text"
-                    placeholder={`Enter UPI ID (Pay to ${gateway.upiId || 'thatsfitess.pay@okhdfcbank'})`}
-                    value={upiIdInput}
-                    onChange={(e) => setUpiIdInput(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl glass-input text-xs text-white mt-2"
-                  />
+                {enabledGateways.length === 0 ? (
+                  <div className="p-4 rounded-2xl bg-black/50 border border-white/10 text-xs text-slate-300">
+                    No active payment API is enabled yet. Owner can enter Razorpay, Stripe, Cashfree, or UPI API keys inside <strong className="text-amber-300">/admin → API &amp; Payment Keys</strong>.
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    {enabledGateways.map((m) => {
+                      const Icon = m.icon;
+                      return (
+                        <button
+                          key={m.id}
+                          type="button"
+                          onClick={() => {
+                            setPaymentMethod(m.id);
+                            setUpiOrder(null);
+                            setCheckoutError('');
+                          }}
+                          className={`p-3 rounded-2xl border text-left transition flex flex-col gap-1 ${
+                            activeProvider === m.id
+                              ? 'bg-amber-500/20 border-amber-400 text-white'
+                              : 'bg-obsidian-850 border-white/10 text-slate-300 hover:border-white/25'
+                          }`}
+                        >
+                          <Icon className="w-4 h-4 text-amber-400" />
+                          <span className="text-xs font-bold">{m.label}</span>
+                          <span className="text-[10px] text-slate-400 truncate">{m.sub}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
                 )}
-                {paymentMethod === 'card' && (
-                  <input
-                    type="text"
-                    maxLength={4}
-                    placeholder="Card last 4 digits (e.g. 4242)"
-                    value={cardLast4}
-                    onChange={(e) => setCardLast4(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl glass-input text-xs text-white font-mono mt-2"
-                  />
+
+                {upiOrder && activeProvider === 'upiDirect' && (
+                  <form
+                    onSubmit={handleSubmitUtr}
+                    className="p-4 rounded-2xl bg-black/60 border border-amber-500/35 space-y-3 mt-2"
+                  >
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                      <div>
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400 block">
+                          Direct UPI Payment Order
+                        </span>
+                        <span className="text-xs font-bold text-white">
+                          Pay ₹{upiOrder.amountINR} to <span className="font-mono text-amber-300">{upiOrder.upiId}</span>
+                        </span>
+                      </div>
+                      <a
+                        href={upiOrder.upiUri}
+                        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-bold hover:bg-amber-500/30"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" />
+                        Open UPI App
+                      </a>
+                    </div>
+                    <div className="flex flex-col sm:flex-row gap-2">
+                      <input
+                        type="text"
+                        value={utrInput}
+                        onChange={(e) => setUtrInput(e.target.value)}
+                        placeholder="Enter 12-digit UPI UTR / Ref ID after payment"
+                        className="flex-1 px-3.5 py-2.5 rounded-xl glass-input text-xs text-white font-mono"
+                        required
+                      />
+                      <button
+                        type="submit"
+                        disabled={isProcessing}
+                        className="gold-btn px-4 py-2.5 rounded-xl text-xs font-black disabled:opacity-60"
+                      >
+                        {isProcessing ? 'Submitting...' : 'Submit UTR for Approval'}
+                      </button>
+                    </div>
+                  </form>
                 )}
               </div>
             </div>
@@ -465,18 +664,29 @@ export function PlanSelectorModal({ isOpen, onClose }) {
           {step === 'checkout' ? (
             <>
               <button
-                onClick={() => setStep('configure')}
+                onClick={() => {
+                  setUpiOrder(null);
+                  setCheckoutError('');
+                  setStep('configure');
+                }}
                 className="px-4 py-2.5 rounded-xl border border-white/10 text-xs sm:text-sm font-semibold text-slate-300 hover:bg-white/5 transition"
               >
                 ← Back
               </button>
-              <button
-                onClick={handleCompletePurchase}
-                className="gold-btn px-6 py-2.5 rounded-xl text-xs sm:text-sm font-black flex items-center gap-2 shadow-gold-glow active:scale-95"
-              >
-                <CheckCircle2 className="w-4 h-4" />
-                <span>Pay ₹{finalAmount.toLocaleString('en-IN')} &amp; Unlock</span>
-              </button>
+              {!upiOrder && (
+                <button
+                  onClick={handleCompletePurchase}
+                  disabled={isProcessing || !user?.isLoggedIn || !activeProvider}
+                  className="gold-btn px-6 py-2.5 rounded-xl text-xs sm:text-sm font-black flex items-center gap-2 shadow-gold-glow active:scale-95 disabled:opacity-50"
+                >
+                  <CheckCircle2 className="w-4 h-4" />
+                  <span>
+                    {isProcessing
+                      ? 'Creating Payment Order...'
+                      : `Pay ₹${finalAmount.toLocaleString('en-IN')}/yr & Unlock All`}
+                  </span>
+                </button>
+              )}
             </>
           ) : (
             <>
@@ -492,7 +702,7 @@ export function PlanSelectorModal({ isOpen, onClose }) {
               >
                 <Sparkles className="w-4 h-4" />
                 <span>
-                  Switch to Paid · ₹{basePrice.toLocaleString('en-IN')}/{billingCycle === 'yearly' ? 'yr' : 'mo'}
+                  Unlock Everything · ₹{yearlyPrice.toLocaleString('en-IN')}/yr
                 </span>
               </button>
             </>

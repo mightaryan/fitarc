@@ -81,7 +81,7 @@ export function AdminOverviewModule({ onFlash, onNavigateModule }) {
           </span>
           <div className="text-2xl sm:text-3xl font-black text-white">{usersList.length}</div>
           <span className="text-[11px] text-slate-400 block">
-            {usersList.filter((u) => u.memberTier === 'Gold Elite Pro').length} Gold Elite ·{' '}
+            {usersList.filter((u) => u.hasPaidPlan).length} Paid ·{' '}
             {usersList.filter((u) => u.role === 'admin').length} Admin
           </span>
         </div>

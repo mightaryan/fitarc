@@ -33,7 +33,7 @@ const FEATURE_MATRIX = [
   { feature: 'User Custom Plan Architect (Goal + Multi Exercise Types)', thatsfitess: true, healthify: false, leap: false },
   { feature: 'On-Demand AI Exercise Synthesizer', thatsfitess: true, healthify: false, leap: false },
   { feature: 'Trustified™ Lab-Verified Supplement Shop Magazine', thatsfitess: true, healthify: false, leap: false },
-  { feature: 'iOS & Android Installable PWA + ₹99 Starter Plans', thatsfitess: true, healthify: false, leap: false },
+  { feature: 'Free Mode + Single ₹249/yr All-Access Paid Plan', thatsfitess: true, healthify: false, leap: false },
 ];
 
 const PROBLEMS_SOLVED = [
@@ -47,7 +47,7 @@ const PROBLEMS_SOLVED = [
   },
   {
     title: 'No Unfair Paywalls Before You Build a Habit',
-    desc: 'Instead of locking everything on Day 1 behind expensive annual subscriptions, all Beginner movements, hydration/meal tracking, and health guides stay open free—with optional ₹99/mo+ upgrades.',
+    desc: 'Instead of locking everything on Day 1 behind expensive subscriptions, all Beginner movements, hydration/meal tracking, and health guides stay open Free — with 1 single optional ₹249/year upgrade unlocking everything.',
   },
   {
     title: 'Fixing Supplement Guesswork',
@@ -91,9 +91,9 @@ const BEGINNER_PATH = [
     desc: 'Log water, steps, sleep, and meals in seconds, or explore the /blog articles tailored for blood sugar, heart health, posture, and steady belly-fat reduction.',
   },
   {
-    step: '04 · Scale When Ready',
-    title: 'Unlock Advanced & Custom Plans from ₹99',
-    desc: 'Once consistent, unlock Advanced workouts or customize multi-discipline Monthly/Yearly schedules inside Plans starting at just ₹99/month.',
+    step: '04 · All Features for ₹249/yr',
+    title: 'Free Forever or ₹249/Year Full Unlock',
+    desc: 'Stay on Free mode as long as you want — or switch once to our single ₹249/year Paid Plan to unlock all Advanced workouts, custom plan builder & AI exercises.',
   },
 ];
 
@@ -117,13 +117,13 @@ export function AboutSection() {
           <ThatsFitessLogo
             brandName={brand}
             tagline={siteSettings?.tagline}
-            logoStyle={siteSettings?.logoStyle || 'flame_kinetic'}
+            logoStyle={siteSettings?.logoStyle || 'emblem_badge'}
             customLogoUrl={siteSettings?.customLogoUrl}
             showTagline
             size="lg"
           />
           <span className="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold">
-            Production Release · Plans Starting ₹99
+            Free Mode + ₹249/yr All-Access
           </span>
         </div>
 
@@ -144,7 +144,7 @@ export function AboutSection() {
               onClick={() => setIsPlanModalOpen(true)}
               className="gold-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black shadow-gold-glow-sm"
             >
-              Plans Starting ₹99/mo &amp; Yearly
+              Unlock All Features · ₹249/yr
             </button>
           )}
           <button

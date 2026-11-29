@@ -19,7 +19,13 @@ import { YOGA_AND_HOME_WORKOUTS } from '../../data/yogaAndHomeWorkouts';
 import { MASTER_EXERCISE_CATALOG } from '../../data/allExercisesMaster';
 import { TROUBLE_ZONE_PLANS, HOME_WORKOUTS_EXPANDED } from '../../data/homeWorkoutsExpanded';
 import { CALISTHENICS_EXERCISES } from '../../data/calisthenicsExercises';
-import { BODY_PART_SETS, DURATION_OPTIONS, buildBodyPartSession } from '../../data/hiitAndLeapWorkouts';
+import {
+  BODY_PART_SETS,
+  DURATION_OPTIONS,
+  buildBodyPartSession,
+  buildCustomPlanDaySession,
+  getTodaysCustomPlanDay,
+} from '../../data/hiitAndLeapWorkouts';
 import { HealthifySuite } from '../wellness/HealthifySuite';
 import { PwaInstallPrompt } from '../common/PwaInstallPrompt';
 import { mergeManagedCatalog } from '../../utils/adminCatalogHelpers';
@@ -87,7 +93,13 @@ export function HomeSection() {
       bodyPartId,
       durationMinutes,
       level: 'Intermediate',
-      catalogExercises: [...HOME_WORKOUTS_EXPANDED, ...CALISTHENICS_EXERCISES, ...YOGA_AND_HOME_WORKOUTS],
+      catalogExercises: [
+        ...(Array.isArray(user?.customAiExercises) ? user.customAiExercises : []),
+        ...(Array.isArray(customExercises) ? customExercises : []),
+        ...HOME_WORKOUTS_EXPANDED,
+        ...CALISTHENICS_EXERCISES,
+        ...YOGA_AND_HOME_WORKOUTS,
+      ],
       userWeightKg: user?.currentWeight || 75,
     });
     setActiveGuidedSession?.({
@@ -95,6 +107,23 @@ export function HomeSection() {
       badge: built.badge,
       exercises: built.exercises,
     });
+  };
+
+  const launchCustomPlanDaySession = (dayRow = null) => {
+    if (!user?.activePlan) return;
+    const built = buildCustomPlanDaySession({
+      plan: user.activePlan,
+      dayRow,
+      catalogExercises: [
+        ...(Array.isArray(user?.customAiExercises) ? user.customAiExercises : []),
+        ...(Array.isArray(customExercises) ? customExercises : []),
+        ...HOME_WORKOUTS_EXPANDED,
+        ...CALISTHENICS_EXERCISES,
+        ...YOGA_AND_HOME_WORKOUTS,
+      ],
+      userWeightKg: user?.currentWeight || 75,
+    });
+    setActiveGuidedSession?.(built);
   };
 
   const launchTroubleZoneSession = (zoneId = 'belly_fat') => {
@@ -224,7 +253,7 @@ export function HomeSection() {
               <h2 className="text-xl sm:text-4xl lg:text-[2.5rem] font-black text-white tracking-tight leading-[1.15]">
                 {siteSettings?.heroTitle || 'Start Stronger with Easy Home Workouts, 30m HIIT & '}{' '}
                 <span className="gold-gradient-text">
-                  {hasPaidPlan ? 'All Features Unlocked' : (siteSettings?.heroHighlight || 'Plans from ₹99')}
+                  {hasPaidPlan ? 'All Features Unlocked' : (siteSettings?.heroHighlight || 'All-Access ₹249/yr')}
                 </span>
               </h2>
 
@@ -237,10 +266,10 @@ export function HomeSection() {
                 {!hasPaidPlan && (
                   <button
                     type="button"
-                    onClick={() => openPlanUpgradeModal?.('Switch from Free to Monthly or Yearly Paid Plan')}
+                    onClick={() => openPlanUpgradeModal?.('Unlock all features with our ₹249/year Paid Plan')}
                     className="gold-btn px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-black shadow-gold-glow-sm active:scale-95 transition"
                   >
-                    {siteSettings?.heroPrimaryCta || 'View Plans · From ₹99/mo'}
+                    {siteSettings?.heroPrimaryCta || 'Unlock All · ₹249/yr'}
                   </button>
                 )}
                 <button
@@ -257,7 +286,7 @@ export function HomeSection() {
                 <button
                   type="button"
                   onClick={() => setIsCustomPlanModalOpen?.(true)}
-                  className="hidden sm:inline-flex px-4 py-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-slate-200 transition"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl sm:rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-slate-200 transition active:scale-95"
                 >
                   ✨ Create Custom Plan
                 </button>
@@ -268,8 +297,8 @@ export function HomeSection() {
             <div className="hidden md:grid grid-cols-2 gap-2.5 lg:w-80 shrink-0">
               {[
                 !hasPaidPlan
-                  ? { val: '₹99/mo', label: 'Monthly & Yearly', sub: 'Unlock Advanced Plans' }
-                  : { val: 'Active', label: 'Plan Unlocked', sub: 'All Levels Ready' },
+                  ? { val: '₹249/yr', label: '1 Paid Plan Only', sub: 'All Features Unlocked' }
+                  : { val: 'Unlocked', label: 'All-Access Paid', sub: 'Every Feature Ready' },
                 { val: '30 Min', label: 'HIIT & Body Parts', sub: 'HD Guides + Voice' },
                 { val: '2,000+', label: 'Beginner Exercises', sub: 'Step-by-Step Guides' },
                 { val: 'Shop', label: 'Verified Store', sub: 'Amazon & Flipkart' },
@@ -319,9 +348,9 @@ export function HomeSection() {
               {user.name?.slice(0, 2).toUpperCase() || 'AV'}
             </div>
             <div>
-              <span className="text-[9px] uppercase tracking-wider text-amber-400 font-bold block">Tier</span>
+              <span className="text-[9px] uppercase tracking-wider text-amber-400 font-bold block">Plan</span>
               <span className="text-xs font-bold text-white group-hover:text-amber-300 transition">
-                {user.memberTier || 'Gold Elite Pro'}
+                {hasPaidPlan ? 'All-Access (₹249/yr)' : 'Free Starter'}
               </span>
             </div>
           </button>
@@ -559,7 +588,7 @@ export function HomeSection() {
       {/* 2C. HEALTHIFY DAILY TELEMETRY BAR (Water, Steps, Sleep, Fasting, AI Coach) */}
       {siteSettings?.healthifySuiteEnabled !== false && <HealthifySuite compact />}
 
-      {/* 3. ACTIVE TRANSFORMATION SPRINT CARD (30 / 60 / 90 DAYS) */}
+      {/* 3. ACTIVE TRANSFORMATION SPRINT / CUSTOM PLAN CARD */}
       {user.activePlan && (
         <div className="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-amber-500/15 via-amber-600/10 to-obsidian-850 border border-amber-500/30 shadow-xl space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -570,10 +599,10 @@ export function HomeSection() {
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400">
-                    Active Transformation Protocol
+                    {user.activePlan.isCustomUserPlan ? 'Active Custom Workout Blueprint' : 'Active Transformation Protocol'}
                   </span>
                   <span className="px-2 py-0.5 rounded text-[10px] font-extrabold bg-amber-500/20 text-amber-300 border border-amber-500/30">
-                    Day {user.activePlan.currentDay || 5} of {user.activePlan.durationDays}
+                    Day {user.activePlan.currentDay || 1} of {user.activePlan.durationDays}
                   </span>
                 </div>
                 <h3 className="text-base sm:text-lg font-extrabold text-white tracking-tight mt-0.5">
@@ -582,13 +611,30 @@ export function HomeSection() {
               </div>
             </div>
 
-            <button
-              onClick={() => setIsPlanModalOpen(true)}
-              className="px-3.5 py-1.5 rounded-xl bg-black/50 border border-amber-500/30 text-amber-300 text-xs font-bold hover:bg-amber-500/15 transition flex items-center gap-1.5 self-start sm:self-auto active:scale-95"
-            >
-              <span>Change Plan</span>
-              <ChevronRight className="w-3.5 h-3.5" />
-            </button>
+            <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+              {user.activePlan.isCustomUserPlan && (
+                <button
+                  type="button"
+                  onClick={() => launchCustomPlanDaySession(getTodaysCustomPlanDay(user.activePlan))}
+                  className="gold-btn px-4 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 shadow-gold-glow-sm active:scale-95 transition"
+                >
+                  <Play className="w-3.5 h-3.5 fill-current" />
+                  <span>Start Today&apos;s Workout</span>
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() =>
+                  user.activePlan.isCustomUserPlan
+                    ? setIsCustomPlanModalOpen?.(true)
+                    : setIsPlanModalOpen(true)
+                }
+                className="px-3.5 py-2 rounded-xl bg-black/50 border border-amber-500/30 text-amber-300 text-xs font-bold hover:bg-amber-500/15 transition flex items-center gap-1.5 active:scale-95"
+              >
+                <span>{user.activePlan.isCustomUserPlan ? 'Edit Custom Plan' : 'Change Plan'}</span>
+                <ChevronRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
 
           {/* Progress Bar */}
@@ -596,18 +642,49 @@ export function HomeSection() {
             <div className="flex justify-between items-center text-xs">
               <span className="text-slate-400 font-medium">Sprint Progression</span>
               <span className="text-amber-400 font-mono font-bold">
-                {Math.round(((user.activePlan.currentDay || 5) / user.activePlan.durationDays) * 100)}% Complete
+                {Math.round(((user.activePlan.currentDay || 1) / (user.activePlan.durationDays || 30)) * 100)}% Complete
               </span>
             </div>
             <div className="w-full h-2.5 bg-black/60 rounded-full overflow-hidden border border-white/5">
               <div
                 className="h-full bg-gradient-to-r from-amber-500 to-amber-300 rounded-full transition-all duration-700"
                 style={{
-                  width: `${Math.min(100, Math.round(((user.activePlan.currentDay || 5) / user.activePlan.durationDays) * 100))}%`,
+                  width: `${Math.min(100, Math.round(((user.activePlan.currentDay || 1) / (user.activePlan.durationDays || 30)) * 100))}%`,
                 }}
               />
             </div>
           </div>
+
+          {user.activePlan.isCustomUserPlan && Array.isArray(user.activePlan.splitSchedule) && (
+            <div className="space-y-2 pt-1">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                7-Day Schedule (Tap any day to launch workout)
+              </span>
+              <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 text-[11px]">
+                {user.activePlan.splitSchedule.map((row) => {
+                  const isToday = getTodaysCustomPlanDay(user.activePlan)?.day === row.day;
+                  return (
+                    <button
+                      key={row.day}
+                      type="button"
+                      onClick={() => launchCustomPlanDaySession(row)}
+                      className={`p-2.5 rounded-xl border text-left transition active:scale-95 flex flex-col justify-between gap-1 ${
+                        isToday
+                          ? 'bg-amber-500/20 border-amber-400 text-white shadow-gold-glow-sm'
+                          : 'bg-black/45 border-white/10 text-slate-300 hover:border-amber-500/35'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="font-black text-amber-300">{row.day}</span>
+                        <Play className="w-3 h-3 text-amber-400 shrink-0" />
+                      </div>
+                      <span className="text-[10px] text-slate-200 line-clamp-2 leading-tight">{row.focus}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
 
           {/* Today's Protocol Checklist */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1 text-xs">
@@ -788,9 +865,9 @@ export function HomeSection() {
         </div>
       )}
 
-      {/* AI EXERCISE & CUSTOM PLAN PROMO (Desktop/Tablet) */}
+      {/* AI EXERCISE & CUSTOM PLAN PROMO (Mobile + Desktop) */}
       {siteSettings?.aiPlannerEnabled !== false && (
-        <section className="hidden md:flex p-5 rounded-3xl bg-gradient-to-r from-amber-500/15 via-obsidian-850 to-emerald-950/20 border border-amber-500/30 sm:items-center justify-between gap-4">
+        <section className="flex flex-col md:flex-row p-5 rounded-3xl bg-gradient-to-r from-amber-500/15 via-obsidian-850 to-emerald-950/20 border border-amber-500/30 md:items-center justify-between gap-4">
           <div className="space-y-1">
             <span className="text-[10px] font-black uppercase tracking-widest text-amber-400">
               Personalized Goal + Multi-Discipline Architect

@@ -111,7 +111,7 @@ export function Navbar() {
             <ThatsFitessLogo
               brandName={brandName}
               tagline={siteSettings?.tagline || 'AI Fitness · 30m HIIT · Verified Nutrition'}
-              logoStyle={siteSettings?.logoStyle || 'flame_kinetic'}
+              logoStyle={siteSettings?.logoStyle || 'emblem_badge'}
               customLogoUrl={siteSettings?.customLogoUrl || ''}
               showTagline
               responsiveTagline

@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
 import confetti from 'canvas-confetti';
 import {
   createSeededVault,
@@ -26,6 +26,7 @@ import {
   getPathnameForTab,
   navigateTo,
 } from '../utils/routeHelper';
+import { apiRequest } from '../utils/apiClient';
 
 const AppContext = createContext(null);
 
@@ -107,29 +108,17 @@ function getInitialPlatformConfig() {
         ]
       : rawPlans;
 
-    // Upgrade legacy default ₹999/₹1799/₹2499 tiers to production ₹99+ Monthly & Yearly pricing
-    const mergedPlans = sanitizedPlans.map((p) => {
-      const legacyFix = !parsed.pricing99Migrated && (
-        (p.durationDays === 30 && p.priceINR === 999) ||
-        (p.durationDays === 60 && p.priceINR === 1799) ||
-        (p.durationDays >= 90 && p.priceINR === 2499)
-      );
-      const nextPrice = legacyFix
-        ? (p.durationDays >= 90 ? 299 : p.durationDays >= 60 ? 199 : 99)
-        : (p.priceINR ?? (p.durationDays >= 90 ? 299 : p.durationDays >= 60 ? 199 : 99));
-      const nextMrp = legacyFix
-        ? (p.durationDays >= 90 ? 1499 : p.durationDays >= 60 ? 999 : 499)
-        : (p.mrpINR ?? (p.durationDays >= 90 ? 1499 : p.durationDays >= 60 ? 999 : 499));
-      const yearlyPriceINR = p.yearlyPriceINR ?? (p.durationDays >= 90 ? 1999 : p.durationDays >= 60 ? 1299 : 799);
-      const yearlyMrpINR = p.yearlyMrpINR ?? (p.durationDays >= 90 ? 7999 : p.durationDays >= 60 ? 4999 : 2999);
-      return {
-        ...p,
-        priceINR: nextPrice,
-        mrpINR: nextMrp,
-        yearlyPriceINR,
-        yearlyMrpINR,
-      };
-    });
+    // Upgrade legacy plans cleanly to the unified 2-mode pricing: Free or 1 Paid Plan (₹249/yr All-Access)
+    const needs249Migration = !parsed.pricing249SinglePlanMigrated;
+    const mergedPlans = sanitizedPlans.map((p) => ({
+      ...p,
+      priceINR: needs249Migration ? 249 : (p.priceINR ?? 249),
+      mrpINR: needs249Migration ? 999 : (p.mrpINR ?? 999),
+      yearlyPriceINR: needs249Migration ? 249 : (p.yearlyPriceINR ?? 249),
+      yearlyMrpINR: needs249Migration ? 999 : (p.yearlyMrpINR ?? 999),
+      tierGranted: needs249Migration ? 'All-Access Pro' : (p.tierGranted || 'All-Access Pro'),
+      billingCycle: 'yearly',
+    }));
 
     // Enrich stored shop items with magazine imagery & macros added in catalog updates
     const defaultsById = new Map(INITIAL_SHOP_PRODUCTS.map((p) => [p.id, p]));
@@ -172,17 +161,33 @@ function getInitialPlatformConfig() {
     const isLegacyFitArcBrand = !rawSite.brandName || /^(fitarc|fit\s*arc)$/i.test(String(rawSite.brandName).trim());
     const upgradedBrandName = isLegacyFitArcBrand ? defaults.siteSettings.brandName : rawSite.brandName;
     const upgradedLogoStyle =
-      isLegacyFitArcBrand && (!rawSite.logoStyle || rawSite.logoStyle === 'kinetic_arc')
+      !parsed.logoEmblemMigrated || (isLegacyFitArcBrand && (!rawSite.logoStyle || rawSite.logoStyle === 'kinetic_arc'))
         ? defaults.siteSettings.logoStyle
         : rawSite.logoStyle || defaults.siteSettings.logoStyle;
+    const upgradedHeroHighlight =
+      needs249Migration && /99/.test(String(rawSite.heroHighlight || ''))
+        ? defaults.siteSettings.heroHighlight
+        : rawSite.heroHighlight ?? defaults.siteSettings.heroHighlight;
+    const upgradedHeroCta =
+      needs249Migration && /99/.test(String(rawSite.heroPrimaryCta || ''))
+        ? defaults.siteSettings.heroPrimaryCta
+        : rawSite.heroPrimaryCta ?? defaults.siteSettings.heroPrimaryCta;
+    const upgradedAnnouncement =
+      needs249Migration && /99/.test(String(cleanAnnouncement || ''))
+        ? defaults.siteSettings.announcementText
+        : cleanAnnouncement;
+    const upgradedFooterDesc =
+      needs249Migration && /99|healthify/i.test(String(rawSite.footerDescription || ''))
+        ? defaults.siteSettings.footerDescription
+        : rawSite.footerDescription ?? defaults.siteSettings.footerDescription;
+    const upgradedHeroSubtitle =
+      needs249Migration && /99|healthify/i.test(String(rawSite.heroSubtitle || ''))
+        ? defaults.siteSettings.heroSubtitle
+        : rawSite.heroSubtitle ?? defaults.siteSettings.heroSubtitle;
     const upgradedSupportEmail =
       !rawSite.supportEmail || rawSite.supportEmail === 'support@fitarc.app'
         ? defaults.siteSettings.supportEmail
         : rawSite.supportEmail;
-    const upgradedAdminPass =
-      !rawSite.adminPasscode || rawSite.adminPasscode === 'FitArc@2026'
-        ? defaults.siteSettings.adminPasscode
-        : rawSite.adminPasscode;
 
     const rawGw = rawSite.paymentGateway || {};
     const upgradedGw = {
@@ -201,16 +206,20 @@ function getInitialPlatformConfig() {
       });
     }
 
+    const { adminPasscode: _legacyAdminPass, ...safeRawSite } = rawSite;
     return {
       siteSettings: {
         ...defaults.siteSettings,
-        ...rawSite,
+        ...safeRawSite,
         brandName: upgradedBrandName,
         logoStyle: upgradedLogoStyle,
+        heroHighlight: upgradedHeroHighlight,
+        heroPrimaryCta: upgradedHeroCta,
+        heroSubtitle: upgradedHeroSubtitle,
         supportEmail: upgradedSupportEmail,
-        adminPasscode: upgradedAdminPass,
         tagline: cleanTagline,
-        announcementText: cleanAnnouncement,
+        announcementText: upgradedAnnouncement,
+        footerDescription: upgradedFooterDesc,
         socialLinks: {
           ...defaults.siteSettings.socialLinks,
           ...(rawSite.socialLinks || {}),
@@ -219,6 +228,8 @@ function getInitialPlatformConfig() {
       },
       seoSettings: mergedSeo,
       pricing99Migrated: true,
+      pricing249SinglePlanMigrated: true,
+      logoEmblemMigrated: true,
       customExercises: cleanCustomEx,
       disabledExerciseIds: Array.isArray(parsed.disabledExerciseIds) ? parsed.disabledExerciseIds : [],
       exerciseOverrides: parsed.exerciseOverrides && typeof parsed.exerciseOverrides === 'object' ? parsed.exerciseOverrides : {},
@@ -312,29 +323,99 @@ function getInitialVaultAndUser() {
   }
 }
 
+const GUEST_WORKSPACE_KEY = 'THATSFITESS_GUEST_WORKSPACE_V1';
+
+function readGuestWorkspace() {
+  if (typeof window === 'undefined') return {};
+  try {
+    const raw = localStorage.getItem(GUEST_WORKSPACE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function createGuestEntry() {
+  const todayStr = getTodayDateString();
+  const savedGuest = readGuestWorkspace();
+  return {
+    profile: {
+      id: 'guest_preview',
+      name: 'Guest Athlete',
+      email: '',
+      phone: '',
+      role: 'member',
+      status: 'active',
+      currentWeight: 75.0,
+      targetWeight: 70.0,
+      startWeight: 75.0,
+      height: 175,
+      age: 26,
+      gender: 'male',
+      unit: 'kg',
+      goal: 'fat_loss',
+      bodyFat: 18.0,
+      dailyCalorieTarget: 2200,
+      dailyWorkoutTargetMin: 45,
+      dailyWaterTargetLiters: 3.5,
+      isLoggedIn: false,
+      hasPaidPlan: false,
+      planBillingCycle: null,
+      memberTier: 'Free Starter',
+      specialty: 'Public Guest Preview',
+      activePlan: savedGuest.activePlan || null,
+      customUserPlans: Array.isArray(savedGuest.customUserPlans) ? savedGuest.customUserPlans : [],
+      customAiExercises: Array.isArray(savedGuest.customAiExercises) ? savedGuest.customAiExercises : [],
+      challengeDaysCompleted: Array.isArray(savedGuest.challengeDaysCompleted) ? savedGuest.challengeDaysCompleted : [1, 2, 3, 4],
+      dailyWellnessByDate: savedGuest.dailyWellnessByDate || {},
+      bodyFatHistory: [{ date: todayStr, bodyFat: 18.0, method: 'manual', note: 'Default baseline' }],
+    },
+    weightHistory: [{ date: todayStr, weight: 75.0, note: 'Preview baseline' }],
+    loggedWorkouts: [],
+    loggedMeals: [],
+    snoozeUntil: null,
+  };
+}
+
 export function AppProvider({ children, initialAuthTab = 'biometrics' }) {
-  const initialBootstrap = getInitialVaultAndUser();
-  const initialActive = initialBootstrap.mergedVault[initialBootstrap.activeId];
+  const guestEntry = createGuestEntry();
   const initialConfig = getInitialPlatformConfig();
 
   const [activeTabState, setActiveTabState] = useState(() => {
     const pathname = getCurrentPathname();
     if (isAdminPathname(pathname)) return 'home';
     return getTabFromPathname(pathname);
-  }); // 'home' | 'fitness' | 'food' | 'shop' | 'dashboard' | 'about'
+  }); // 'home' | 'fitness' | 'food' | 'shop' | 'dashboard' | 'about' | 'blog'
   const [fitnessSubTab, setFitnessSubTab] = useState('hiit_leap'); // 'hiit_leap' | 'yoga' | 'home_hub' | 'calisthenics' | 'archive'
-  const [profilesVault, setProfilesVault] = useState(initialBootstrap.mergedVault);
-  const [user, setUser] = useState(() => ({
-    ...initialActive.profile,
-    role: initialActive.profile?.role || (initialActive.profile?.id === 'user_alex' ? 'admin' : 'member'),
-    status: initialActive.profile?.status || 'active',
-    isLoggedIn: initialBootstrap.isSignedOut ? false : initialActive.profile.isLoggedIn !== false,
-  }));
+  const [profilesVault, setProfilesVault] = useState({});
+  const [user, setUser] = useState(() => guestEntry.profile);
   const [fontSizeScale, setFontSizeScale] = useState('normal');
-  const [weightHistory, setWeightHistory] = useState(initialActive.weightHistory || []);
-  const [loggedWorkouts, setLoggedWorkouts] = useState(initialActive.loggedWorkouts || []);
-  const [loggedMeals, setLoggedMeals] = useState(initialActive.loggedMeals || []);
-  const [snoozeUntil, setSnoozeUntil] = useState(initialActive.snoozeUntil || null);
+  const [weightHistory, setWeightHistory] = useState(() => guestEntry.weightHistory);
+  const [loggedWorkouts, setLoggedWorkouts] = useState([]);
+  const [loggedMeals, setLoggedMeals] = useState([]);
+  const [snoozeUntil, setSnoozeUntil] = useState(null);
+  const [backendConnected, setBackendConnected] = useState(false);
+  const [publicLeaderboard, setPublicLeaderboard] = useState([]);
+  const [publicIntegrations, setPublicIntegrations] = useState({
+    payments: {
+      razorpay: { enabled: false, keyId: '', testMode: true },
+      stripe: { enabled: false, publishableKey: '' },
+      cashfree: { enabled: false, mode: 'sandbox' },
+      phonepe: { enabled: false, mode: 'sandbox' },
+      upiDirect: { enabled: true, upiId: 'thatsfitess.pay@okhdfcbank', merchantName: 'ThatsFitess' },
+    },
+    otpChannels: {
+      emailConfigured: false,
+      smsConfigured: false,
+      emailProvider: 'resend',
+      smsProvider: 'twilio',
+    },
+  });
+  const [adminIntegrations, setAdminIntegrations] = useState(null);
+  const [adminAccount, setAdminAccount] = useState(null);
+  const [auditLogs, setAuditLogs] = useState([]);
   const [isWeightModalOpen, setIsWeightModalOpen] = useState(false);
   const [selectedExerciseForModal, setSelectedExerciseForModal] = useState(null);
   const [selectedRecipeForModal, setSelectedRecipeForModal] = useState(null);
@@ -346,15 +427,8 @@ export function AppProvider({ children, initialAuthTab = 'biometrics' }) {
   const [isCustomPlanModalOpen, setIsCustomPlanModalOpen] = useState(false);
   const [activeGuidedSession, setActiveGuidedSession] = useState(null);
 
-  // Standalone Admin Auth Session State (persists cleanly in sessionStorage)
-  const [adminSession, setAdminSession] = useState(() => {
-    try {
-      const raw = sessionStorage.getItem(ADMIN_SESSION_KEY);
-      return raw ? JSON.parse(raw) : null;
-    } catch (e) {
-      return null;
-    }
-  });
+  // Isolated Backend-Verified Admin Session State
+  const [adminSession, setAdminSession] = useState(null);
 
   // Production Platform CRUD Configuration State
   const [siteSettings, setSiteSettings] = useState(initialConfig.siteSettings);
@@ -382,7 +456,7 @@ export function AppProvider({ children, initialAuthTab = 'biometrics' }) {
     } catch (e) {
       // ignore
     }
-    return initialActive?.profile?.language || initialConfig?.siteSettings?.defaultLanguage || 'en';
+    return initialConfig?.siteSettings?.defaultLanguage || 'en';
   });
 
   useEffect(() => {
@@ -450,6 +524,8 @@ export function AppProvider({ children, initialAuthTab = 'biometrics' }) {
           siteSettings,
           seoSettings,
           pricing99Migrated: true,
+          pricing249SinglePlanMigrated: true,
+          logoEmblemMigrated: true,
           customExercises,
           disabledExerciseIds,
           exerciseOverrides,
@@ -486,49 +562,146 @@ export function AppProvider({ children, initialAuthTab = 'biometrics' }) {
     supportTickets,
   ]);
 
-  const adminLogin = (emailInput = '', passwordInput = '') => {
-    const email = emailInput.trim().toLowerCase();
-    const pass = passwordInput.trim();
-    const expectedPass = siteSettings?.adminPasscode || 'ThatsFitess@2026';
+  const skipAdminSyncRef = useRef(false);
 
-    const matchedAdminUser = Object.values(profilesVault || {}).find(
-      (entry) =>
-        entry?.profile?.role === 'admin' &&
-        (entry?.profile?.email || '').toLowerCase() === email
-    )?.profile;
-
-    const isDefaultAdmin =
-      email === 'admin@thatsfitess.app' ||
-      email === 'admin@thatsfitess.elite' ||
-      email === 'admin@fitarc.elite' ||
-      email === 'admin@fitarc.com';
-
-    if ((!isDefaultAdmin && !matchedAdminUser) || pass !== expectedPass) {
-      return { ok: false, error: 'Invalid admin email or passcode.' };
-    }
-
-    const sessionPayload = {
-      email: matchedAdminUser?.email || email,
-      name: matchedAdminUser?.name || 'ThatsFitess Super Admin',
-      role: 'admin',
-      loggedInAt: new Date().toISOString(),
-    };
-    try {
-      sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify(sessionPayload));
-    } catch (e) {
-      // ignore
-    }
-    setAdminSession(sessionPayload);
-    return { ok: true, session: sessionPayload };
+  const hydrateAdminState = async () => {
+    const adminRes = await apiRequest('/api/admin/state');
+    if (!adminRes.ok || !adminRes.data) return false;
+    skipAdminSyncRef.current = true;
+    const d = adminRes.data;
+    if (d.siteSettings) setSiteSettings(d.siteSettings);
+    if (d.seoSettings) setSeoSettings(d.seoSettings);
+    if (d.customExercises) setCustomExercises(d.customExercises);
+    if (d.disabledExerciseIds) setDisabledExerciseIds(d.disabledExerciseIds);
+    if (d.exerciseOverrides) setExerciseOverrides(d.exerciseOverrides);
+    if (d.customFoods) setCustomFoods(d.customFoods);
+    if (d.disabledFoodIds) setDisabledFoodIds(d.disabledFoodIds);
+    if (d.foodOverrides) setFoodOverrides(d.foodOverrides);
+    if (d.customBlogPosts) setCustomBlogPosts(d.customBlogPosts);
+    if (d.disabledBlogIds) setDisabledBlogIds(d.disabledBlogIds);
+    if (d.blogOverrides) setBlogOverrides(d.blogOverrides);
+    if (d.managedPlans) setManagedPlans(d.managedPlans);
+    if (d.shopProducts) setShopProducts(d.shopProducts);
+    if (d.paymentTransactions) setPaymentTransactions(d.paymentTransactions);
+    if (d.supportTickets) setSupportTickets(d.supportTickets);
+    if (d.profilesVault) setProfilesVault(d.profilesVault);
+    if (d.integrations) setAdminIntegrations(d.integrations);
+    if (d.auditLogs) setAuditLogs(d.auditLogs);
+    if (d.adminAccount) setAdminAccount(d.adminAccount);
+    setTimeout(() => {
+      skipAdminSyncRef.current = false;
+    }, 600);
+    return true;
   };
 
-  const adminLogout = () => {
-    try {
-      sessionStorage.removeItem(ADMIN_SESSION_KEY);
-    } catch (e) {
-      // ignore
+  // Bootstrap public settings, integrations, authenticated OTP Vault session & Admin session from backend API
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    let cancelled = false;
+    (async () => {
+      const [boot, me, adm] = await Promise.all([
+        apiRequest('/api/bootstrap'),
+        apiRequest('/api/auth/me'),
+        apiRequest('/api/admin/session'),
+      ]);
+      if (cancelled) return;
+      if (boot.ok && boot.data) {
+        setBackendConnected(true);
+        const d = boot.data;
+        if (d.siteSettings) setSiteSettings(d.siteSettings);
+        if (d.seoSettings) setSeoSettings(d.seoSettings);
+        if (d.customExercises) setCustomExercises(d.customExercises);
+        if (d.disabledExerciseIds) setDisabledExerciseIds(d.disabledExerciseIds);
+        if (d.exerciseOverrides) setExerciseOverrides(d.exerciseOverrides);
+        if (d.customFoods) setCustomFoods(d.customFoods);
+        if (d.disabledFoodIds) setDisabledFoodIds(d.disabledFoodIds);
+        if (d.foodOverrides) setFoodOverrides(d.foodOverrides);
+        if (d.customBlogPosts) setCustomBlogPosts(d.customBlogPosts);
+        if (d.disabledBlogIds) setDisabledBlogIds(d.disabledBlogIds);
+        if (d.blogOverrides) setBlogOverrides(d.blogOverrides);
+        if (d.managedPlans) setManagedPlans(d.managedPlans);
+        if (d.shopProducts) setShopProducts(d.shopProducts);
+        if (d.integrations) setPublicIntegrations(d.integrations);
+        if (Array.isArray(d.leaderboard)) {
+          setPublicLeaderboard(d.leaderboard);
+        } else if (Array.isArray(d.leaderboard?.top10)) {
+          setPublicLeaderboard(d.leaderboard.top10);
+        }
+      }
+      if (me.ok && me.authenticated && me.userEntry?.profile) {
+        setUser({ ...me.userEntry.profile, isLoggedIn: true });
+        setWeightHistory(me.userEntry.weightHistory || []);
+        setLoggedWorkouts(me.userEntry.loggedWorkouts || []);
+        setLoggedMeals(me.userEntry.loggedMeals || []);
+        setSnoozeUntil(me.userEntry.snoozeUntil || null);
+        if (Array.isArray(me.supportTickets)) setSupportTickets(me.supportTickets);
+      }
+      if (adm.ok && adm.session) {
+        setAdminSession(adm.session);
+        await hydrateAdminState();
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // Periodic authenticated user Vault sync to backend store + Guest custom-plan persistence
+  useEffect(() => {
+    if (!user?.isLoggedIn || user?.id === 'guest_preview') {
+      try {
+        localStorage.setItem(
+          GUEST_WORKSPACE_KEY,
+          JSON.stringify({
+            activePlan: user?.activePlan || null,
+            customUserPlans: Array.isArray(user?.customUserPlans) ? user.customUserPlans : [],
+            customAiExercises: Array.isArray(user?.customAiExercises) ? user.customAiExercises : [],
+            challengeDaysCompleted: Array.isArray(user?.challengeDaysCompleted) ? user.challengeDaysCompleted : [1, 2, 3, 4],
+            dailyWellnessByDate: user?.dailyWellnessByDate || {},
+          })
+        );
+      } catch {
+        // ignore storage failure
+      }
+      return undefined;
     }
+    if (!backendConnected) return undefined;
+    const timer = setTimeout(() => {
+      apiRequest('/api/user/sync', {
+        method: 'PUT',
+        body: {
+          profile: user,
+          weightHistory,
+          loggedWorkouts,
+          loggedMeals,
+          snoozeUntil,
+        },
+      });
+    }, 350);
+    return () => clearTimeout(timer);
+  }, [backendConnected, user, weightHistory, loggedWorkouts, loggedMeals, snoozeUntil]);
+
+  const adminLogin = async (loginIdInput = '', passwordInput = '') => {
+    const res = await apiRequest('/api/admin/login', {
+      method: 'POST',
+      body: {
+        loginId: String(loginIdInput || '').trim(),
+        password: String(passwordInput || ''),
+      },
+    });
+    if (!res.ok || !res.session) {
+      return { ok: false, error: res.error || 'Invalid Administrator Login ID or Password.' };
+    }
+    setAdminSession(res.session);
+    await hydrateAdminState();
+    return { ok: true, session: res.session };
+  };
+
+  const adminLogout = async () => {
+    await apiRequest('/api/admin/logout', { method: 'POST' });
     setAdminSession(null);
+    setAdminIntegrations(null);
+    setAuditLogs([]);
   };
 
   const openAuthModal = (tab = 'biometrics') => {
@@ -709,165 +882,125 @@ export function AppProvider({ children, initialAuthTab = 'biometrics' }) {
     safeStorageSet(ACTIVE_USER_ID_KEY, targetId);
   };
 
-  const loginWithPhone = (
-    phoneNumber,
-    otpCode,
-    fullName = '',
-    startingWeight = 75.0,
-    emailAddress = ''
-  ) => {
-    const cleanDigits = phoneNumber.replace(/\D/g, '');
-    const cleanEmail = (emailAddress || '').trim().toLowerCase();
-    const profileId = `phone_${cleanDigits}`;
-
-    const currentVault = { ...profilesVault };
-    if (currentVault[profileId]) {
-      const existingEntry = currentVault[profileId];
-      const mergedEntry = {
-        ...existingEntry,
-        profile: {
-          ...existingEntry.profile,
-          ...(cleanEmail ? { email: cleanEmail } : {}),
-          ...(fullName ? { name: existingEntry.profile?.name || fullName } : {}),
+  // Periodic authenticated Admin Catalog / Vault auto-sync to backend
+  useEffect(() => {
+    if (!backendConnected || !adminSession || skipAdminSyncRef.current) return;
+    const timer = setTimeout(() => {
+      apiRequest('/api/admin/sync', {
+        method: 'PUT',
+        body: {
+          customExercises,
+          disabledExerciseIds,
+          exerciseOverrides,
+          customFoods,
+          disabledFoodIds,
+          foodOverrides,
+          customBlogPosts,
+          disabledBlogIds,
+          blogOverrides,
+          managedPlans,
+          shopProducts,
+          paymentTransactions,
+          supportTickets,
         },
-      };
-      loadVaultEntry(profileId, mergedEntry);
-    } else {
-      const newProfile = {
-        id: profileId,
-        name: fullName || `Athlete ${cleanDigits.slice(-4)}`,
-        phone: phoneNumber,
-        email: cleanEmail,
-        role: 'member',
-        status: 'active',
-        currentWeight: startingWeight,
-        targetWeight: Math.round(startingWeight * 0.95 * 10) / 10,
-        startWeight: startingWeight,
-        height: 178,
-        age: 26,
-        gender: 'male',
-        unit: 'kg',
-        goal: 'muscle_gain',
-        bodyFat: 18.0,
-        dailyCalorieTarget: 2300,
-        dailyWorkoutTargetMin: 45,
-        dailyWaterTargetLiters: 3.5,
-        isLoggedIn: true,
-        hasPaidPlan: false,
-        planBillingCycle: null,
-        memberTier: 'Free Starter',
-        loginMethod: 'phone',
-        specialty: 'Beginner Vault Profile',
-        activePlan: null,
-        bodyFatHistory: [
-          { date: getTodayDateString(), bodyFat: 18.0, method: 'manual', note: 'Initial baseline' },
-        ],
-      };
-      const initialWeightHistory = [
-        { date: getTodayDateString(), weight: startingWeight, note: 'Initial registration weigh-in' },
-      ];
-      const newEntry = {
-        profile: newProfile,
-        weightHistory: initialWeightHistory,
-        loggedWorkouts: [],
-        loggedMeals: [],
-        snoozeUntil: null,
-      };
-      const updated = { ...currentVault, [profileId]: newEntry };
-      setProfilesVault(updated);
-      safeStorageSet(VAULT_KEY, JSON.stringify(updated));
-      loadVaultEntry(profileId, newEntry);
+      });
+    }, 400);
+    return () => clearTimeout(timer);
+  }, [
+    backendConnected,
+    adminSession,
+    customExercises,
+    disabledExerciseIds,
+    exerciseOverrides,
+    customFoods,
+    disabledFoodIds,
+    foodOverrides,
+    customBlogPosts,
+    disabledBlogIds,
+    blogOverrides,
+    managedPlans,
+    shopProducts,
+    paymentTransactions,
+    supportTickets,
+  ]);
+
+  const requestAuthOtp = async ({ mode = 'register', fullName = '', phone = '', email = '' }) => {
+    return await apiRequest('/api/auth/otp/request', {
+      method: 'POST',
+      body: { mode, fullName, phone, email },
+    });
+  };
+
+  const verifyAuthOtp = async ({ mode = 'register', phone = '', email = '', otp = '', startingWeight = 75.0 }) => {
+    const res = await apiRequest('/api/auth/otp/verify', {
+      method: 'POST',
+      body: { mode, phone, email, otp, startingWeight },
+    });
+    if (!res.ok || !res.userEntry?.profile) {
+      return res;
     }
+    const carriesGuestPlans =
+      mode === 'register' &&
+      Array.isArray(user?.customUserPlans) &&
+      user.customUserPlans.length > 0 &&
+      !(res.userEntry.profile.customUserPlans?.length > 0);
+    setUser({
+      ...res.userEntry.profile,
+      isLoggedIn: true,
+      ...(carriesGuestPlans
+        ? {
+            customUserPlans: user.customUserPlans,
+            activePlan: user.activePlan || res.userEntry.profile.activePlan || null,
+            customAiExercises: user.customAiExercises || [],
+          }
+        : {}),
+    });
+    safeStorageRemove(GUEST_WORKSPACE_KEY);
+    setWeightHistory(res.userEntry.weightHistory || []);
+    setLoggedWorkouts(res.userEntry.loggedWorkouts || []);
+    setLoggedMeals(res.userEntry.loggedMeals || []);
+    setSnoozeUntil(res.userEntry.snoozeUntil || null);
     triggerConfetti();
+    return { ok: true, userEntry: res.userEntry };
   };
 
-  const loginWithEmail = (
-    emailAddress,
-    password = '',
-    fullName = '',
-    startingWeight = 75.0,
-    phoneNumber = ''
-  ) => {
-    const cleanEmail = emailAddress.trim().toLowerCase();
-    const cleanPhone = (phoneNumber || '').trim();
-    const profileId = `email_${cleanEmail.replace(/[^a-z0-9]/g, '_')}`;
+  const createPaymentOrderApi = async ({ provider, promoCode }) => {
+    return await apiRequest('/api/payments/create-order', {
+      method: 'POST',
+      body: { provider, promoCode },
+    });
+  };
 
-    const currentVault = { ...profilesVault };
-    if (currentVault[profileId]) {
-      const existingEntry = currentVault[profileId];
-      const mergedEntry = {
-        ...existingEntry,
-        profile: {
-          ...existingEntry.profile,
-          ...(cleanPhone ? { phone: cleanPhone } : {}),
-          ...(fullName ? { name: existingEntry.profile?.name || fullName } : {}),
-        },
-      };
-      loadVaultEntry(profileId, mergedEntry);
-    } else {
-      const newProfile = {
-        id: profileId,
-        name: fullName || cleanEmail.split('@')[0],
-        email: cleanEmail,
-        phone: cleanPhone,
-        role: 'member',
-        status: 'active',
-        currentWeight: startingWeight,
-        targetWeight: Math.round(startingWeight * 0.95 * 10) / 10,
-        startWeight: startingWeight,
-        height: 180,
-        age: 27,
-        gender: 'male',
-        unit: 'kg',
-        goal: 'fat_loss',
-        bodyFat: 18.0,
-        dailyCalorieTarget: 2200,
-        dailyWorkoutTargetMin: 45,
-        dailyWaterTargetLiters: 3.5,
-        isLoggedIn: true,
-        hasPaidPlan: false,
-        planBillingCycle: null,
-        memberTier: 'Free Starter',
-        loginMethod: 'email',
-        specialty: 'Beginner Vault Profile',
-        activePlan: null,
-        bodyFatHistory: [
-          { date: getTodayDateString(), bodyFat: 18.0, method: 'manual', note: 'Initial baseline' },
-        ],
-      };
-      const initialWeightHistory = [
-        { date: getTodayDateString(), weight: startingWeight, note: 'Initial registration weigh-in' },
-      ];
-      const newEntry = {
-        profile: newProfile,
-        weightHistory: initialWeightHistory,
-        loggedWorkouts: [],
-        loggedMeals: [],
-        snoozeUntil: null,
-      };
-      const updated = { ...currentVault, [profileId]: newEntry };
-      setProfilesVault(updated);
-      safeStorageSet(VAULT_KEY, JSON.stringify(updated));
-      loadVaultEntry(profileId, newEntry);
+  const verifyPaymentApi = async (payload) => {
+    const res = await apiRequest('/api/payments/verify', {
+      method: 'POST',
+      body: payload,
+    });
+    if (res.ok && res.userEntry?.profile) {
+      setUser({ ...res.userEntry.profile, isLoggedIn: true });
+      if (res.transaction) {
+        setPaymentTransactions((prev) => [res.transaction, ...prev]);
+      }
+      if (res.status === 'Completed') triggerConfetti();
+    } else if (res.ok && res.transaction) {
+      setPaymentTransactions((prev) => [res.transaction, ...prev]);
     }
-    triggerConfetti();
+    return res;
   };
 
-  const switchUserProfile = (targetUserId) => {
-    const syncedVault = buildVaultWithActiveState();
-    const target = syncedVault[targetUserId];
-    if (target) {
-      loadVaultEntry(targetUserId, target, syncedVault);
-      triggerConfetti();
-    }
-  };
+  const loginWithPhone = () => ({ ok: false, error: 'Use OTP authentication flow.' });
+  const loginWithEmail = () => ({ ok: false, error: 'Use OTP authentication flow.' });
+  const switchUserProfile = () => {};
 
-  const logoutUser = () => {
-    const syncedVault = buildVaultWithActiveState();
-    setProfilesVault(syncedVault);
-    safeStorageSet(VAULT_KEY, JSON.stringify(syncedVault));
-    safeStorageSet(LOGGED_OUT_FLAG_KEY, '1');
-    setUser((prev) => ({ ...prev, isLoggedIn: false }));
+  const logoutUser = async () => {
+    await apiRequest('/api/auth/logout', { method: 'POST' });
+    safeStorageRemove(GUEST_WORKSPACE_KEY);
+    const g = createGuestEntry();
+    setUser(g.profile);
+    setWeightHistory(g.weightHistory);
+    setLoggedWorkouts([]);
+    setLoggedMeals([]);
+    setSnoozeUntil(null);
     setAuthModalTab('auth');
     setIsAuthModalOpen(true);
   };
@@ -878,7 +1011,60 @@ export function AppProvider({ children, initialAuthTab = 'biometrics' }) {
   });
 
   const getTopHealthLeaderboard = (limit = 10) => {
-    const liveVault = buildVaultWithActiveState();
+    const baseRows = Array.isArray(publicLeaderboard) ? publicLeaderboard : [];
+    if (baseRows.length > 0) {
+      const merged = baseRows.filter((r) => r && !r.isCurrentUser).map((r) => ({ ...r }));
+
+      if (user?.isLoggedIn) {
+        const myPts = currentUserHealthPoints;
+        const initials = (user.name || 'AT')
+          .split(/\s+/)
+          .map((n) => n[0])
+          .join('')
+          .slice(0, 2)
+          .toUpperCase();
+        merged.push({
+          isCurrentUser: true,
+          displayName: user.name || 'You',
+          initials,
+          avatarUrl: user.avatarUrl || '',
+          memberTier: user.memberTier || 'Free Starter',
+          healthPoints: myPts?.healthPoints || 0,
+          nutritionPoints: myPts?.nutritionPoints || 0,
+          exercisePoints: myPts?.exercisePoints || 0,
+          totalExerciseMinutes: myPts?.totalExerciseMinutes || 0,
+          cleanMealsCount: myPts?.cleanMealsCount || 0,
+          avgMealScore: myPts?.avgMealScore || 0,
+          activeDays: myPts?.activeDays || 0,
+        });
+      }
+
+      const sorted = merged
+        .sort((a, b) => {
+          if ((b.healthPoints || 0) !== (a.healthPoints || 0)) {
+            return (b.healthPoints || 0) - (a.healthPoints || 0);
+          }
+          return (b.totalExerciseMinutes || 0) - (a.totalExerciseMinutes || 0);
+        })
+        .map((row, idx) => ({ ...row, rank: idx + 1 }));
+
+      const top10 = sorted.slice(0, limit);
+      const me = sorted.find((r) => r.isCurrentUser) || null;
+      const pointsToTop10 =
+        me && top10.length >= limit && me.rank > limit
+          ? Math.max(1, (top10[limit - 1]?.healthPoints || 0) - (me.healthPoints || 0) + 1)
+          : 0;
+
+      return {
+        top10,
+        currentUserRank: me?.rank || null,
+        currentUserStats: me,
+        totalParticipants: sorted.length,
+        pointsToTop10,
+      };
+    }
+
+    const seededSafe = createSeededVault();
     const activeSnapshot =
       user?.id && user?.isLoggedIn
         ? {
@@ -887,18 +1073,22 @@ export function AppProvider({ children, initialAuthTab = 'biometrics' }) {
             loggedMeals,
           }
         : null;
-    return buildTopHealthLeaderboard(liveVault, activeSnapshot, limit);
+    const fallbackVault = activeSnapshot ? { ...seededSafe, [user.id]: activeSnapshot } : seededSafe;
+    const result = buildTopHealthLeaderboard(fallbackVault, activeSnapshot, limit);
+    return {
+      ...(result || {}),
+      top10: Array.isArray(result?.top10) ? result.top10 : [],
+      currentUserRank: result?.currentUserRank || null,
+      currentUserStats: result?.currentUserStats || null,
+      totalParticipants: result?.totalParticipants || 0,
+      pointsToTop10: result?.pointsToTop10 || 0,
+    };
   };
 
   const getAllSavedProfiles = () => [];
 
-  const resetDemoData = () => {
-    const freshSeed = createSeededVault();
-    safeStorageRemove(LOGGED_OUT_FLAG_KEY);
-    setProfilesVault(freshSeed);
-    safeStorageSet(VAULT_KEY, JSON.stringify(freshSeed));
-    loadVaultEntry('user_alex', freshSeed['user_alex'], freshSeed);
-    triggerConfetti();
+  const resetDemoData = async () => {
+    await logoutUser();
   };
 
   const hasPaidPlan =
@@ -932,11 +1122,11 @@ export function AppProvider({ children, initialAuthTab = 'biometrics' }) {
   };
 
   const selectTransformationPlan = (plan, paymentDetails = null) => {
-    const nextTier = paymentDetails?.tierGranted || plan.tierGranted || 'Pro Athlete';
+    const nextTier = paymentDetails?.tierGranted || plan.tierGranted || 'All-Access Pro';
     setUser((prev) => ({
       ...prev,
       hasPaidPlan: true,
-      planBillingCycle: paymentDetails?.billingCycle || 'monthly',
+      planBillingCycle: paymentDetails?.billingCycle || 'yearly',
       memberTier: nextTier,
       activePlan: {
         ...plan,
@@ -954,10 +1144,10 @@ export function AppProvider({ children, initialAuthTab = 'biometrics' }) {
         userEmail: user.email || user.phone || 'vault@thatsfitess.app',
         itemType: 'plan',
         itemId: plan.id,
-        itemName: `${plan.title} (${paymentDetails.billingCycle === 'yearly' ? 'Yearly' : 'Monthly'} · ${plan.workoutLocation || 'home'})`,
+        itemName: `${plan.title} (All-Access Yearly · ${plan.workoutLocation || 'home'})`,
         tierGranted: nextTier,
-        billingCycle: paymentDetails.billingCycle || 'monthly',
-        amountINR: Number(paymentDetails.amountINR ?? plan.priceINR ?? 99),
+        billingCycle: 'yearly',
+        amountINR: Number(paymentDetails.amountINR ?? plan.yearlyPriceINR ?? plan.priceINR ?? 249),
         discountApplied: Number(paymentDetails.discountPercent || 0),
         method: paymentDetails.method || 'UPI Instant',
         status: paymentDetails.status || 'Completed',
@@ -1053,64 +1243,167 @@ export function AppProvider({ children, initialAuthTab = 'biometrics' }) {
   };
 
   const saveCustomUserPlan = (customPlan, activateNow = true) => {
-    if (!customPlan) return;
+    if (!customPlan) return null;
+    const normalizedPlan = {
+      ...customPlan,
+      id:
+        String(customPlan.id || '').trim() ||
+        `custom-plan-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+      isCustomUserPlan: true,
+      durationDays: Math.max(7, Math.min(365, Number(customPlan.durationDays) || 30)),
+      dailySessionMinutes: Math.max(10, Math.min(120, Number(customPlan.dailySessionMinutes) || 30)),
+      workoutDaysPerWeek: Math.max(1, Math.min(7, Number(customPlan.workoutDaysPerWeek) || 5)),
+      splitSchedule: Array.isArray(customPlan.splitSchedule) ? customPlan.splitSchedule : [],
+    };
     setUser((prev) => {
       const prevCustom = Array.isArray(prev.customUserPlans) ? prev.customUserPlans : [];
-      const existsIdx = prevCustom.findIndex((p) => p.id === customPlan.id);
+      const existsIdx = prevCustom.findIndex((p) => p.id === normalizedPlan.id);
       const nextCustom =
         existsIdx >= 0
-          ? prevCustom.map((p, i) => (i === existsIdx ? customPlan : p))
-          : [customPlan, ...prevCustom];
+          ? prevCustom.map((p, i) => (i === existsIdx ? normalizedPlan : p))
+          : [normalizedPlan, ...prevCustom];
       return {
         ...prev,
         customUserPlans: nextCustom,
         ...(activateNow
           ? {
               activePlan: {
-                ...customPlan,
+                ...normalizedPlan,
                 startDate: getTodayDateString(),
-                currentDay: 1,
+                currentDay: prev.activePlan?.id === normalizedPlan.id ? (prev.activePlan?.currentDay || 1) : 1,
+              },
+            }
+          : prev.activePlan?.id === normalizedPlan.id
+          ? {
+              activePlan: {
+                ...prev.activePlan,
+                ...normalizedPlan,
               },
             }
           : {}),
       };
     });
     if (activateNow) triggerConfetti();
+    return normalizedPlan;
   };
 
   const deleteCustomUserPlan = (planId) => {
     setUser((prev) => ({
       ...prev,
       customUserPlans: (prev.customUserPlans || []).filter((p) => p.id !== planId),
+      ...(prev.activePlan?.id === planId ? { activePlan: null } : {}),
     }));
+  };
+
+  const saveUserAiExercise = (exerciseObj) => {
+    if (!exerciseObj?.name) return null;
+    const savedEx = {
+      ...exerciseObj,
+      id:
+        String(exerciseObj.id || '').trim() ||
+        `ai-ex-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+      isCustom: true,
+      isAiGenerated: true,
+    };
+    setUser((prev) => {
+      const list = Array.isArray(prev.customAiExercises) ? prev.customAiExercises : [];
+      const filtered = list.filter((item) => item.id !== savedEx.id);
+      return {
+        ...prev,
+        customAiExercises: [savedEx, ...filtered].slice(0, 60),
+      };
+    });
+    if (adminSession) {
+      setCustomExercises((prev) => {
+        const filtered = prev.filter((item) => item.id !== savedEx.id);
+        return [savedEx, ...filtered];
+      });
+    }
+    triggerConfetti();
+    return savedEx;
   };
 
   // =========================================================================
   // FULL ADMIN CRUD OPERATIONS (Synced Live With Frontend Views)
   // =========================================================================
   const adminUpdateSiteSettings = (partial) => {
-    setSiteSettings((prev) => ({
-      ...prev,
-      ...partial,
-      socialLinks: {
-        ...prev.socialLinks,
-        ...(partial.socialLinks || {}),
-      },
-      paymentGateway: {
-        ...prev.paymentGateway,
-        ...(partial.paymentGateway || {}),
-      },
-    }));
+    setSiteSettings((prev) => {
+      const next = {
+        ...prev,
+        ...partial,
+        socialLinks: {
+          ...prev.socialLinks,
+          ...(partial.socialLinks || {}),
+        },
+        paymentGateway: {
+          ...prev.paymentGateway,
+          ...(partial.paymentGateway || {}),
+        },
+      };
+      if (adminSession) {
+        apiRequest('/api/admin/settings', { method: 'PUT', body: next });
+      }
+      return next;
+    });
   };
 
   const adminUpdateSeoSettings = (pageKey, partial) => {
-    setSeoSettings((prev) => ({
-      ...prev,
-      [pageKey]: {
-        ...(prev[pageKey] || INITIAL_SEO_SETTINGS[pageKey] || INITIAL_SEO_SETTINGS.home),
-        ...partial,
-      },
-    }));
+    setSeoSettings((prev) => {
+      const next = {
+        ...prev,
+        [pageKey]: {
+          ...(prev[pageKey] || INITIAL_SEO_SETTINGS[pageKey] || INITIAL_SEO_SETTINGS.home),
+          ...partial,
+        },
+      };
+      if (adminSession) {
+        apiRequest('/api/admin/seo', { method: 'PUT', body: { pageKey, partial } });
+      }
+      return next;
+    });
+  };
+
+  const adminUpdateIntegrations = async (payload) => {
+    const res = await apiRequest('/api/admin/integrations', {
+      method: 'PUT',
+      body: payload,
+    });
+    if (res.ok) {
+      if (res.integrations) setAdminIntegrations(res.integrations);
+      if (res.publicIntegrations) setPublicIntegrations(res.publicIntegrations);
+      await hydrateAdminState();
+    }
+    return res;
+  };
+
+  const adminTestOtpDelivery = async ({ phone, email }) => {
+    return await apiRequest('/api/admin/integrations/test-otp', {
+      method: 'POST',
+      body: { phone, email },
+    });
+  };
+
+  const adminRotateCredentials = async ({ currentPassword, newLoginId, newPassword }) => {
+    const res = await apiRequest('/api/admin/security/rotate', {
+      method: 'POST',
+      body: { currentPassword, newLoginId, newPassword },
+    });
+    if (res.ok && res.loginId) {
+      setAdminSession((prev) => (prev ? { ...prev, loginId: res.loginId } : prev));
+      setAdminAccount((prev) => (prev ? { ...prev, loginId: res.loginId, updatedAt: new Date().toISOString() } : prev));
+    }
+    return res;
+  };
+
+  const adminImportBackup = async (backupPayload) => {
+    const res = await apiRequest('/api/admin/import', {
+      method: 'POST',
+      body: backupPayload,
+    });
+    if (res.ok) {
+      await hydrateAdminState();
+    }
+    return res;
   };
 
   const adminUpsertUser = (userId, profileUpdates) => {
@@ -1125,7 +1418,9 @@ export function AppProvider({ children, initialAuthTab = 'biometrics' }) {
           profile: updatedProfile,
         },
       };
-      safeStorageSet(VAULT_KEY, JSON.stringify(next));
+      if (adminSession) {
+        apiRequest('/api/admin/users', { method: 'PUT', body: { vault: next } });
+      }
       return next;
     });
     if (user?.id === userId) {
@@ -1174,7 +1469,9 @@ export function AppProvider({ children, initialAuthTab = 'biometrics' }) {
     };
     setProfilesVault((prev) => {
       const next = { ...prev, [uid]: entry };
-      safeStorageSet(VAULT_KEY, JSON.stringify(next));
+      if (adminSession) {
+        apiRequest('/api/admin/users', { method: 'PUT', body: { vault: next } });
+      }
       return next;
     });
   };
@@ -1229,6 +1526,8 @@ export function AppProvider({ children, initialAuthTab = 'biometrics' }) {
     const isCustom = customExercises.some((e) => e.id === exerciseObj.id);
     if (isCustom) {
       setCustomExercises((prev) => prev.map((e) => (e.id === exerciseObj.id ? { ...e, ...exerciseObj } : e)));
+    } else if (exerciseObj.isCustom || String(exerciseObj.id || '').startsWith('ai-ex-') || String(exerciseObj.id || '').startsWith('custom-ex-')) {
+      setCustomExercises((prev) => [exerciseObj, ...prev]);
     } else {
       setExerciseOverrides((prev) => ({
         ...prev,
@@ -1471,7 +1770,7 @@ export function AppProvider({ children, initialAuthTab = 'biometrics' }) {
       itemType: 'plan',
       itemId: payload.itemId || 'manual-upgrade',
       itemName: payload.itemName || 'Manual Admin Plan Grant',
-      tierGranted: payload.tierGranted || 'Gold Elite Pro',
+      tierGranted: payload.tierGranted || 'All-Access Pro',
       amountINR: Number(payload.amountINR) || 0,
       discountApplied: 0,
       method: payload.method || 'Admin Manual Entry',
@@ -1557,7 +1856,21 @@ export function AppProvider({ children, initialAuthTab = 'biometrics' }) {
   };
 
   // Help & Support Ticket Submission + Admin Support Inbox Operations
-  const submitSupportTicket = (payload) => {
+  const submitSupportTicket = async (payload) => {
+    const res = await apiRequest('/api/support/tickets', {
+      method: 'POST',
+      body: {
+        category: payload.category || 'General Support',
+        subject: payload.subject || 'Assistance Needed',
+        message: payload.message || '',
+        userName: payload.userName || user?.name || 'Athlete Guest',
+        userEmail: payload.userEmail || user?.email || user?.phone || 'guest@thatsfitess.app',
+      },
+    });
+    if (res.ok && res.ticket) {
+      setSupportTickets((prev) => [res.ticket, ...prev]);
+      return res.ticket;
+    }
     const newTicket = {
       id: `SUP-${Math.floor(1000 + Math.random() * 8999)}`,
       userId: user?.id || 'guest',
@@ -1604,8 +1917,10 @@ export function AppProvider({ children, initialAuthTab = 'biometrics' }) {
     setSupportTickets((prev) => prev.filter((tk) => tk.id !== ticketId));
   };
 
-  const adminResetPlatform = () => {
-    const def = buildDefaultPlatformConfig();
+  const adminResetPlatform = async () => {
+    const res = await apiRequest('/api/admin/reset', { method: 'POST' });
+    const def = res.ok && res.data ? res.data : buildDefaultPlatformConfig();
+    skipAdminSyncRef.current = true;
     setSiteSettings(def.siteSettings);
     setSeoSettings(def.seoSettings);
     setCustomExercises(def.customExercises);
@@ -1621,7 +1936,11 @@ export function AppProvider({ children, initialAuthTab = 'biometrics' }) {
     setShopProducts(def.shopProducts);
     setPaymentTransactions(def.paymentTransactions);
     setSupportTickets(def.supportTickets);
+    if (def.auditLogs) setAuditLogs(def.auditLogs);
     safeStorageSet(PLATFORM_CONFIG_KEY, JSON.stringify(def));
+    setTimeout(() => {
+      skipAdminSyncRef.current = false;
+    }, 600);
     triggerConfetti();
   };
 
@@ -1693,6 +2012,19 @@ export function AppProvider({ children, initialAuthTab = 'biometrics' }) {
     updateMemberTier,
     loginWithPhone,
     loginWithEmail,
+    requestAuthOtp,
+    verifyAuthOtp,
+    createPaymentOrderApi,
+    verifyPaymentApi,
+    backendConnected,
+    publicIntegrations,
+    adminIntegrations,
+    adminAccount,
+    auditLogs,
+    adminUpdateIntegrations,
+    adminTestOtpDelivery,
+    adminRotateCredentials,
+    adminImportBackup,
     switchUserProfile,
     logoutUser,
     getAllSavedProfiles,
@@ -1713,6 +2045,7 @@ export function AppProvider({ children, initialAuthTab = 'biometrics' }) {
     completeChallengeDay,
     saveCustomUserPlan,
     deleteCustomUserPlan,
+    saveUserAiExercise,
     totalCaloriesBurned,
     totalWorkoutMinutes,
     totalCaloriesConsumed,

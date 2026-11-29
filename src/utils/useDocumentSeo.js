@@ -32,7 +32,7 @@ export function useDocumentSeo(pageKey = 'home', seoSettings = {}, siteSettings 
     const description =
       pageSeo.description ||
       siteSettings?.footerDescription ||
-      'ThatsFitess combines guided home & gym workouts, 30-minute HIIT voice coaching, daily macro & wellness tracking, plans from ₹99, and Trustified™ nutrition.';
+      'ThatsFitess combines guided home & gym workouts, 30-minute HIIT voice coaching, daily macro & wellness tracking, Free mode + ₹249/yr All-Access, and Trustified™ nutrition.';
     const keywords = pageSeo.keywords || 'thatsfitess, hiit workout, body part workouts, ai nutrition, trustified whey protein';
     const robots = pageSeo.robots || 'index, follow';
     const canonicalUrl =
@@ -75,7 +75,7 @@ export function useDocumentSeo(pageKey = 'home', seoSettings = {}, siteSettings 
       operatingSystem: 'iOS, Android, Web',
       offers: {
         '@type': 'Offer',
-        price: '99',
+        price: '249',
         priceCurrency: 'INR',
       },
     });

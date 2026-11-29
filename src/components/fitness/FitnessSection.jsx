@@ -15,12 +15,17 @@ import {
   X,
   Sun,
   Lock,
+  Play,
 } from 'lucide-react';
 import { MASTER_EXERCISE_CATALOG, DIFFICULTY_LEVELS } from '../../data/allExercisesMaster';
 import { YOGA_AND_HOME_WORKOUTS } from '../../data/yogaAndHomeWorkouts';
 import { HOME_WORKOUTS_EXPANDED } from '../../data/homeWorkoutsExpanded';
 import { CALISTHENICS_EXERCISES } from '../../data/calisthenicsExercises';
-import { HIIT_CARDIO_EXERCISES } from '../../data/hiitAndLeapWorkouts';
+import {
+  HIIT_CARDIO_EXERCISES,
+  buildCustomPlanDaySession,
+  getTodaysCustomPlanDay,
+} from '../../data/hiitAndLeapWorkouts';
 import { GlassCard } from '../common/GlassCard';
 import { mergeManagedCatalog } from '../../utils/adminCatalogHelpers';
 import { useApp } from '../../context/AppContext';
@@ -66,6 +71,7 @@ export function FitnessSection() {
     setIsWeightModalOpen,
     setIsPlanModalOpen,
     setIsCustomPlanModalOpen,
+    setActiveGuidedSession,
     advancedUnlocked,
     openPlanUpgradeModal,
     t,
@@ -90,8 +96,9 @@ export function FitnessSection() {
   const [selectedExercise, setSelectedExercise] = useState(null);
   const [visibleCount, setVisibleCount] = useState(24);
 
-  // Combined Admin-managed catalog (HIIT, Home, Yoga, Calisthenics, Gym + Custom/Overrides/Disabled)
+  // Combined Admin-managed + User Saved AI Exercise catalog
   const fullExerciseCatalog = useMemo(() => {
+    const userAiList = Array.isArray(user?.customAiExercises) ? user.customAiExercises : [];
     const base = [
       ...HIIT_CARDIO_EXERCISES,
       ...HOME_WORKOUTS_EXPANDED,
@@ -100,11 +107,11 @@ export function FitnessSection() {
       ...MASTER_EXERCISE_CATALOG,
     ];
     return mergeManagedCatalog(base, {
-      customItems: customExercises,
+      customItems: [...userAiList, ...(Array.isArray(customExercises) ? customExercises : [])],
       disabledIds: disabledExerciseIds,
       overrides: exerciseOverrides,
     });
-  }, [customExercises, disabledExerciseIds, exerciseOverrides]);
+  }, [user?.customAiExercises, customExercises, disabledExerciseIds, exerciseOverrides]);
 
   // Active filter count for badge
   const activeFilterCount =
@@ -312,6 +319,45 @@ export function FitnessSection() {
         </button>
       </div>
 
+      {/* ACTIVE CUSTOM PLAN QUICK LAUNCH BANNER */}
+      {user?.activePlan?.isCustomUserPlan && (
+        <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-500/15 via-obsidian-900 to-black border border-amber-500/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="min-w-0">
+            <span className="text-[10px] font-black uppercase tracking-wider text-amber-400 block">
+              Active Custom Workout Plan · {getTodaysCustomPlanDay(user.activePlan)?.day || 'Today'} ({getTodaysCustomPlanDay(user.activePlan)?.focus || 'Custom Session'})
+            </span>
+            <h3 className="text-sm sm:text-base font-extrabold text-white truncate mt-0.5">
+              {user.activePlan.title}
+            </h3>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                const session = buildCustomPlanDaySession({
+                  plan: user.activePlan,
+                  dayRow: getTodaysCustomPlanDay(user.activePlan),
+                  catalogExercises: fullExerciseCatalog,
+                  userWeightKg: user?.currentWeight || 75,
+                });
+                setActiveGuidedSession?.(session);
+              }}
+              className="gold-btn px-4 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 active:scale-95 transition"
+            >
+              <Play className="w-3.5 h-3.5 fill-current" />
+              <span>Start Today</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsCustomPlanModalOpen?.(true)}
+              className="px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-xs font-bold text-slate-200 hover:text-amber-300 transition"
+            >
+              Edit Plan
+            </button>
+          </div>
+        </div>
+      )}
+
       <Suspense
         fallback={
           <div className="p-10 rounded-3xl bg-obsidian-900 border border-white/10 text-center text-xs text-slate-400">
@@ -338,7 +384,11 @@ export function FitnessSection() {
           {/* ACTIVE TRANSFORMATION GOAL PLAN BANNER (30 / 60 / 90 DAYS) */}
           {user.activePlan && (
         <div
-          onClick={() => setIsPlanModalOpen(true)}
+          onClick={() =>
+            user.activePlan.isCustomUserPlan
+              ? setIsCustomPlanModalOpen?.(true)
+              : setIsPlanModalOpen(true)
+          }
           className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-amber-500/15 via-amber-600/10 to-obsidian-850 border border-amber-500/30 flex items-center justify-between cursor-pointer hover:border-amber-400 active:scale-[0.99] transition-all shadow-lg group"
         >
           <div className="flex items-center gap-3">
@@ -571,7 +621,7 @@ export function FitnessSection() {
               className="flex flex-col justify-between border-amber-500/15 group cursor-pointer"
               onClick={() => {
                 if (isLocked) {
-                  openPlanUpgradeModal(`Switch from Free to a Paid Plan to unlock "${item.name}"`);
+                  openPlanUpgradeModal(`Switch to the ₹249/yr Paid Plan to unlock "${item.name}" and all Advanced features`);
                   return;
                 }
                 setSelectedExercise(item);

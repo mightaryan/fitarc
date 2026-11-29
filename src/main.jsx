@@ -12,14 +12,20 @@ if (typeof window !== 'undefined') {
     window.dispatchEvent(new CustomEvent('thatsfitess:pwa-installable'));
   });
 
-  if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/sw.js').catch(() => {});
-    });
-  } else if ('serviceWorker' in navigator) {
-    // Also register in preview/dev when supported on localhost so PWA installability passes checks
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/sw.js').catch(() => {});
+      if (import.meta.env.PROD) {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      } else {
+        // In dev mode, remove any previously registered SW & clear old caches so Vite edits load live
+        navigator.serviceWorker
+          .getRegistrations()
+          .then((regs) => Promise.all(regs.map((r) => r.unregister())))
+          .catch(() => {});
+        if ('caches' in window) {
+          caches.keys().then((keys) => Promise.all(keys.map((k) => caches.delete(k)))).catch(() => {});
+        }
+      }
     });
   }
 }

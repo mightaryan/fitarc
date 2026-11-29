@@ -40,55 +40,38 @@ import { SUPPORTED_LANGUAGES } from '../../utils/i18n';
 
 export const ATHLETE_TIERS = [
   {
-    id: 'gold_elite',
-    name: 'Gold Elite Pro',
-    badge: 'Golden Standard',
+    id: 'all_access',
+    name: 'All-Access Pro',
+    badge: '1 Yearly Paid Plan',
     color: 'from-amber-400 to-amber-600',
     borderColor: 'border-amber-400',
     bgGlow: 'bg-amber-500/15',
     textGlow: 'text-amber-300',
-    price: 'Lifetime Elite Access',
-    description: 'The definitive gold-standard membership for elite athletes and serious lifters.',
+    price: '₹249 / Year',
+    description: 'One simple yearly plan with every workout, AI generator, custom builder & health guide unlocked.',
     perks: [
-      'Full 2,200+ 3D Biomechanical & Yoga Archive',
-      'Instant AI Torso Vision Body Fat Scanner',
-      'Zero-Rig Home Workouts & 600 kcal HIIT Hub',
-      'Calisthenics Static Hold & Planche Studio',
-      'Instant AI Meal & Sugar Photo Analyzer',
-      'Multi-User Athlete Vault & History Ledger',
+      'Every Advanced & Pro Workout Unlocked',
+      'Unlimited AI Exercise Generator',
+      'Custom 14/30/60/90-Day Multi-Discipline Plans',
+      'All 210+ Complete Health Blog Guides',
+      'AI Meal & Nutrition Photo Scanner',
+      'Priority Help & Vault Support Inbox',
     ],
   },
   {
-    id: 'pro_athlete',
-    name: 'Pro Athlete',
-    badge: 'Pro Performance',
-    color: 'from-sky-400 to-blue-600',
-    borderColor: 'border-sky-500/40',
-    bgGlow: 'bg-sky-500/15',
-    textGlow: 'text-sky-300',
-    price: 'Pro Plan',
-    description: 'Precision nutrition, hypertrophy sets, and full workout telemetry.',
-    perks: [
-      'Progressive Overload Pyramid Engine',
-      'Smart Calorie & Daily Sugar Cap Sync',
-      'Home 30-Day Trouble Zone Plans',
-      'Multi-Profile Cloud Vault Switching',
-    ],
-  },
-  {
-    id: 'starter',
-    name: 'Verified Starter',
-    badge: 'Standard Membership',
+    id: 'free_starter',
+    name: 'Free Starter',
+    badge: 'Free Mode',
     color: 'from-emerald-400 to-teal-600',
     borderColor: 'border-emerald-500/40',
     bgGlow: 'bg-emerald-500/15',
     textGlow: 'text-emerald-300',
-    price: 'Complimentary',
-    description: 'Essential tracking foundation for bodyweight fitness and weight progress.',
+    price: '₹0 Forever',
+    description: 'Essential fitness & nutrition tracking free forever for everyday consistency.',
     perks: [
-      'Home Workout Hub & Yoga Flows',
-      'Daily Weight Tracker with Snooze',
-      '500+ Whole Food Macros Index',
+      'Beginner Workouts, Yoga & Body-Part Timers',
+      'Whole-Food Macro Diary, Water & Step Tracking',
+      'Daily Weight Progress Chart & BMI Telemetry',
     ],
   },
 ];
@@ -134,7 +117,9 @@ export function AuthModal({ isOpen, onClose }) {
     logBodyFat,
     setIsPlanModalOpen,
     loginWithPhone,
-    loginWithEmail,
+    requestAuthOtp,
+    verifyAuthOtp,
+    publicIntegrations,
     logoutUser,
     currentUserHealthPoints,
     getTopHealthLeaderboard,
@@ -169,7 +154,7 @@ export function AuthModal({ isOpen, onClose }) {
   const [supportSubject, setSupportSubject] = useState('');
   const [supportMessage, setSupportMessage] = useState('');
   const [supportSubmittedToast, setSupportSubmittedToast] = useState('');
-  const [authMethod, setAuthMethod] = useState('both'); // 'both' (SMS + Email) | 'phone' | 'email'
+  const [authMethod, setAuthMethod] = useState('register'); // 'register' | 'login'
   const [countryCode, setCountryCode] = useState('+91');
   const [phoneNumber, setPhoneNumber] = useState('');
   const [emailAddress, setEmailAddress] = useState('');
@@ -179,9 +164,16 @@ export function AuthModal({ isOpen, onClose }) {
   const [manualFatInput, setManualFatInput] = useState(user.bodyFat || 16.5);
   const [otpStep, setOtpStep] = useState(false);
   const [otpValue, setOtpValue] = useState('');
-  const [sentOtpCode, setSentOtpCode] = useState('8888');
+  const [otpResendCooldown, setOtpResendCooldown] = useState(0);
+  const [otpChallengeMeta, setOtpChallengeMeta] = useState(null);
   const [statusMessage, setStatusMessage] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (otpResendCooldown <= 0) return undefined;
+    const timer = setTimeout(() => setOtpResendCooldown((prev) => Math.max(0, prev - 1)), 1000);
+    return () => clearTimeout(timer);
+  }, [otpResendCooldown]);
 
   // Vault History sub-states
   const [historySubTab, setHistorySubTab] = useState('daily'); // 'daily' | 'workouts' | 'meals' | 'weight'
@@ -388,77 +380,139 @@ export function AuthModal({ isOpen, onClose }) {
     }, 1000);
   };
 
-  const handleRequestOtp = (e) => {
+  const handleRequestOtp = async (e) => {
     e.preventDefault();
     const digitsOnly = (phoneNumber || '').replace(/\D/g, '');
     const cleanEmail = (emailAddress || '').trim().toLowerCase();
+    const cleanName = fullName.trim();
 
+    if (authMethod === 'register' && cleanName.length < 2) {
+      setStatusMessage({
+        type: 'error',
+        text: 'Please enter your full name (minimum 2 characters) to register.',
+      });
+      return;
+    }
     if (digitsOnly.length < 7) {
       setStatusMessage({
         type: 'error',
-        text: 'Please enter a valid Phone Number so we can send your OTP.',
+        text: 'A valid Phone Number is required to receive your SMS OTP.',
       });
       return;
     }
     if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
       setStatusMessage({
         type: 'error',
-        text: 'Please enter a valid Email Address along with your phone number for OTP delivery.',
+        text: 'A valid Email Address is required to receive your Email OTP.',
       });
       return;
     }
 
+    const fullPhone = `${countryCode} ${phoneNumber.trim()}`;
     setIsSubmitting(true);
-    setTimeout(() => {
-      const generatedOtp = String(Math.floor(1000 + Math.random() * 9000));
-      setSentOtpCode(generatedOtp);
+    setStatusMessage(null);
+
+    try {
+      const res = await requestAuthOtp?.({
+        mode: authMethod,
+        fullName: cleanName,
+        phone: fullPhone,
+        email: cleanEmail,
+      });
       setIsSubmitting(false);
-      setOtpStep(true);
-      setOtpValue(generatedOtp);
-      setStatusMessage({
-        type: 'success',
-        text: `OTP sent to ${countryCode} ${phoneNumber.trim()} & ${cleanEmail} (Code: ${generatedOtp})`,
-      });
-    }, 450);
-  };
 
-  const handleVerifyPhone = (e) => {
-    e.preventDefault();
-    const cleanOtp = (otpValue || '').trim();
-    if (!cleanOtp || (sentOtpCode && cleanOtp !== sentOtpCode && cleanOtp !== '8888')) {
-      setStatusMessage({
-        type: 'error',
-        text: `Invalid OTP code. Enter the 4-digit OTP sent to ${countryCode} ${phoneNumber.trim()} & ${emailAddress.trim()}.`,
-      });
-      return;
-    }
-
-    setIsSubmitting(true);
-    setTimeout(() => {
-      const fullPhone = `${countryCode} ${phoneNumber.trim()}`;
-      const cleanEmail = emailAddress.trim().toLowerCase();
-      const resolvedName = fullName.trim() || cleanEmail.split('@')[0] || `Athlete ${phoneNumber.slice(-4)}`;
-      const startingWeight = parseFloat(currentWeightInput) || 75.0;
-
-      if (authMethod === 'email') {
-        loginWithEmail(cleanEmail, cleanOtp, resolvedName, startingWeight, fullPhone);
-      } else {
-        loginWithPhone(fullPhone, cleanOtp, resolvedName, startingWeight, cleanEmail);
+      if (!res?.ok) {
+        setStatusMessage({
+          type: 'error',
+          text: res?.error || 'Could not dispatch OTP to Phone & Email. Please verify your details.',
+        });
+        return;
       }
 
+      setOtpStep(true);
+      setOtpValue('');
+      setOtpResendCooldown(30);
+      setOtpChallengeMeta({
+        expiresInSeconds: res.expiresInSeconds || 300,
+        emailProvider: res.emailProvider || 'Email',
+        smsProvider: res.smsProvider || 'SMS',
+      });
+      setStatusMessage({
+        type: 'success',
+        text:
+          res.message ||
+          `6-digit security OTP sent to ${fullPhone} and ${cleanEmail}. Enter the code from your SMS & Email inbox.`,
+      });
+    } catch {
       setIsSubmitting(false);
+      setStatusMessage({
+        type: 'error',
+        text: 'Network error contacting OTP service. Please retry.',
+      });
+    }
+  };
+
+  const handleVerifyPhone = async (e) => {
+    e.preventDefault();
+    const cleanOtp = (otpValue || '').replace(/\D/g, '');
+    if (cleanOtp.length !== 6) {
+      setStatusMessage({
+        type: 'error',
+        text: 'Enter the exact 6-digit OTP sent to your Phone & Email.',
+      });
+      return;
+    }
+
+    const fullPhone = `${countryCode} ${phoneNumber.trim()}`;
+    const cleanEmail = emailAddress.trim().toLowerCase();
+    const resolvedName = fullName.trim();
+    const startingWeight = parseFloat(currentWeightInput) || 75.0;
+
+    setIsSubmitting(true);
+    setStatusMessage(null);
+
+    try {
+      const res = await verifyAuthOtp?.({
+        mode: authMethod,
+        fullName: resolvedName,
+        phone: fullPhone,
+        email: cleanEmail,
+        otp: cleanOtp,
+        startingWeight,
+      });
+      setIsSubmitting(false);
+
+      if (!res?.ok) {
+        setStatusMessage({
+          type: 'error',
+          text: res?.error || 'OTP verification failed. Please check the 6-digit code and try again.',
+        });
+        return;
+      }
+
       setOtpStep(false);
       setOtpValue('');
+      setOtpResendCooldown(0);
+      setOtpChallengeMeta(null);
       setPhoneNumber('');
       setEmailAddress('');
       setFullName('');
       setActiveTab('biometrics');
       setStatusMessage({
         type: 'success',
-        text: `Verified & Vault synced (${fullPhone} · ${cleanEmail})!`,
+        text:
+          authMethod === 'register'
+            ? `Account created & verified (${fullPhone} · ${cleanEmail})!`
+            : `Signed in securely (${fullPhone} · ${cleanEmail})!`,
       });
-      setTimeout(() => setStatusMessage(null), 2200);
-    }, 450);
+      setTimeout(() => setStatusMessage(null), 2600);
+    } catch {
+      setIsSubmitting(false);
+      setStatusMessage({
+        type: 'error',
+        text: 'Verification request failed. Please retry.',
+      });
+    }
   };
 
   const handleLogout = () => {
@@ -579,7 +633,7 @@ export function AuthModal({ isOpen, onClose }) {
                 {isSignedIn && (
                   <span className="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-amber-500/20 text-amber-300 border border-amber-500/35 flex items-center gap-1">
                     <Crown className="w-2.5 h-2.5" />
-                    {user.memberTier || 'Gold Elite Pro'}
+                    {hasPaidPlan ? 'All-Access Pro' : (user.memberTier || 'Free Starter')}
                   </span>
                 )}
               </div>
@@ -963,7 +1017,7 @@ export function AuthModal({ isOpen, onClose }) {
 
               {/* Privacy-Safe Top 10 Ranked List */}
               <div className="space-y-2">
-                {leaderboardData.top10.map((entry) => {
+                {(Array.isArray(leaderboardData?.top10) ? leaderboardData.top10 : []).map((entry) => {
                   const isTopThree = entry.rank <= 3;
                   const rankBadgeClass =
                     entry.rank === 1
@@ -1526,9 +1580,9 @@ export function AuthModal({ isOpen, onClose }) {
                   </div>
                   <div>
                     <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400">
-                      {hasPaidPlan ? 'Active Paid Plan' : 'Free Plan — Switch to Paid (From ₹99/mo)'}
+                      {hasPaidPlan ? 'Active All-Access Plan (₹249/yr)' : 'Free Mode — Switch to Paid (₹249/yr)'}
                     </span>
-                    <h3 className="text-base font-extrabold text-white">{user.memberTier || 'Free Starter'}</h3>
+                    <h3 className="text-base font-extrabold text-white">{hasPaidPlan ? 'All-Access Pro' : 'Free Starter'}</h3>
                   </div>
                 </div>
                 {!hasPaidPlan && (
@@ -1536,18 +1590,19 @@ export function AuthModal({ isOpen, onClose }) {
                     type="button"
                     onClick={() => {
                       onClose();
-                      openPlanUpgradeModal?.('Choose Monthly or Yearly Paid Plan');
+                      openPlanUpgradeModal?.('Unlock All Features with our ₹249/year Paid Plan');
                     }}
                     className="gold-btn px-3.5 py-2 rounded-xl text-xs font-black"
                   >
-                    Switch to Paid →
+                    Unlock ₹249/yr →
                   </button>
                 )}
               </div>
 
               <div className="grid grid-cols-1 gap-3">
                 {ATHLETE_TIERS.map((tier) => {
-                  const isSelected = (user.memberTier || 'Gold Elite Pro').toLowerCase().includes(tier.name.toLowerCase().split(' ')[0]);
+                  const isPaidTier = tier.id === 'all_access';
+                  const isSelected = isPaidTier ? hasPaidPlan : !hasPaidPlan;
                   return (
                     <div
                       key={tier.id}
@@ -1563,14 +1618,26 @@ export function AuthModal({ isOpen, onClose }) {
                             <span className={`px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-white/10 border border-white/10 ${tier.textGlow}`}>
                               {tier.badge}
                             </span>
+                            <span className="text-xs font-black text-amber-300">{tier.price}</span>
                           </div>
                           <p className="text-xs text-slate-300 leading-snug">{tier.description}</p>
                         </div>
 
                         <button
                           onClick={() => {
+                            if (isPaidTier && !hasPaidPlan) {
+                              onClose();
+                              openPlanUpgradeModal?.('Unlock All Features for ₹249/year');
+                              return;
+                            }
+                            if (!isPaidTier && hasPaidPlan) {
+                              downgradeToFreePlan?.();
+                              setStatusMessage({ type: 'success', text: 'Switched back to Free Starter Mode.' });
+                              setTimeout(() => setStatusMessage(null), 2000);
+                              return;
+                            }
                             updateMemberTier(tier.name);
-                            setStatusMessage({ type: 'success', text: `Athlete Tier switched to ${tier.name}!` });
+                            setStatusMessage({ type: 'success', text: `Membership confirmed: ${tier.name}!` });
                             if (triggerConfetti) triggerConfetti();
                             setTimeout(() => setStatusMessage(null), 2000);
                           }}
@@ -1585,7 +1652,7 @@ export function AuthModal({ isOpen, onClose }) {
                               <span>Active</span>
                             </>
                           ) : (
-                            <span>Activate</span>
+                            <span>{isPaidTier ? 'Unlock ₹249/yr' : 'Use Free'}</span>
                           )}
                         </button>
                       </div>
@@ -1640,7 +1707,7 @@ export function AuthModal({ isOpen, onClose }) {
                             {user.email || user.phone || 'Personal Vault Account'}
                           </p>
                           <p className="text-[11px] text-amber-300/90 mt-0.5">
-                            {user.memberTier || 'Gold Elite Pro'} · Focus:{' '}
+                            {hasPaidPlan ? 'All-Access Pro' : (user.memberTier || 'Free Starter')} · Focus:{' '}
                             <span className="capitalize">{(user.goal || 'fat_loss').replace('_', ' ')}</span>
                           </p>
                           <div className="flex items-center gap-2 mt-2 flex-wrap">
@@ -1801,23 +1868,32 @@ export function AuthModal({ isOpen, onClose }) {
                 </div>
               </div>
 
-              {/* Sign Up / Sign In With Required Phone & Email + OTP Delivery */}
+              {/* Register New Account or Sign In With Compulsory Phone & Email Dual OTP */}
               <div className="space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400">
-                    {isSignedIn ? 'Register New Account or Switch Credentials:' : 'Sign Up / Verify With Phone Number & Email:'}
+                    {authMethod === 'register'
+                      ? 'Create New Account (Compulsory Phone + Email OTP):'
+                      : 'Sign In to Existing Account (Dual Phone + Email OTP):'}
                   </span>
-                  <span className="text-[10px] text-emerald-300 font-semibold">
-                    OTP sent to Phone &amp; Email
+                  <span
+                    className={`text-[10px] font-semibold px-2.5 py-0.5 rounded-full border ${
+                      publicIntegrations?.otpChannels?.emailConfigured && publicIntegrations?.otpChannels?.smsConfigured
+                        ? 'bg-emerald-500/15 border-emerald-500/35 text-emerald-300'
+                        : 'bg-amber-500/15 border-amber-500/35 text-amber-300'
+                    }`}
+                  >
+                    {publicIntegrations?.otpChannels?.emailConfigured && publicIntegrations?.otpChannels?.smsConfigured
+                      ? 'Live SMS & Email OTP Ready'
+                      : 'Configure SMS/Email API in Admin'}
                   </span>
                 </div>
 
-                {/* OTP Delivery Channel Indicator */}
+                {/* Register vs Login Mode Selector */}
                 <div className="flex p-1 rounded-2xl bg-black/60 border border-white/10">
                   {[
-                    { id: 'both', label: 'Phone + Email OTP', icon: ShieldCheck },
-                    { id: 'phone', label: 'SMS Primary', icon: Smartphone },
-                    { id: 'email', label: 'Email Primary', icon: Mail },
+                    { id: 'register', label: 'Create Account', icon: ShieldCheck },
+                    { id: 'login', label: 'Login with OTP', icon: Lock },
                   ].map((mode) => {
                     const ModeIcon = mode.icon;
                     return (
@@ -1826,35 +1902,48 @@ export function AuthModal({ isOpen, onClose }) {
                         type="button"
                         onClick={() => {
                           setAuthMethod(mode.id);
+                          setOtpStep(false);
+                          setOtpValue('');
                           setStatusMessage(null);
                         }}
-                        className={`flex-1 py-2 px-1.5 rounded-xl text-[11px] font-semibold transition flex items-center justify-center gap-1 ${authMethod === mode.id
-                          ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-black font-bold'
-                          : 'text-slate-400 hover:text-white'
-                          }`}
+                        className={`flex-1 py-2.5 px-2 rounded-xl text-[11px] font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 ${
+                          authMethod === mode.id
+                            ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-black font-extrabold shadow-sm'
+                            : 'text-slate-400 hover:text-white'
+                        }`}
                       >
                         <ModeIcon className="w-3.5 h-3.5 shrink-0" />
-                        <span className="truncate">{mode.label}</span>
+                        <span>{mode.label}</span>
                       </button>
                     );
                   })}
                 </div>
 
+                <div className="px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/10 text-[11px] text-slate-300 flex items-start gap-2">
+                  <ShieldCheck className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                  <span>
+                    Every sign-up and login dispatches a real 6-digit one-time verification code simultaneously to{' '}
+                    <strong className="text-white">your Phone SMS</strong> and <strong className="text-white">your Email</strong>.
+                  </span>
+                </div>
+
                 {!otpStep ? (
                   <form onSubmit={handleRequestOtp} className="space-y-3">
-                    <div>
-                      <label className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider block mb-1">
-                        Athlete Full Name *
-                      </label>
-                      <input
-                        type="text"
-                        placeholder="e.g. Jordan Mercer"
-                        value={fullName}
-                        onChange={(e) => setFullName(e.target.value)}
-                        className="w-full px-3.5 py-2.5 rounded-xl glass-input text-xs text-white placeholder-slate-500"
-                        required
-                      />
-                    </div>
+                    {authMethod === 'register' && (
+                      <div>
+                        <label className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider block mb-1">
+                          Athlete Full Name *
+                        </label>
+                        <input
+                          type="text"
+                          placeholder="e.g. Jordan Mercer"
+                          value={fullName}
+                          onChange={(e) => setFullName(e.target.value)}
+                          className="w-full px-3.5 py-2.5 rounded-xl glass-input text-xs text-white placeholder-slate-500"
+                          required
+                        />
+                      </div>
+                    )}
 
                     <div>
                       <label className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider block mb-1">
@@ -1910,9 +1999,15 @@ export function AuthModal({ isOpen, onClose }) {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full gold-btn py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 active:scale-95"
+                      className="w-full gold-btn py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 active:scale-95 disabled:opacity-60 transition"
                     >
-                      <span>Send 4-Digit OTP to Phone &amp; Email</span>
+                      <span>
+                        {isSubmitting
+                          ? 'Dispatching 6-Digit OTP...'
+                          : authMethod === 'register'
+                          ? 'Send 6-Digit OTP to Register'
+                          : 'Send 6-Digit OTP to Sign In'}
+                      </span>
                       <ArrowRight className="w-4 h-4" />
                     </button>
                   </form>
@@ -1920,39 +2015,56 @@ export function AuthModal({ isOpen, onClose }) {
                   <form onSubmit={handleVerifyPhone} className="space-y-3 p-4 rounded-2xl bg-black/55 border border-amber-500/30">
                     <div className="space-y-1 text-center">
                       <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400 block">
-                        Verify 4-Digit OTP
+                        Verify 6-Digit Security OTP
                       </span>
                       <p className="text-[11px] text-slate-300">
-                        Code sent to <strong className="text-white">{countryCode} {phoneNumber}</strong> &amp; <strong className="text-amber-300">{emailAddress}</strong>
+                        Check your SMS (<strong className="text-white">{countryCode} {phoneNumber}</strong>) &amp; Email (
+                        <strong className="text-amber-300">{emailAddress}</strong>)
                       </p>
+                      {otpChallengeMeta && (
+                        <p className="text-[10px] text-slate-400">
+                          Valid for {Math.round((otpChallengeMeta.expiresInSeconds || 300) / 60)} min · Single-use encrypted check
+                        </p>
+                      )}
                     </div>
                     <input
                       type="text"
-                      maxLength={4}
-                      placeholder="Enter 4-digit OTP"
+                      inputMode="numeric"
+                      autoComplete="one-time-code"
+                      maxLength={6}
+                      placeholder="Enter 6-digit OTP"
                       value={otpValue}
-                      onChange={(e) => setOtpValue(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-xl glass-input text-center text-base font-mono font-bold tracking-widest text-amber-300"
+                      onChange={(e) => setOtpValue(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                      className="w-full px-4 py-3 rounded-xl glass-input text-center text-lg font-mono font-bold tracking-[0.35em] text-amber-300"
                       required
                     />
-                    <div className="flex gap-2">
+                    <div className="flex flex-wrap gap-2">
                       <button
                         type="button"
                         onClick={() => {
                           setOtpStep(false);
+                          setOtpValue('');
                           setStatusMessage(null);
                         }}
-                        className="px-3 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-slate-300"
+                        className="px-3 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-slate-300 hover:bg-white/10"
                       >
                         Edit Contact
                       </button>
                       <button
+                        type="button"
+                        disabled={otpResendCooldown > 0 || isSubmitting}
+                        onClick={handleRequestOtp}
+                        className="px-3 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-amber-300 hover:bg-white/10 disabled:opacity-45"
+                      >
+                        {otpResendCooldown > 0 ? `Resend (${otpResendCooldown}s)` : 'Resend OTP'}
+                      </button>
+                      <button
                         type="submit"
-                        disabled={isSubmitting}
-                        className="flex-1 gold-btn py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2"
+                        disabled={isSubmitting || otpValue.replace(/\D/g, '').length !== 6}
+                        className="flex-1 gold-btn py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 disabled:opacity-60"
                       >
                         <CheckCircle2 className="w-4 h-4" />
-                        <span>Verify OTP &amp; Save Vault</span>
+                        <span>{isSubmitting ? 'Verifying...' : 'Verify & Unlock Vault'}</span>
                       </button>
                     </div>
                   </form>
@@ -2023,7 +2135,7 @@ export function AuthModal({ isOpen, onClose }) {
                       onChange={(e) => setSupportCategory(e.target.value)}
                       className="w-full px-3 py-2 rounded-xl glass-input text-xs text-white cursor-pointer"
                     >
-                      <option className="bg-obsidian-950" value="Plans & Billing">Plans &amp; Billing (₹99 / Yearly)</option>
+                      <option className="bg-obsidian-950" value="Plans & Billing">Plans &amp; Billing (Free / ₹249 Yearly)</option>
                       <option className="bg-obsidian-950" value="Workouts & HIIT">Workouts, Voice Coach &amp; 30m HIIT</option>
                       <option className="bg-obsidian-950" value="Food & Macro Scan">Food &amp; Meal Photo Scanner</option>
                       <option className="bg-obsidian-950" value="Trustified Shop">Trustified™ Shop &amp; Orders</option>

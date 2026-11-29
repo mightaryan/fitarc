@@ -1,9 +1,31 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { handleApiRequest } from './server/apiHandler.mjs';
+import { getStore, getSecrets } from './server/store.mjs';
+
+function thatsFitessApiPlugin() {
+  return {
+    name: 'thatsfitess-backend-api',
+    configureServer(server) {
+      getStore();
+      getSecrets();
+      server.middlewares.use(async (req, res, next) => {
+        if (req.url === '/sw.js') {
+          res.setHeader('Cache-Control', 'no-store, must-revalidate');
+        }
+        if (req.url && req.url.startsWith('/api/')) {
+          const handled = await handleApiRequest(req, res);
+          if (handled !== false) return;
+        }
+        next();
+      });
+    },
+  };
+}
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), thatsFitessApiPlugin()],
   server: {
     port: 3000,
     open: false,

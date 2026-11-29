@@ -11,6 +11,10 @@ node_modules
 dist
 dist-ssr
 *.local
+.env
+.env.*
+server/data/
+server/ADMIN_CREDENTIALS.txt
 
 # Editor directories and files
 .vscode/*

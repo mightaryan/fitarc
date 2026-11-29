@@ -6,6 +6,7 @@ import { MobileBottomNav } from './components/layout/MobileBottomNav';
 import { Footer } from './components/layout/Footer';
 import { HomeSection } from './components/home/HomeSection';
 import { ThatsFitessLogo } from './components/common/ThatsFitessLogo';
+import { PwaInstallPrompt } from './components/common/PwaInstallPrompt';
 import { useRoutePath, isAdminPathname } from './utils/routeHelper';
 import { useDocumentSeo } from './utils/useDocumentSeo';
 
@@ -29,7 +30,19 @@ class AppErrorBoundary extends Component {
             <p className="text-xs text-slate-400 break-words">{this.state.errorMessage}</p>
             <button
               type="button"
-              onClick={() => window.location.reload()}
+              onClick={async () => {
+                try {
+                  if ('serviceWorker' in navigator) {
+                    const regs = await navigator.serviceWorker.getRegistrations();
+                    await Promise.all(regs.map((r) => r.unregister()));
+                  }
+                  if ('caches' in window) {
+                    const keys = await caches.keys();
+                    await Promise.all(keys.map((k) => caches.delete(k)));
+                  }
+                } catch {}
+                window.location.reload();
+              }}
               className="gold-btn px-5 py-2.5 rounded-xl text-xs font-black"
             >
               Reload Application
@@ -109,7 +122,7 @@ function AppContent() {
             <ThatsFitessLogo
               brandName={siteSettings?.brandName || 'ThatsFitess'}
               tagline={siteSettings?.tagline}
-              logoStyle={siteSettings?.logoStyle || 'flame_kinetic'}
+              logoStyle={siteSettings?.logoStyle || 'emblem_badge'}
               customLogoUrl={siteSettings?.customLogoUrl}
               showTagline
               size="lg"
@@ -186,6 +199,9 @@ function AppContent() {
 
       {/* Footer */}
       <Footer />
+
+      {/* Mobile-Only First-Visit PWA Install Popup (hidden if already installed) */}
+      <PwaInstallPrompt autoPromptMobileOnly />
 
       <Suspense fallback={null}>
         {/* Daily Weight Logger Modal */}

@@ -25,7 +25,7 @@ function splitBrandWordmark(cleanName) {
 export function ThatsFitessLogo({
   brandName = 'ThatsFitess',
   tagline = 'AI Fitness · 30m HIIT · Verified Nutrition',
-  logoStyle = 'flame_kinetic', // 'flame_kinetic' | 'emblem_badge' | 'kinetic_arc' | 'crown_shield' | 'minimal_hex' | 'custom_url'
+  logoStyle = 'emblem_badge', // 'emblem_badge' | 'flame_kinetic' | 'kinetic_arc' | 'crown_shield' | 'minimal_hex' | 'custom_url'
   customLogoUrl = '',
   showTagline = false,
   responsiveTagline = false,
@@ -39,10 +39,16 @@ export function ThatsFitessLogo({
 
   const dims =
     size === 'sm'
-      ? { box: 'w-8 h-8 rounded-xl', svg: 22, title: 'text-[15px]', sub: 'text-[8px]' }
+      ? { box: 'w-8 h-8 rounded-xl', svg: 22, title: 'text-[15px]', sub: 'text-[7.5px]', dot: 'w-1.5 h-1.5' }
       : size === 'lg'
-      ? { box: 'w-12 h-12 rounded-2xl', svg: 34, title: 'text-2xl', sub: 'text-[10px]' }
-      : { box: 'w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl', svg: 28, title: 'text-[17px] sm:text-xl lg:text-2xl', sub: 'text-[9px]' };
+      ? { box: 'w-12 h-12 rounded-2xl', svg: 34, title: 'text-2xl', sub: 'text-[9.5px]', dot: 'w-2 h-2' }
+      : {
+          box: 'w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl',
+          svg: 28,
+          title: 'text-[17px] sm:text-xl lg:text-2xl',
+          sub: 'text-[8.5px]',
+          dot: 'w-1.5 h-1.5 sm:w-2 sm:h-2',
+        };
 
   const renderSvgMark = () => {
     if (logoStyle === 'custom_url' && customLogoUrl && !imgFailed) {
@@ -143,30 +149,44 @@ export function ThatsFitessLogo({
     );
   };
 
+  const isEmblemImg = (logoStyle === 'emblem_badge' || (logoStyle === 'custom_url' && customLogoUrl)) && !imgFailed;
+
   return (
-    <div className={`inline-flex items-center gap-2.5 select-none whitespace-nowrap ${className}`}>
+    <div className={`inline-flex items-center gap-2.5 sm:gap-3 select-none whitespace-nowrap ${className}`}>
       <div
-        className={`${dims.box} p-[1.5px] bg-gradient-to-br from-amber-300 via-orange-500 to-amber-800 shadow-[0_0_24px_rgba(245,158,11,0.38)] flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105`}
+        className={`${dims.box} ${
+          isEmblemImg
+            ? 'p-0 bg-[#07080c] shadow-[0_0_24px_rgba(245,158,11,0.42)]'
+            : 'p-[1.5px] bg-gradient-to-br from-amber-300 via-orange-500 to-amber-800 shadow-[0_0_24px_rgba(245,158,11,0.38)]'
+        } flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105 overflow-hidden`}
       >
         <div className="w-full h-full rounded-[inherit] bg-[#07080c] flex items-center justify-center relative overflow-hidden">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_25%,rgba(251,191,36,0.2),transparent_68%)]" />
+          {!isEmblemImg && (
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_25%,rgba(251,191,36,0.2),transparent_68%)]" />
+          )}
           {renderSvgMark()}
         </div>
       </div>
 
       <div className="leading-none text-left min-w-0">
-        <div className={`${dims.title} font-black tracking-tight text-white flex items-center`}>
+        <div className={`${dims.title} italic font-black tracking-tight text-white flex items-center`}>
           <span>{firstPart}</span>
-          {secondPart && <span className="gold-gradient-text font-black">{secondPart}</span>}
-          <span className="ml-1 w-1.5 h-1.5 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.95)] shrink-0" />
+          {secondPart && (
+            <span className="gold-gradient-text font-black pr-0.5">{secondPart}</span>
+          )}
+          <span
+            className={`ml-1.5 ${dims.dot} rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.95)] shrink-0`}
+          />
         </div>
         {showTagline && tagline && (
           <div
-            className={`${dims.sub} uppercase tracking-[0.14em] text-amber-400/90 font-semibold mt-1 truncate max-w-[230px] ${
-              responsiveTagline ? 'hidden xl:block' : ''
+            className={`${dims.sub} items-center gap-1.5 uppercase tracking-[0.10em] text-amber-300/90 font-semibold mt-1 whitespace-nowrap ${
+              responsiveTagline ? 'hidden xl:flex' : 'flex'
             }`}
           >
-            {tagline}
+            <span className="h-[1px] w-2.5 bg-gradient-to-r from-transparent to-amber-500/75 shrink-0" />
+            <span>{tagline}</span>
+            <span className="h-[1px] w-2.5 bg-gradient-to-l from-transparent to-amber-500/75 shrink-0" />
           </div>
         )}
       </div>

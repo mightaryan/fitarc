@@ -15,12 +15,12 @@ import {
   CreditCard,
   Settings,
   Download,
+  Upload,
   RotateCcw,
   LogOut,
   ExternalLink,
   CheckCircle2,
   AlertTriangle,
-  Sparkles,
   KeyRound,
   LayoutTemplate,
   Globe,
@@ -41,6 +41,7 @@ import { AdminFoodsModule } from '../components/admin/modules/AdminFoodsModule';
 import { AdminPlansModule } from '../components/admin/modules/AdminPlansModule';
 import { AdminShopModule } from '../components/admin/modules/AdminShopModule';
 import { AdminPaymentsModule } from '../components/admin/modules/AdminPaymentsModule';
+import { AdminIntegrationsModule } from '../components/admin/modules/AdminIntegrationsModule';
 import { AdminSupportModule } from '../components/admin/modules/AdminSupportModule';
 import { AdminSettingsModule } from '../components/admin/modules/AdminSettingsModule';
 
@@ -51,12 +52,13 @@ const ADMIN_MODULES = [
   { id: 'users', label: 'Users & Vault', desc: 'Profiles, Roles, Plans & Language', icon: Users },
   { id: 'exercises', label: 'Exercises', desc: 'Create, Edit & Override', icon: Dumbbell },
   { id: 'foods', label: 'Foods & Meals', desc: 'Nutrition Catalog CRUD', icon: Utensils },
-  { id: 'plans', label: 'Plans (₹99+)', desc: 'Monthly & Yearly Plan Pricing', icon: CalendarRange },
+  { id: 'plans', label: 'Plans (₹249/yr)', desc: 'Free Mode & ₹249/yr Paid Plan', icon: CalendarRange },
   { id: 'shop', label: 'Shop Page', desc: 'Products, Crawler & Amazon/FK', icon: ShoppingBag },
   { id: 'blog', label: 'Blog Posts', desc: '210+ Health Articles & Tips', icon: BookOpen },
-  { id: 'payments', label: 'Payments', desc: 'Gateways & Ledger CRUD', icon: CreditCard },
+  { id: 'payments', label: 'Payments', desc: 'Promo & Transaction Ledger', icon: CreditCard },
+  { id: 'integrations', label: 'API & Payment Keys', desc: 'Payment Gateways, SMS & Email OTP', icon: KeyRound },
   { id: 'support', label: 'Support Inbox', desc: 'Vault Tickets & Contact Setup', icon: LifeBuoy },
-  { id: 'settings', label: 'Site & Security', desc: 'Language, Locks, Socials & Passcode', icon: Settings },
+  { id: 'settings', label: 'Site & Security', desc: 'Branding, Rotation & Audit Logs', icon: Settings },
 ];
 
 export function AdminPortalPage() {
@@ -76,14 +78,16 @@ export function AdminPortalPage() {
     customFoods,
     disabledFoodIds,
     adminResetPlatform,
+    adminImportBackup,
   } = useApp();
 
   useDocumentSeo('admin', seoSettings, siteSettings);
 
   // Login gate state
-  const [email, setEmail] = useState('');
+  const [loginId, setLoginId] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [isLoggingIn, setIsLoggingIn] = useState(false);
   const [loginError, setLoginError] = useState('');
 
   // Authenticated portal state
@@ -91,6 +95,7 @@ export function AdminPortalPage() {
   const [toast, setToast] = useState(null);
   const [confirmReset, setConfirmReset] = useState(false);
   const toastTimerRef = useRef(null);
+  const importFileInputRef = useRef(null);
 
   const flash = useCallback((message, tone = 'success') => {
     setToast({ message, tone });
@@ -106,22 +111,42 @@ export function AdminPortalPage() {
     };
   }, []);
 
-  const handleLoginSubmit = (e) => {
+  const handleLoginSubmit = async (e) => {
     e.preventDefault();
     setLoginError('');
-    const result = adminLogin(email.trim(), password);
-    if (!result?.ok) {
-      setLoginError(result?.error || 'Invalid administrator email or passcode.');
-      return;
+    setIsLoggingIn(true);
+    try {
+      const result = await adminLogin(loginId.trim(), password);
+      if (!result?.ok) {
+        setLoginError(result?.error || 'Invalid administrator ID or password.');
+        setIsLoggingIn(false);
+        return;
+      }
+      setPassword('');
+      setIsLoggingIn(false);
+      flash(`Signed in as ${result.session?.name || 'Super Admin'}`, 'success');
+    } catch {
+      setIsLoggingIn(false);
+      setLoginError('Network error authenticating with Admin backend.');
     }
-    setPassword('');
-    flash(`Signed in as ${result.session?.name || 'Administrator'}`, 'success');
   };
 
-  const handleFillDemoCredentials = () => {
-    setEmail('admin@thatsfitess.app');
-    setPassword(siteSettings?.adminPasscode || 'ThatsFitess@2026');
-    setLoginError('');
+  const handleImportBackup = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    try {
+      const rawText = await file.text();
+      const parsed = JSON.parse(rawText);
+      const res = await adminImportBackup?.(parsed);
+      if (res?.ok) {
+        flash('Imported platform backup JSON successfully!', 'success');
+      } else {
+        flash(res?.error || 'Could not import backup JSON.', 'error');
+      }
+    } catch {
+      flash('Invalid JSON backup file selected.', 'error');
+    }
   };
 
   const handleExportBackup = () => {
@@ -195,17 +220,17 @@ export function AdminPortalPage() {
               <ThatsFitessLogo
                 brandName={siteSettings?.brandName || 'ThatsFitess'}
                 tagline="Admin Operations & CRUD Studio"
-                logoStyle={siteSettings?.logoStyle || 'flame_kinetic'}
+                logoStyle={siteSettings?.logoStyle || 'emblem_badge'}
                 customLogoUrl={siteSettings?.customLogoUrl || ''}
                 showTagline
                 size="lg"
               />
               <div className="mt-5 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] font-semibold text-slate-300">
                 <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
-                Restricted Platform Management Portal
+                Single-Credential Protected Console
               </div>
               <p className="mt-2.5 text-xs text-slate-400 leading-relaxed">
-                Sign in with an administrator account to manage exercises, meals, transformation plans, shop inventory, payments, users, and site settings.
+                Sign in with your unique Administrator Login ID &amp; Password to manage exercises, meals, 210+ health articles, plans, shop inventory, OTP &amp; payment APIs, and security settings.
               </p>
             </div>
 
@@ -222,17 +247,17 @@ export function AdminPortalPage() {
             <form onSubmit={handleLoginSubmit} className="space-y-4">
               <div>
                 <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-                  Administrator Email
+                  Administrator Login ID
                 </label>
                 <div className="relative">
                   <Mail className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
-                    type="email"
+                    type="text"
                     required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="admin@thatsfitess.app"
-                    className="glass-input w-full pl-10 pr-3.5 py-2.5 text-sm text-white placeholder-slate-500"
+                    value={loginId}
+                    onChange={(e) => setLoginId(e.target.value)}
+                    placeholder="TF-ADM-XXXXXX"
+                    className="glass-input w-full pl-10 pr-3.5 py-2.5 text-sm text-white placeholder-slate-500 font-mono"
                     autoComplete="username"
                   />
                 </div>
@@ -240,7 +265,7 @@ export function AdminPortalPage() {
 
               <div>
                 <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-                  Admin Passcode
+                  Administrator Password
                 </label>
                 <div className="relative">
                   <KeyRound className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -249,14 +274,14 @@ export function AdminPortalPage() {
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Enter admin passcode"
+                    placeholder="Enter administrator password"
                     className="glass-input w-full pl-10 pr-10 py-2.5 text-sm text-white placeholder-slate-500"
                     autoComplete="current-password"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
-                    aria-label={showPassword ? 'Hide passcode' : 'Show passcode'}
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
                     className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-amber-300 transition-colors"
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -266,25 +291,16 @@ export function AdminPortalPage() {
 
               <button
                 type="submit"
-                className="gold-btn w-full py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20"
+                disabled={isLoggingIn}
+                className="gold-btn w-full py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 disabled:opacity-60"
               >
                 <ShieldCheck className="w-4 h-4" />
-                Unlock Admin Studio
+                <span>{isLoggingIn ? 'Verifying Credentials...' : 'Unlock Admin Studio'}</span>
               </button>
             </form>
 
-            <div className="mt-5 pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2.5">
-              <div className="text-[11px] text-slate-400">
-                Operator accounts: <span className="text-slate-200 font-semibold">admin@thatsfitess.app</span>
-              </div>
-              <button
-                type="button"
-                onClick={handleFillDemoCredentials}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-300 text-[11px] font-semibold hover:bg-amber-500/20 transition-all"
-              >
-                <Sparkles className="w-3.5 h-3.5" />
-                Fill Demo Admin
-              </button>
+            <div className="mt-5 pt-4 border-t border-white/10 text-[11px] text-slate-400 text-center">
+              Brute-force protection active · Credentials stored hashed via server scrypt
             </div>
           </div>
         </div>
@@ -308,14 +324,14 @@ export function AdminPortalPage() {
             <ThatsFitessLogo
               brandName={siteSettings?.brandName || 'ThatsFitess'}
               tagline="Admin Operations Console"
-              logoStyle={siteSettings?.logoStyle || 'flame_kinetic'}
+              logoStyle={siteSettings?.logoStyle || 'emblem_badge'}
               customLogoUrl={siteSettings?.customLogoUrl || ''}
               showTagline
               size="sm"
             />
             <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-[11px] font-bold text-emerald-400">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              {adminSession.name} ({adminSession.email})
+              {adminSession.name} ({adminSession.loginId || adminSession.email || 'Super Admin'})
             </span>
           </div>
 
@@ -336,6 +352,22 @@ export function AdminPortalPage() {
             >
               <Download className="w-3.5 h-3.5" />
               Export Backup
+            </button>
+
+            <input
+              ref={importFileInputRef}
+              type="file"
+              accept=".json,application/json"
+              onChange={handleImportBackup}
+              className="hidden"
+            />
+            <button
+              type="button"
+              onClick={() => importFileInputRef.current?.click()}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.04] border border-white/10 text-xs font-semibold text-slate-200 hover:border-amber-500/35 hover:text-amber-300 transition-all"
+            >
+              <Upload className="w-3.5 h-3.5" />
+              Import Backup
             </button>
 
             <button
@@ -488,7 +520,10 @@ export function AdminPortalPage() {
             {activeModule === 'plans' && <AdminPlansModule onFlash={flash} />}
             {activeModule === 'shop' && <AdminShopModule onFlash={flash} />}
             {activeModule === 'blog' && <AdminBlogModule onFlash={flash} />}
-            {activeModule === 'payments' && <AdminPaymentsModule onFlash={flash} />}
+            {activeModule === 'payments' && (
+              <AdminPaymentsModule onFlash={flash} onNavigateModule={setActiveModule} />
+            )}
+            {activeModule === 'integrations' && <AdminIntegrationsModule onFlash={flash} />}
             {activeModule === 'support' && <AdminSupportModule onFlash={flash} />}
             {activeModule === 'settings' && <AdminSettingsModule onFlash={flash} />}
           </div>

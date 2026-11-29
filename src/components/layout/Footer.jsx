@@ -69,7 +69,7 @@ export function Footer() {
                 onClick={() => setIsPlanModalOpen(true)}
                 className="text-amber-400 hover:text-amber-300 font-semibold transition"
               >
-                Plans ₹99+
+                Pro ₹249/yr
               </button>
             )}
           </div>
@@ -89,7 +89,7 @@ export function Footer() {
               <ThatsFitessLogo
                 brandName={brandName}
                 tagline={siteSettings?.tagline || 'AI Fitness · 30m HIIT · Verified Nutrition'}
-                logoStyle={siteSettings?.logoStyle || 'flame_kinetic'}
+                logoStyle={siteSettings?.logoStyle || 'emblem_badge'}
                 customLogoUrl={siteSettings?.customLogoUrl || ''}
                 size="sm"
               />
@@ -151,7 +151,7 @@ export function Footer() {
                   onClick={() => setIsPlanModalOpen(true)}
                   className="text-amber-400 hover:text-amber-300 font-semibold transition"
                 >
-                  Plans ₹99+
+                  Pro ₹249/yr
                 </button>
               )}
               <button
