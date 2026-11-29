@@ -15,16 +15,16 @@ export const getRelativeDateString = (daysOffset = 0) => {
 };
 
 const MEAL_PHOTOS = {
-  avocadoEggs: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?w=600&auto=format&fit=crop&q=75',
-  salmonBowl: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=600&auto=format&fit=crop&q=75',
-  chickenSweetPotato: 'https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=600&auto=format&fit=crop&q=75',
-  yogurtParfait: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&auto=format&fit=crop&q=75',
-  steakQuinoa: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=600&auto=format&fit=crop&q=75',
-  oatsBowl: 'https://images.unsplash.com/photo-1517673132405-a56a62b18caf?w=600&auto=format&fit=crop&q=75',
-  tofuGreens: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&auto=format&fit=crop&q=75',
-  paneerBowl: 'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=600&auto=format&fit=crop&q=75',
-  buddhaSalad: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&auto=format&fit=crop&q=75',
-  omelet: 'https://images.unsplash.com/photo-1510693206972-df098062cb71?w=600&auto=format&fit=crop&q=75',
+  avocadoEggs: 'https://commons.wikimedia.org/wiki/Special:FilePath/Avocado_toast_with_eggs_(28508171495).jpg?width=600',
+  salmonBowl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Salmon_salad.jpg?width=600',
+  chickenSweetPotato: 'https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_breast_on_Vegetables.jpg?width=600',
+  yogurtParfait: 'https://commons.wikimedia.org/wiki/Special:FilePath/Parfait_de_Frutos_Rojos.jpg?width=600',
+  steakQuinoa: 'https://commons.wikimedia.org/wiki/Special:FilePath/Flank_steak_with_gravy.jpg?width=600',
+  oatsBowl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Oatmeal.jpg?width=600',
+  tofuGreens: 'https://commons.wikimedia.org/wiki/Special:FilePath/Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG?width=600',
+  paneerBowl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Palak_Paneer.JPG?width=600',
+  buddhaSalad: 'https://commons.wikimedia.org/wiki/Special:FilePath/Quinoa_salad_(8625914022).jpg?width=600',
+  omelet: 'https://commons.wikimedia.org/wiki/Special:FilePath/Egg_and_spinach_breakfast_omelet.jpg?width=600',
 };
 
 function makeWeights(startW, endW, daysCount = 10) {

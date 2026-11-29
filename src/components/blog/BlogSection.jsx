@@ -138,7 +138,7 @@ export function BlogSection() {
   const activeCatMeta = activePost ? getCategoryMeta(activePost.category) : null;
 
   return (
-    <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-8 pb-28 sm:pb-16 space-y-6 sm:space-y-8 animate-fade-in">
+    <div className="max-w-7xl mx-auto px-1 sm:px-6 lg:px-8 pt-2 sm:pt-6 pb-4 sm:pb-12 space-y-5 sm:space-y-8 animate-fade-in">
       {/* Focused Full-Article Reader View when an article is opened */}
       {activePost ? (
         <article className="max-w-4xl mx-auto space-y-5 animate-fade-in">

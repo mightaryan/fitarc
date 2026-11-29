@@ -107,10 +107,12 @@ export function RecipeDetailModal({ recipe, onClose }) {
           {/* Actual Cooked Dish Photography with Macro Bar */}
           <div className="relative h-64 sm:h-80 rounded-2xl overflow-hidden border border-amber-500/20 shadow-2xl">
             <img
-              src={recipe.image || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&auto=format&fit=crop&q=80'}
+              src={recipe.image || 'https://commons.wikimedia.org/wiki/Special:FilePath/Quinoa_salad_(8625914022).jpg?width=720'}
               alt={recipe.title}
               onError={(e) => {
-                e.currentTarget.src = 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&auto=format&fit=crop&q=80';
+                if (e.currentTarget.dataset.fb) return;
+                e.currentTarget.dataset.fb = '1';
+                e.currentTarget.src = 'https://commons.wikimedia.org/wiki/Special:FilePath/Quinoa_salad_(8625914022).jpg?width=720';
               }}
               className="w-full h-full object-cover"
             />
@@ -211,10 +213,12 @@ export function RecipeDetailModal({ recipe, onClose }) {
                       {/* Small ingredient item thumbnail */}
                       <div className="w-11 h-11 rounded-xl overflow-hidden shrink-0 border border-amber-500/20 bg-black/60 shadow-inner">
                         <img
-                          src={thumb || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=200&auto=format&fit=crop&q=80'}
+                          src={thumb || 'https://commons.wikimedia.org/wiki/Special:FilePath/Quinoa_salad_(8625914022).jpg?width=240'}
                           alt={ing.name}
                           onError={(e) => {
-                            e.currentTarget.src = 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=200&auto=format&fit=crop&q=80';
+                            if (e.currentTarget.dataset.fb) return;
+                            e.currentTarget.dataset.fb = '1';
+                            e.currentTarget.src = 'https://commons.wikimedia.org/wiki/Special:FilePath/Quinoa_salad_(8625914022).jpg?width=240';
                           }}
                           className="w-full h-full object-cover"
                         />

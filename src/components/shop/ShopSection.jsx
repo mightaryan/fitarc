@@ -126,9 +126,9 @@ export function ShopSection() {
   );
 
   return (
-    <div className="space-y-7 animate-in fade-in duration-300 max-w-7xl mx-auto">
-      {/* Standalone Shop Route Header Bar (/shop) */}
-      <div className="px-4 py-2.5 rounded-2xl bg-black/55 border border-emerald-500/25 flex flex-wrap items-center justify-between gap-2 text-xs">
+    <div className="space-y-4 sm:space-y-7 animate-in fade-in duration-300 max-w-7xl mx-auto">
+      {/* Standalone Shop Route Header Bar (Desktop/Tablet only so mobile starts clean) */}
+      <div className="hidden sm:flex px-4 py-2.5 rounded-2xl bg-black/55 border border-emerald-500/25 flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex items-center gap-2">
           <span className="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 font-mono font-bold text-[10px]">
             /shop
@@ -155,8 +155,29 @@ export function ShopSection() {
         </div>
       </div>
 
-      {/* 1. EDITORIAL MAGAZINE MASTHEAD BANNER */}
-      <div className="relative p-5 sm:p-8 rounded-3xl bg-gradient-to-br from-[#0e1513] via-obsidian-900 to-[#181209] border border-amber-500/30 shadow-2xl overflow-hidden">
+      {/* 1A. MOBILE MINIMAL SHOP HEADER (< sm) */}
+      <div className="sm:hidden p-3.5 rounded-2xl bg-gradient-to-r from-[#0e1513] to-obsidian-900 border border-emerald-500/25 flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <span className="text-[10px] font-black uppercase tracking-wider text-emerald-400 flex items-center gap-1">
+            <ShieldCheck className="w-3 h-3 shrink-0" />
+            <span>{certifiedCount} Lab-Tested Picks</span>
+          </span>
+          <h1 className="text-lg font-black text-white tracking-tight truncate">
+            Supplement <span className="gold-gradient-text">Shop</span>
+          </h1>
+        </div>
+        <a
+          href="https://www.trustified.in/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="px-2.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-[10px] font-bold shrink-0"
+        >
+          Verify ↗
+        </a>
+      </div>
+
+      {/* 1B. DESKTOP/TABLET EDITORIAL MAGAZINE MASTHEAD BANNER (sm+) */}
+      <div className="hidden sm:block relative p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-[#0e1513] via-obsidian-900 to-[#181209] border border-amber-500/30 shadow-2xl overflow-hidden">
         <div className="absolute -top-24 right-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -bottom-24 left-0 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -208,11 +229,11 @@ export function ShopSection() {
       </div>
 
       {/* 2. MARKETPLACE CRAWLER, SEARCH & EDITORIAL FILTERS */}
-      <div className="p-4 sm:p-5 rounded-3xl bg-obsidian-900/95 border border-amber-500/25 space-y-4 shadow-xl">
-        <div className="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
+      <div className="p-3 sm:p-5 rounded-2xl sm:rounded-3xl bg-obsidian-900/95 border border-amber-500/25 space-y-2.5 sm:space-y-4 shadow-xl">
+        <div className="flex flex-col lg:flex-row gap-2.5 sm:gap-3 items-stretch lg:items-center justify-between">
           <div className="relative flex-1 flex gap-2">
-            <div className="relative flex-1">
-              <Search className="w-4 h-4 text-amber-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <div className="relative flex-1 min-w-0">
+              <Search className="w-4 h-4 text-amber-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchQuery}
@@ -220,8 +241,8 @@ export function ShopSection() {
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') handleMarketplaceCrawl();
                 }}
-                placeholder="Search & crawl Amazon / Flipkart (e.g. Avvatar, Whey Isolate, Protein Bar, Muesli)..."
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl glass-input text-xs sm:text-sm text-white placeholder-slate-500"
+                placeholder="Search whey, bars, oats, creatine..."
+                className="w-full pl-9 pr-3 py-2 sm:py-2.5 rounded-xl glass-input text-xs sm:text-sm text-white placeholder-slate-500"
               />
             </div>
 
@@ -229,48 +250,49 @@ export function ShopSection() {
               type="button"
               onClick={() => handleMarketplaceCrawl()}
               disabled={isCrawling}
-              className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-black text-xs font-black flex items-center gap-1.5 transition active:scale-95 shrink-0 disabled:opacity-60"
+              className="px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-black text-xs font-black flex items-center gap-1.5 transition active:scale-95 shrink-0 disabled:opacity-60"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isCrawling ? 'animate-spin' : ''}`} />
-              <span>{isCrawling ? 'Crawling...' : 'Crawl Store Feed'}</span>
+              <span className="sm:hidden">{isCrawling ? '...' : 'Sync'}</span>
+              <span className="hidden sm:inline">{isCrawling ? 'Crawling...' : 'Crawl Store Feed'}</span>
             </button>
           </div>
 
-          <div className="flex items-center gap-2 flex-wrap">
+          <div className="grid grid-cols-2 sm:flex items-center gap-2">
             <button
               type="button"
               onClick={() => setCertifiedOnly((prev) => !prev)}
-              className={`px-3.5 py-2.5 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 active:scale-95 ${
+              className={`px-3 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-xs font-bold border transition flex items-center justify-center gap-1.5 active:scale-95 truncate ${
                 certifiedOnly
                   ? 'bg-emerald-500 text-black border-emerald-400 shadow-[0_0_16px_rgba(16,185,129,0.45)]'
                   : 'bg-black/50 text-emerald-300 border-emerald-500/30 hover:bg-emerald-500/15'
               }`}
             >
-              <ShieldCheck className="w-4 h-4" />
-              <span>Trustified™ Only</span>
+              <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+              <span className="truncate">Trustified™ Only</span>
             </button>
 
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="px-3.5 py-2.5 rounded-xl glass-input text-xs font-semibold text-slate-200 cursor-pointer"
+              className="px-3 py-2 sm:py-2.5 rounded-xl glass-input text-[11px] sm:text-xs font-semibold text-slate-200 cursor-pointer truncate"
               aria-label="Sort products"
             >
-              <option value="featured" className="bg-obsidian-900">Magazine Featured</option>
-              <option value="protein_desc" className="bg-obsidian-900">Highest Protein / Serving</option>
-              <option value="price_asc" className="bg-obsidian-900">Lowest Price First (₹)</option>
+              <option value="featured" className="bg-obsidian-900">Featured</option>
+              <option value="protein_desc" className="bg-obsidian-900">Highest Protein</option>
+              <option value="price_asc" className="bg-obsidian-900">Price: Low to High</option>
               <option value="rating_desc" className="bg-obsidian-900">Highest Rated</option>
             </select>
           </div>
         </div>
 
         {/* Category Tabs */}
-        <div className="flex items-center gap-2 overflow-x-auto scrollbar-none pb-1">
+        <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto scrollbar-none pb-0.5">
           {SHOP_CATEGORIES.map((cat) => (
             <button
               key={cat.id}
               onClick={() => setSelectedCategory(cat.id)}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition border active:scale-95 ${
+              className={`px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold whitespace-nowrap transition border active:scale-95 ${
                 selectedCategory === cat.id
                   ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-black border-amber-400 shadow-gold-glow-sm'
                   : 'bg-black/50 text-slate-300 border-white/10 hover:border-amber-500/35 hover:text-white'
@@ -281,7 +303,7 @@ export function ShopSection() {
           ))}
         </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-slate-400 pt-2 border-t border-white/5">
+        <div className="hidden sm:flex flex-row items-center justify-between gap-2 text-[11px] text-slate-400 pt-2 border-t border-white/5">
           <span>
             Magazine Issue Index: <strong className="text-amber-300">{visibleProducts.length}</strong> curated SKUs
             {crawlNotice && <span className="ml-2 text-emerald-400 font-semibold">· {crawlNotice}</span>}
@@ -310,30 +332,30 @@ export function ShopSection() {
         </div>
       </div>
 
-      {/* 3. EDITOR'S COVER FEATURE SPREAD (Hero Magazine Feature) */}
+      {/* 3. EDITOR'S COVER FEATURE SPREAD (Desktop Hero Magazine Feature — omitted on mobile to keep listing minimal) */}
       {coverFeature && selectedCategory === 'all' && !searchQuery.trim() && (
-        <article className="rounded-3xl bg-obsidian-900 border border-amber-500/35 overflow-hidden shadow-2xl grid grid-cols-1 lg:grid-cols-12">
+        <article className="hidden lg:grid rounded-3xl bg-obsidian-900 border border-amber-500/35 overflow-hidden shadow-2xl grid-cols-12">
           {/* Left Cover Visual */}
-          <div className="lg:col-span-5 relative min-h-[260px] lg:min-h-[340px] bg-gradient-to-b from-white via-slate-50 to-slate-200 overflow-hidden flex items-center justify-center p-6 pb-20">
+          <div className="col-span-5 relative min-h-[340px] bg-gradient-to-b from-white via-slate-50 to-slate-200 overflow-hidden flex items-center justify-center p-6 pb-28">
             <img
               src={coverFeature.imageUrl || coverFeature.fallbackImage || '/shop/whey.svg'}
               alt={coverFeature.name}
               onError={(e) => {
                 e.currentTarget.src = coverFeature.fallbackImage || '/shop/whey.svg';
               }}
-              className="max-h-[220px] lg:max-h-[250px] w-auto object-contain drop-shadow-2xl hover:scale-105 transition duration-700"
+              className="max-h-[235px] w-auto object-contain drop-shadow-2xl hover:scale-105 transition duration-700"
             />
-            <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black via-black/85 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black via-black/95 to-transparent" />
             <div className="absolute top-4 left-4 flex items-center gap-2">
-              <span className="px-3 py-1 rounded-full bg-amber-500 text-black text-[10px] font-black uppercase tracking-widest">
+              <span className="px-3 py-1 rounded-full bg-amber-500 text-black text-[10px] font-black uppercase tracking-widest shadow">
                 EDITOR&apos;S COVER PICK
               </span>
             </div>
             <div className="absolute bottom-4 left-4 right-4">
-              <span className="text-[10px] font-mono uppercase tracking-widest text-amber-300">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-amber-300 block">
                 {coverFeature.issueTag || 'FEATURED LAB TESTED'}
               </span>
-              <h2 className="text-xl sm:text-2xl font-black text-white leading-tight mt-0.5">
+              <h2 className="text-2xl font-black text-white leading-tight mt-0.5">
                 {coverFeature.name}
               </h2>
               <p className="text-xs text-slate-300 mt-1">{coverFeature.brand} · {coverFeature.flavor}</p>
@@ -435,8 +457,8 @@ export function ShopSection() {
         </article>
       )}
 
-      {/* 4. STRICT 3-TIER MAGAZINE PRODUCT GRID (Product Visual -> Nutritional Panel -> Direct Redirect Buy) */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {/* 4. STRICT 3-TIER PRODUCT GRID (Clean Photo -> Concise Info on Mobile / Rich Table on Desktop -> Buy) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6">
         {visibleProducts.map((product, index) => {
           const isCertified = product.trustifiedStatus === 'certified';
           const discountPct =
@@ -453,10 +475,10 @@ export function ShopSection() {
           return (
             <article
               key={product.id}
-              className="rounded-3xl bg-obsidian-900 border border-white/10 hover:border-amber-400/50 transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-2xl group"
+              className="rounded-2xl sm:rounded-3xl bg-obsidian-900 border border-white/10 hover:border-amber-400/50 transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-2xl group"
             >
-              {/* TIER 1 (TOP): MAGAZINE PRODUCT PHOTOGRAPHY & ISSUE HEADER */}
-              <div className="relative h-64 bg-gradient-to-b from-white via-slate-50 to-slate-200 overflow-hidden border-b border-white/10 flex items-center justify-center px-4 pt-9 pb-20">
+              {/* TIER 1 (TOP): CLEAN PRODUCT PHOTOGRAPH WITH FLOATING STATUS PILLS */}
+              <div className="relative h-44 sm:h-52 bg-gradient-to-b from-white via-slate-50 to-slate-100 overflow-hidden border-b border-white/10 flex items-center justify-center px-4 pt-9 pb-3">
                 <img
                   src={product.imageUrl || product.fallbackImage || '/shop/whey.svg'}
                   alt={product.name}
@@ -464,135 +486,141 @@ export function ShopSection() {
                   onError={(e) => {
                     e.currentTarget.src = product.fallbackImage || '/shop/whey.svg';
                   }}
-                  className="max-h-36 w-auto object-contain drop-shadow-xl group-hover:scale-105 transition duration-500"
+                  className="max-h-32 sm:max-h-36 w-auto object-contain drop-shadow-xl group-hover:scale-105 transition duration-500"
                 />
-                <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#090b10] via-black/90 to-transparent" />
 
                 {/* Top Badges */}
-                <div className="absolute top-3 left-3 right-3 flex items-start justify-between gap-2">
+                <div className="absolute top-2.5 left-2.5 right-2.5 flex items-start justify-between gap-2">
                   <span
-                    className={`px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider backdrop-blur-md border flex items-center gap-1 ${
+                    className={`px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] font-black uppercase tracking-wider backdrop-blur-md border flex items-center gap-1 shadow ${
                       isCertified
-                        ? 'bg-emerald-950/85 text-emerald-300 border-emerald-400/50'
-                        : 'bg-amber-950/85 text-amber-300 border-amber-400/50'
+                        ? 'bg-emerald-950/90 text-emerald-300 border-emerald-400/50'
+                        : 'bg-amber-950/90 text-amber-300 border-amber-400/50'
                     }`}
                   >
                     <ShieldCheck className="w-3 h-3 shrink-0" />
-                    <span className="truncate max-w-[175px]">{product.trustifiedBadge}</span>
+                    <span className="truncate max-w-[155px]">{product.trustifiedBadge}</span>
                   </span>
 
-                  <div className="flex items-center gap-1 px-2 py-0.5 rounded-lg bg-black/80 border border-white/15 text-[11px] font-bold text-amber-300 backdrop-blur-md shrink-0">
+                  <div className="flex items-center gap-1 px-2 py-0.5 rounded-lg bg-black/85 border border-white/15 text-[11px] font-bold text-amber-300 backdrop-blur-md shrink-0 shadow">
                     <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
                     <span>{product.rating}</span>
                   </div>
                 </div>
+              </div>
 
-                {/* Bottom Over-Image Issue Title */}
-                <div className="absolute bottom-3 left-4 right-4">
-                  <span className="text-[9px] font-mono font-bold uppercase tracking-[0.2em] text-amber-300 block">
+              {/* TIER 2 (MIDDLE): HIGH-CONTRAST TITLE + COMPACT MOBILE SUMMARY / DESKTOP NUTRITION TABLE */}
+              <div className="p-3.5 sm:p-5 bg-obsidian-950/80 border-b border-white/10 space-y-2.5 sm:space-y-3 flex-1">
+                <div>
+                  <span className="hidden sm:block text-[9px] font-mono font-bold uppercase tracking-[0.2em] text-amber-400 mb-0.5">
                     {product.issueTag || `ISSUE ${String(index + 1).padStart(2, '0')} · ${product.brand}`}
                   </span>
-                  <h3 className="text-base sm:text-lg font-extrabold text-white group-hover:text-amber-300 transition leading-snug line-clamp-1 mt-0.5">
+                  <h3 className="text-sm sm:text-base font-extrabold text-white group-hover:text-amber-300 transition leading-snug line-clamp-1">
                     {product.name}
                   </h3>
-                  <p className="text-[11px] text-slate-300 line-clamp-1">
+                  <p className="text-[11px] text-slate-400 truncate mt-0.5">
                     {product.brand} · {product.flavor}
                   </p>
                 </div>
-              </div>
 
-              {/* TIER 2 (MIDDLE — BELOW PRODUCT PHOTO): FULL NUTRITIONAL BREAKDOWN */}
-              <div className="p-4 sm:p-5 bg-obsidian-950/75 border-b border-white/10 space-y-3 flex-1">
-                <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-amber-400">
-                  <span className="flex items-center gap-1">
-                    <Flame className="w-3.5 h-3.5" />
-                    Nutrition Per {product.servingSizeGrams}g Serving
+                {/* MOBILE MINIMAL MACRO STRIP (< sm) */}
+                <div className="sm:hidden flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-black/50 border border-white/10 text-[11px]">
+                  <span className="font-bold text-emerald-300">
+                    {product.proteinPerServing > 0 ? `${product.proteinPerServing}g Protein` : 'Pure Formula'}
                   </span>
-                  <span className="font-mono text-slate-300">{product.caloriesPerServing} kcal</span>
+                  <span className="text-slate-400 font-mono">
+                    {product.sugarPerServing}g sugar · {product.caloriesPerServing} kcal
+                  </span>
                 </div>
 
-                {/* 6-Cell Macro Grid */}
-                <div className="grid grid-cols-3 gap-2">
-                  <div className="p-2 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-center">
-                    <span className="text-[9px] uppercase text-slate-400 block">Protein</span>
-                    <span className="text-sm font-black text-emerald-300">
-                      {product.proteinPerServing > 0 ? `${product.proteinPerServing}g` : 'Pure 3g'}
+                {/* DESKTOP / TABLET FULL NUTRITION PANEL (sm+) */}
+                <div className="hidden sm:block space-y-3">
+                  <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-amber-400">
+                    <span className="flex items-center gap-1">
+                      <Flame className="w-3.5 h-3.5" />
+                      Nutrition Per {product.servingSizeGrams}g Serving
                     </span>
+                    <span className="font-mono text-slate-300">{product.caloriesPerServing} kcal</span>
                   </div>
-                  <div className="p-2 rounded-xl bg-black/50 border border-white/10 text-center">
-                    <span className="text-[9px] uppercase text-slate-400 block">Carbs / Fiber</span>
-                    <span className="text-xs font-extrabold text-sky-300">
-                      {product.carbsPerServing ?? 3}g / {product.fiberPerServing ?? 0.5}g
-                    </span>
-                  </div>
-                  <div className="p-2 rounded-xl bg-black/50 border border-amber-500/20 text-center">
-                    <span className="text-[9px] uppercase text-slate-400 block">Sugar / Fat</span>
-                    <span className="text-xs font-extrabold text-amber-300">
-                      {product.sugarPerServing}g / {product.fatPerServing ?? 1}g
-                    </span>
-                  </div>
-                </div>
 
-                {/* Macro Visual Density Strip */}
-                {product.proteinPerServing > 0 && (
-                  <div className="space-y-1">
-                    <div className="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden flex">
-                      <div className="h-full bg-emerald-400" style={{ width: `${pPct}%` }} title="Protein" />
-                      <div className="h-full bg-sky-400" style={{ width: `${cPct}%` }} title="Carbs" />
-                      <div className="h-full bg-amber-400 flex-1" title="Fats" />
+                  {/* 3-Cell Macro Grid */}
+                  <div className="grid grid-cols-3 gap-2">
+                    <div className="p-2 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-center">
+                      <span className="text-[9px] uppercase text-slate-400 block">Protein</span>
+                      <span className="text-sm font-black text-emerald-300">
+                        {product.proteinPerServing > 0 ? `${product.proteinPerServing}g` : 'Pure 3g'}
+                      </span>
                     </div>
-                    <div className="flex justify-between text-[9px] text-slate-400 font-mono">
-                      <span className="text-emerald-400">{pPct}% Protein Ratio</span>
-                      <span>Lab Check: {isCertified ? 'Passed' : 'Verify Batch'}</span>
+                    <div className="p-2 rounded-xl bg-black/50 border border-white/10 text-center">
+                      <span className="text-[9px] uppercase text-slate-400 block">Carbs / Fiber</span>
+                      <span className="text-xs font-extrabold text-sky-300">
+                        {product.carbsPerServing ?? 3}g / {product.fiberPerServing ?? 0.5}g
+                      </span>
+                    </div>
+                    <div className="p-2 rounded-xl bg-black/50 border border-amber-500/20 text-center">
+                      <span className="text-[9px] uppercase text-slate-400 block">Sugar / Fat</span>
+                      <span className="text-xs font-extrabold text-amber-300">
+                        {product.sugarPerServing}g / {product.fatPerServing ?? 1}g
+                      </span>
                     </div>
                   </div>
-                )}
 
-                <p className="text-[11px] text-slate-300 leading-relaxed bg-black/45 p-2.5 rounded-xl border border-white/5 line-clamp-2">
-                  {product.labNote}
-                </p>
+                  {/* Macro Visual Density Strip */}
+                  {product.proteinPerServing > 0 && (
+                    <div className="space-y-1">
+                      <div className="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden flex">
+                        <div className="h-full bg-emerald-400" style={{ width: `${pPct}%` }} title="Protein" />
+                        <div className="h-full bg-sky-400" style={{ width: `${cPct}%` }} title="Carbs" />
+                        <div className="h-full bg-amber-400 flex-1" title="Fats" />
+                      </div>
+                      <div className="flex justify-between text-[9px] text-slate-400 font-mono">
+                        <span className="text-emerald-400">{pPct}% Protein Ratio</span>
+                        <span>Lab Check: {isCertified ? 'Passed' : 'Verify Batch'}</span>
+                      </div>
+                    </div>
+                  )}
 
-                <div className="flex flex-wrap gap-1.5">
-                  {(product.highlights || []).slice(0, 3).map((hl, idx) => (
-                    <span
-                      key={idx}
-                      className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-white/5 border border-white/10 text-slate-300"
-                    >
-                      ✓ {hl}
-                    </span>
-                  ))}
+                  <p className="text-[11px] text-slate-300 leading-relaxed bg-black/45 p-2.5 rounded-xl border border-white/5 line-clamp-2">
+                    {product.labNote}
+                  </p>
+
+                  <div className="flex flex-wrap gap-1.5">
+                    {(product.highlights || []).slice(0, 3).map((hl, idx) => (
+                      <span
+                        key={idx}
+                        className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-white/5 border border-white/10 text-slate-300"
+                      >
+                        ✓ {hl}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
 
-              {/* TIER 3 (BOTTOM — BELOW NUTRITION): PRICE & DIRECT AMAZON / FLIPKART REDIRECT */}
-              <div className="p-4 sm:p-5 bg-black/55 space-y-3">
-                <div className="flex items-end justify-between gap-2">
-                  <div>
-                    <div className="flex items-baseline gap-2">
-                      <span className="text-xl font-black text-white">
-                        ₹{product.priceINR?.toLocaleString('en-IN')}
-                      </span>
-                      {discountPct > 0 && (
-                        <>
-                          <span className="text-xs text-slate-500 line-through">
-                            ₹{product.mrpINR?.toLocaleString('en-IN')}
-                          </span>
-                          <span className="text-[10px] font-extrabold text-emerald-400">
-                            {discountPct}% OFF
-                          </span>
-                        </>
-                      )}
-                    </div>
-                    <span className="text-[10px] text-slate-400">
-                      Direct Marketplace Fulfillment
+              {/* TIER 3 (BOTTOM): PRICE & DIRECT AMAZON / FLIPKART REDIRECT */}
+              <div className="p-3.5 sm:p-5 bg-black/55 space-y-2.5 sm:space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-baseline gap-2 flex-wrap">
+                    <span className="text-lg sm:text-xl font-black text-white">
+                      ₹{product.priceINR?.toLocaleString('en-IN')}
                     </span>
+                    {discountPct > 0 && (
+                      <>
+                        <span className="text-xs text-slate-500 line-through">
+                          ₹{product.mrpINR?.toLocaleString('en-IN')}
+                        </span>
+                        <span className="text-[10px] font-extrabold text-emerald-400">
+                          {discountPct}% OFF
+                        </span>
+                      </>
+                    )}
                   </div>
 
                   {product.proteinPerServing > 0 && (
                     <button
                       type="button"
                       onClick={() => handleQuickLogProtein(product)}
-                      className={`px-2.5 py-1.5 rounded-xl text-[10px] font-bold border transition flex items-center gap-1 active:scale-95 ${
+                      className={`px-2.5 py-1.5 rounded-xl text-[10px] font-bold border transition flex items-center gap-1 active:scale-95 shrink-0 ${
                         loggedItemId === product.id
                           ? 'bg-emerald-500 text-black border-emerald-400'
                           : 'bg-amber-500/10 text-amber-300 border-amber-500/30 hover:bg-amber-500/20'
@@ -615,26 +643,26 @@ export function ShopSection() {
                 </div>
 
                 {/* Direct Marketplace Buy Redirects */}
-                <div className="grid grid-cols-2 gap-2.5">
+                <div className="grid grid-cols-2 gap-2">
                   <a
                     href={product.amazonUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-3 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-black text-xs font-black flex items-center justify-center gap-1.5 shadow-gold-glow-sm transition active:scale-95"
+                    className="px-3 py-2 sm:py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-black text-xs font-black flex items-center justify-center gap-1.5 shadow-gold-glow-sm transition active:scale-95"
                   >
-                    <ShoppingBag className="w-3.5 h-3.5" />
-                    <span>Buy Amazon</span>
-                    <ExternalLink className="w-3 h-3 opacity-80" />
+                    <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
+                    <span>Amazon</span>
+                    <ExternalLink className="w-3 h-3 opacity-80 hidden sm:inline" />
                   </a>
                   <a
                     href={product.flipkartUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-3 py-2.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/45 text-sky-200 text-xs font-bold flex items-center justify-center gap-1.5 transition active:scale-95"
+                    className="px-3 py-2 sm:py-2.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/45 text-sky-200 text-xs font-bold flex items-center justify-center gap-1.5 transition active:scale-95"
                   >
-                    <Sparkles className="w-3.5 h-3.5 text-sky-400" />
-                    <span>Buy Flipkart</span>
-                    <ExternalLink className="w-3 h-3 opacity-80" />
+                    <Sparkles className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+                    <span>Flipkart</span>
+                    <ExternalLink className="w-3 h-3 opacity-80 hidden sm:inline" />
                   </a>
                 </div>
               </div>
@@ -644,11 +672,11 @@ export function ShopSection() {
       </div>
 
       {visibleProducts.length === 0 && (
-        <div className="p-12 rounded-3xl bg-obsidian-900 border border-white/10 text-center space-y-3">
+        <div className="p-10 rounded-3xl bg-obsidian-900 border border-white/10 text-center space-y-3">
           <ShoppingBag className="w-10 h-10 text-amber-400/50 mx-auto" />
           <h3 className="text-base font-bold text-white">No catalog items match that filter</h3>
           <p className="text-xs text-slate-400">
-            Click &ldquo;Crawl Store Feed&rdquo; to search open nutrition databases or browse live results on Amazon &amp; Flipkart:
+            Browse live results directly on Amazon &amp; Flipkart:
           </p>
           <div className="flex justify-center gap-3 pt-2">
             <a
@@ -671,8 +699,8 @@ export function ShopSection() {
         </div>
       )}
 
-      {/* Disclaimer Footer Strip */}
-      <div className="p-4 rounded-2xl bg-black/50 border border-white/10 flex items-center gap-2.5 text-[11px] text-slate-400">
+      {/* Disclaimer Footer Strip (Desktop/Tablet) */}
+      <div className="hidden sm:flex p-4 rounded-2xl bg-black/50 border border-white/10 items-center gap-2.5 text-[11px] text-slate-400">
         <Info className="w-4 h-4 text-emerald-400 shrink-0" />
         <span>
           Trustified™ certification status reflects blind lab test campaigns curated by Trustified.in. Always inspect seller authenticity &amp; manufacturing batch number on Amazon.in or Flipkart upon checkout.

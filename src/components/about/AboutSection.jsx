@@ -133,7 +133,7 @@ export function AboutSection() {
           </h1>
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
             {siteSettings?.footerDescription ||
-              'ThatsFitess combines guided home & body-part workouts with 30-minute voice-coached HIIT, HealthifyMe-grade food, water, step & sleep telemetry, 200+ actionable health blog guides, and Trustified™ certified protein curation.'}
+              'ThatsFitess combines guided home & body-part workouts with 30-minute voice-coached HIIT, daily food, water, step & sleep telemetry, 200+ actionable health blog guides, and Trustified™ certified protein curation.'}
           </p>
         </div>
 
@@ -253,7 +253,7 @@ export function AboutSection() {
               icon: Flame,
               color: 'text-rose-400',
               title: '30-Min HIIT & Body-Part Workouts',
-              desc: 'Choose Abs, Chest, Arms, Back, Legs, Yoga, or full 30-Min HIIT Cardio for 7, 15, 20, or 30 minutes with Leap-inspired challenge streaks & knee-safe low-impact swaps.',
+              desc: 'Choose Abs, Chest, Arms, Back, Legs, Yoga, or full 30-Min HIIT Cardio for 7, 15, 20, or 30 minutes with 30-day challenge streaks & knee-safe low-impact swaps.',
             },
             {
               icon: Mic,
@@ -264,7 +264,7 @@ export function AboutSection() {
             {
               icon: HeartPulse,
               color: 'text-emerald-400',
-              title: 'Complete HealthifyMe Wellness Parity',
+              title: 'Complete Daily Wellness Suite',
               desc: 'Meal slot diary (Breakfast/Snack/Lunch/Dinner), AI Photo Meal Scanner, Water glass tracker, Step NEAT counter, Sleep recovery, 16:8 fasting & interactive AI Coach.',
             },
             {
@@ -300,14 +300,14 @@ export function AboutSection() {
         </div>
       </section>
 
-      {/* Direct Comparison: ThatsFitess vs HealthifyMe vs Leap Fitness */}
+      {/* Direct Comparison: ThatsFitess vs Standard Single-Focus Apps */}
       <section className="p-5 sm:p-7 rounded-3xl glass-panel border border-amber-500/20 space-y-4">
         <div className="space-y-1">
           <span className="text-[10px] font-black uppercase tracking-widest text-amber-400 flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5" /> Transparent Ecosystem Comparison
+            <Sparkles className="w-3.5 h-3.5" /> Transparent Capability Comparison
           </span>
           <h2 className="text-lg sm:text-2xl font-black text-white">
-            {brand} vs. HealthifyMe vs. Leap Fitness Apps
+            {brand} vs. Single-Purpose Fitness &amp; Calorie Apps
           </h2>
         </div>
 
@@ -317,8 +317,8 @@ export function AboutSection() {
               <tr className="border-b border-white/10 text-[11px] uppercase tracking-wider text-slate-400">
                 <th className="py-3 pr-4">Capability</th>
                 <th className="py-3 px-4 text-amber-300 font-black">{brand}</th>
-                <th className="py-3 px-4">HealthifyMe Style</th>
-                <th className="py-3 px-4">Leap Fitness Apps</th>
+                <th className="py-3 px-4">Standard Calorie Trackers</th>
+                <th className="py-3 px-4">Workout-Only Apps</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/5">

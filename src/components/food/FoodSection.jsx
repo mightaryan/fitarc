@@ -294,7 +294,7 @@ export function FoodSection() {
             <Search className="w-4 h-4 text-amber-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
-              placeholder="Search 500+ foods (paneer, salmon, chicken, tofu, quinoa, oats, skyr)..."
+              placeholder={`Search ${managedFoods.length} foods & recipes (paneer, salmon, chicken, tofu, quinoa, oats)...`}
               value={searchQuery}
               onChange={(e) => {
                 setSearchQuery(e.target.value);
@@ -324,16 +324,16 @@ export function FoodSection() {
           </div>
         </div>
 
-        {/* Counter Info */}
-        <div className="text-xs text-slate-400 flex items-center justify-between">
-          <span>
-            Showing <strong className="text-amber-300">{displayedItems.length}</strong> of{' '}
-            <strong className="text-white">{filteredRecipes.length}</strong> measured foods
-          </span>
-          <span className="text-[11px] font-mono text-amber-400/80">
-            Click any dish for ingredient thumbnails & list view
-          </span>
-        </div>
+      {/* Counter Info */}
+      <div className="text-xs text-slate-400 flex items-center justify-between gap-2">
+        <span>
+          Showing <strong className="text-amber-300">{displayedItems.length}</strong> of{' '}
+          <strong className="text-white">{filteredRecipes.length}</strong> measured foods
+        </span>
+        <span className="hidden sm:inline text-[11px] font-mono text-amber-400/80">
+          Click any dish for ingredient thumbnails &amp; list view
+        </span>
+      </div>
       </div>
 
       {/* Magazine Editorial Recipes Grid (Authentic Cooked Dishes) */}
@@ -347,10 +347,12 @@ export function FoodSection() {
             {/* Image Thumbnail of Cooked Dish */}
             <div className="relative h-52 overflow-hidden bg-black/60 rounded-t-2xl">
               <img
-                src={recipe.image || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&auto=format&fit=crop&q=70'}
+                src={recipe.image || 'https://commons.wikimedia.org/wiki/Special:FilePath/Quinoa_salad_(8625914022).jpg?width=640'}
                 alt={recipe.title}
                 onError={(e) => {
-                  e.currentTarget.src = 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&auto=format&fit=crop&q=70';
+                  if (e.currentTarget.dataset.fb) return;
+                  e.currentTarget.dataset.fb = '1';
+                  e.currentTarget.src = 'https://commons.wikimedia.org/wiki/Special:FilePath/Quinoa_salad_(8625914022).jpg?width=640';
                 }}
                 className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
               />

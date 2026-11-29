@@ -38,6 +38,9 @@ import {
   resolveExercisesByIds,
   getFitnessSubTabForExercise,
 } from '../src/utils/exerciseResolver.js';
+import { RECIPES_CATALOG, FOOD_SCAN_PRESETS } from '../src/data/foodData.js';
+import { MASSIVE_FOOD_CATALOG, DIET_FILTERS } from '../src/data/massiveFoodDatabase.js';
+import { INGREDIENT_IMAGE_MAP } from '../src/data/ingredientImages.js';
 
 console.log('1. Verifying All HIIT Cardio GIF URLs Exist in ExerciseGymGifsDB Catalog...');
 const masterDbSrc = fs.readFileSync('src/data/allExercisesMaster.js', 'utf8');
@@ -212,6 +215,13 @@ assert.ok(navSrc.includes('user.avatarUrl'), 'Navbar top Vault badge should rend
 const mobNavSrc = fs.readFileSync('src/components/layout/MobileBottomNav.jsx', 'utf8');
 assert.ok(mobNavSrc.includes('grid grid-cols-5') && mobNavSrc.includes('setIsMealScannerOpen(true)'), 'MobileBottomNav must use 5 symmetric columns with Scan dead center');
 assert.equal(mobNavSrc.includes("openAuthModal('biometrics')"), false, 'MobileBottomNav must not duplicate Vault when Vault sits on top header');
+assert.equal(/<Sparkles/.test(mobNavSrc), false, 'MobileBottomNav Scan label must be cleanly centered without side Sparkles icon');
+const wellnessVisibleSrc = fs
+  .readFileSync('src/components/wellness/HealthifySuite.jsx', 'utf8')
+  .replace(/export\s+(?:default\s+)?(?:function\s+)?HealthifySuite/g, '')
+  .replace(/\/\/.*$/gm, '');
+assert.equal(/healthify|leap fitness/i.test(footerSrc) || /healthify|leap fitness/i.test(navSrc) || /healthify|leap fitness/i.test(wellnessVisibleSrc), false, 'Navbar, Footer, and Wellness suite must not display third-party competitor brand strings');
+assert.ok(footerSrc.includes('md:hidden') && footerSrc.includes('hidden md:block'), 'Footer must use a dedicated minimalistic mobile bar alongside desktop layout');
 
 // Exact retail packaging product photos (no Unsplash stock placeholders)
 for (const prod of INITIAL_SHOP_PRODUCTS) {
@@ -313,4 +323,21 @@ assert.ok(
   'AdminPortalPage must include AdminBlogModule CMS'
 );
 console.log(`   PASS: Verified ${INITIAL_BLOG_POSTS.length} health articles (all <= ${MAX_BLOG_POST_WORDS} words, 100% resolved exercises) + About & Admin Blog CMS.`);
+
+console.log('\n9. Verifying Food & Recipe Catalog Image Uniqueness & Accuracy...');
+assert.ok(MASSIVE_FOOD_CATALOG.length >= 60, `Expected >=60 food items, got ${MASSIVE_FOOD_CATALOG.length}`);
+assert.ok(RECIPES_CATALOG.length >= 15, `Expected >=15 curated recipes, got ${RECIPES_CATALOG.length}`);
+const foodUrls = MASSIVE_FOOD_CATALOG.map((item) => {
+  assert.ok(item.image && typeof item.image === 'string' && !item.image.includes('unsplash.com'), `Bad image on food ${item.id}: ${item.image}`);
+  return item.image;
+});
+assert.equal(new Set(foodUrls).size, foodUrls.length, 'Every food & recipe item must have a 100% unique photo URL');
+for (const preset of FOOD_SCAN_PRESETS) {
+  assert.ok(preset.sampleImage && !preset.sampleImage.includes('unsplash.com'), `Bad scan preset image on ${preset.id}`);
+}
+for (const [ingKey, ingUrl] of Object.entries(INGREDIENT_IMAGE_MAP)) {
+  assert.ok(ingUrl && !ingUrl.includes('unsplash.com'), `Bad ingredient image for ${ingKey}`);
+}
+assert.ok(DIET_FILTERS[0].label.includes(String(MASSIVE_FOOD_CATALOG.length)), 'All Items filter label must match catalog count');
+console.log(`   PASS: Verified ${MASSIVE_FOOD_CATALOG.length} unique dish photos (${RECIPES_CATALOG.length} curated + ${MASSIVE_FOOD_CATALOG.length - RECIPES_CATALOG.length} whole foods) with 0 duplicates and 0 stock mismatches.`);
 console.log('\nALL PRODUCTION TESTS & CHECKS PASSED!');

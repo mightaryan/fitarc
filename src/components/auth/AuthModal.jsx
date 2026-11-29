@@ -229,7 +229,7 @@ export function AuthModal({ isOpen, onClose }) {
         carbs: Math.max(0, Math.round(Number(pastEntryCarbs) || 0)),
         sugar: Math.max(0, Math.round(Number(pastEntrySugar) || 0)),
         fats: Math.max(0, Math.round(Number(pastEntryFats) || 0)),
-        photoUrl: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&auto=format&fit=crop&q=75',
+        photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Quinoa_salad_(8625914022).jpg?width=640',
         score: 9.0,
         loggedAt: 'Vault Log',
       });

@@ -60,7 +60,7 @@ export const TRANSLATIONS = {
     'support.noTickets': 'No support tickets yet. Message our team anytime!',
     'footer.languageLabel': 'Language',
     'footer.aboutLink': 'About ThatsFitess',
-    'footer.comparisonLink': 'vs HealthifyMe & Leap',
+    'footer.comparisonLink': 'Why ThatsFitess',
   },
   hi: {
     'nav.home': 'होम',

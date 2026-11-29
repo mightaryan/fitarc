@@ -68,7 +68,7 @@ export function HealthifySuite({ compact = false }) {
     },
   ]);
 
-  // Compute Healthify-style Metabolic Health Score (0-100)
+  // Compute Daily Metabolic Health Score (0-100)
   const healthScore = useMemo(() => {
     const waterPct = Math.min(1, (wellnessToday?.waterMl || 0) / (wellnessToday?.waterTargetMl || 3500));
     const stepPct = Math.min(1, (wellnessToday?.steps || 0) / (wellnessToday?.stepsTarget || 8500));
@@ -113,7 +113,7 @@ export function HealthifySuite({ compact = false }) {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <span className="text-[10px] font-black uppercase tracking-widest text-emerald-400 flex items-center gap-1">
-              <HeartPulse className="w-3.5 h-3.5" /> Healthify-Grade Daily Wellness Telemetry
+              <HeartPulse className="w-3.5 h-3.5" /> Daily Wellness Telemetry
             </span>
             <h3 className="text-sm sm:text-base font-black text-white">
               Hydration, Steps, Sleep &amp; AI Diet Coach
@@ -244,7 +244,7 @@ export function HealthifySuite({ compact = false }) {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <span className="text-[10px] font-black uppercase tracking-widest text-emerald-400 flex items-center gap-1.5">
-              <HeartPulse className="w-3.5 h-3.5" /> Holistic Healthify Wellness Telemetry
+              <HeartPulse className="w-3.5 h-3.5" /> Daily Wellness &amp; Metabolic Telemetry
             </span>
             <h3 className="text-lg sm:text-xl font-black text-white">
               Hydration, Steps, Sleep, Intermittent Fasting &amp; AI Dietitian
@@ -396,12 +396,12 @@ export function HealthifySuite({ compact = false }) {
           </div>
         </div>
 
-        {/* Healthify RIA-Style AI Coach Interactive Assistant */}
+        {/* Interactive AI Nutrition & Fat-Loss Coach Assistant */}
         <div className="p-4 rounded-2xl bg-black/55 border border-amber-500/20 space-y-3 text-xs">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 font-black text-amber-300">
               <Bot className="w-4 h-4" />
-              <span>Coach ThatsFitess AI (Healthify RIA-Style Nutrition &amp; Fat-Loss Assistant)</span>
+              <span>Coach ThatsFitess AI (Nutrition &amp; Fat-Loss Assistant)</span>
             </div>
             <div className="flex flex-wrap gap-1.5">
               {[

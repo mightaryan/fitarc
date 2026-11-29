@@ -6,7 +6,6 @@ import {
   Camera,
   ShoppingBag,
   LayoutDashboard,
-  Sparkles,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 
@@ -59,22 +58,22 @@ export function MobileBottomNav() {
         </button>
 
         {/* 3. DEAD-CENTER ELEVATED FLOATING ACTION BUTTON: AI MEAL SCANNER */}
-        <div className="relative -mt-6 flex flex-col items-center justify-center">
-          <button
-            onClick={() => setIsMealScannerOpen(true)}
-            className="w-12 h-12 p-0.5 rounded-full bg-gradient-to-tr from-amber-500 via-amber-400 to-orange-500 shadow-[0_0_24px_rgba(245,158,11,0.65)] active:scale-90 transition-all duration-200 group flex items-center justify-center"
-            title="Instant AI Meal Photo Scanner"
-            aria-label="Scan Meal with AI"
-          >
-            <div className="w-full h-full rounded-full bg-obsidian-950 flex items-center justify-center border border-amber-300/40 group-hover:bg-amber-500/20 transition">
+        <button
+          type="button"
+          onClick={() => setIsMealScannerOpen(true)}
+          className="min-w-0 w-full flex flex-col items-center justify-center py-1 px-0.5 rounded-2xl transition-all duration-200 active:scale-90 group relative"
+          title="Instant AI Meal Photo Scanner"
+          aria-label="Scan Meal with AI"
+        >
+          <span className="-mt-6 w-12 h-12 p-0.5 rounded-full bg-gradient-to-tr from-amber-500 via-amber-400 to-orange-500 shadow-[0_0_24px_rgba(245,158,11,0.65)] flex items-center justify-center shrink-0">
+            <span className="w-full h-full rounded-full bg-obsidian-950 flex items-center justify-center border border-amber-300/40 group-hover:bg-amber-500/20 transition">
               <Camera className="w-5 h-5 text-amber-400 group-hover:scale-110 transition" />
-            </div>
-          </button>
-          <span className="text-[9px] font-bold tracking-wider uppercase text-amber-400/90 mt-1 flex items-center gap-0.5">
-            <Sparkles className="w-2.5 h-2.5 text-amber-300" />
+            </span>
+          </span>
+          <span className="text-[10px] mt-1 tracking-tight font-bold uppercase text-amber-400 text-center w-full truncate">
             {t?.('nav.scan') || 'Scan'}
           </span>
-        </div>
+        </button>
 
         {/* 4. FOOD */}
         <button

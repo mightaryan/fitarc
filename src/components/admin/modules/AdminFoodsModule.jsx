@@ -90,7 +90,7 @@ export function AdminFoodsModule({ onFlash }) {
                 fiber: 6,
                 cookTime: '12 min',
                 subtitle: '',
-                image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&auto=format&fit=crop&q=75',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Quinoa_salad_(8625914022).jpg?width=720',
               })
             }
             className="gold-btn px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5"

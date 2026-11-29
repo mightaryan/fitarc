@@ -1366,7 +1366,7 @@ export function AppProvider({ children, initialAuthTab = 'biometrics' }) {
         sugar: Number(foodObj?.sugar) || 3,
         image:
           foodObj?.image ||
-          'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&auto=format&fit=crop&q=75',
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Quinoa_salad_(8625914022).jpg?width=720',
         tags: foodObj?.tags || ['High Protein', 'Admin Curated'],
         ingredients: foodObj?.ingredients || [
           { name: 'Primary Protein Source', measurement: '150g', weightGrams: 150, notes: 'Cooked lean' },

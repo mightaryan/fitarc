@@ -132,8 +132,8 @@ function AppContent() {
       {/* Sticky Glassmorphic Dark Gold Header */}
       <Navbar />
 
-      {/* Main Content Area (Extra bottom padding on mobile so content is never covered by bottom dock) */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-6 pb-28 md:pb-8">
+      {/* Main Content Area */}
+      <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 pb-4 md:pb-8">
         <Suspense fallback={<PageLoader />}>
           {activeTab === 'home' && <HomeSection />}
           {activeTab === 'fitness' && <FitnessSection />}

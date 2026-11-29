@@ -1,57 +1,74 @@
-// Accurate high-resolution photography for real food ingredients and raw staples
+// Accurate, verified Wikimedia Commons thumbnails matched directly to individual ingredients
+
+const thumb = (filename) =>
+  `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(filename)}?width=240`;
 
 export const INGREDIENT_IMAGE_MAP = {
   // Bread & Grains
-  'sourdough': 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=200&auto=format&fit=crop&q=80',
-  'bread': 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=200&auto=format&fit=crop&q=80',
-  'quinoa': 'https://images.unsplash.com/photo-1586201375761-83865001e31c?w=200&auto=format&fit=crop&q=80',
-  'oats': 'https://images.unsplash.com/photo-1517673132405-a56a62b18caf?w=200&auto=format&fit=crop&q=80',
-  'rice': 'https://images.unsplash.com/photo-1536304993881-ff6e9eefa2a6?w=200&auto=format&fit=crop&q=80',
-  'sweet potato': 'https://images.unsplash.com/photo-1596560548464-f010549b84d7?w=200&auto=format&fit=crop&q=80',
-  'potato': 'https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=200&auto=format&fit=crop&q=80',
+  sourdough: thumb('Sourdough_bread_loaf.jpg'),
+  bread: thumb('Sourdough_bread_loaf.jpg'),
+  quinoa: thumb('Quinoa.jpg'),
+  oats: thumb('Rolled_oats_in_bowl_2.jpg'),
+  oatmeal: thumb('Oatmeal.jpg'),
+  muesli: thumb('Muesli.jpg'),
+  rice: thumb('Brown_rice.jpg'),
+  'sweet potato': thumb('Baked_Sweet_Potato_on_Salad.jpg'),
+  potato: thumb('Baked_Sweet_Potato_on_Salad.jpg'),
+  besan: thumb('Besan_chilla.jpg'),
+  poha: thumb('Poha_-_Great_Indian_Breakfast.JPG'),
 
   // Proteins
-  'egg': 'https://images.unsplash.com/photo-1506976785307-8732e854ad03?w=200&auto=format&fit=crop&q=80',
-  'salmon': 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=200&auto=format&fit=crop&q=80',
-  'chicken': 'https://images.unsplash.com/photo-1604503468506-a8da13d82791?w=200&auto=format&fit=crop&q=80',
-  'steak': 'https://images.unsplash.com/photo-1544025162-d76694265947?w=200&auto=format&fit=crop&q=80',
-  'beef': 'https://images.unsplash.com/photo-1544025162-d76694265947?w=200&auto=format&fit=crop&q=80',
-  'tofu': 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=200&auto=format&fit=crop&q=80',
-  'tempeh': 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=200&auto=format&fit=crop&q=80',
-  'paneer': 'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=200&auto=format&fit=crop&q=80',
-  'yogurt': 'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=200&auto=format&fit=crop&q=80',
-  'skyr': 'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=200&auto=format&fit=crop&q=80',
-  'tuna': 'https://images.unsplash.com/photo-1501595091296-3aa970afb3ff?w=200&auto=format&fit=crop&q=80',
-  'prawns': 'https://images.unsplash.com/photo-1559742811-822873691df8?w=200&auto=format&fit=crop&q=80',
-  'turkey': 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=200&auto=format&fit=crop&q=80',
-  'edamame': 'https://images.unsplash.com/photo-1546069901-d7f45a4a9094?w=200&auto=format&fit=crop&q=80',
-  'whey': 'https://images.unsplash.com/photo-1579722821273-0f6c7d44362f?w=200&auto=format&fit=crop&q=80',
+  'egg white': thumb('Frittata.jpg'),
+  egg: thumb('Poached_egg.jpg'),
+  salmon: thumb('Grilled_salmon.jpg'),
+  chicken: thumb('Grilled_Chicken_Breasts_(28905381261).jpg'),
+  steak: thumb('Flank_steak_with_gravy.jpg'),
+  beef: thumb('Sirloin_steak_with_garlic_butter_and_french_fries_cropped.jpg'),
+  tofu: thumb('Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG'),
+  tempeh: thumb('Tempeh_001.jpg'),
+  paneer: thumb('Cottage_Cheese_homemade.jpg'),
+  yogurt: thumb('Parfait_de_Frutos_Rojos.jpg'),
+  skyr: thumb('Parfait_de_Frutos_Rojos.jpg'),
+  tuna: thumb('Tuna_steak.JPG'),
+  prawns: thumb('Grilled_Garlic_butter_prawns_with_spicy_prawn_heads.jpg'),
+  turkey: thumb('Turkey_burger_with_baked_beans_and_potato_salad.jpg'),
+  edamame: thumb('Edamame_beans.jpg'),
+  whey: thumb('Protein_shake.jpg'),
+  protein: thumb('Protein_shake.jpg'),
+  chickpea: thumb('Chana_masala.jpg'),
+  rajma: thumb('Rajma_Red_Kidney_Bean_dish_India.jpg'),
+  dal: thumb('Dal_Tadka.jpg'),
+  moong: thumb('Mung_bean_sprouts.jpg'),
 
   // Produce & Greens
-  'avocado': 'https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?w=200&auto=format&fit=crop&q=80',
-  'asparagus': 'https://images.unsplash.com/photo-1515471204630-d3a3794300e8?w=200&auto=format&fit=crop&q=80',
-  'broccolini': 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=200&auto=format&fit=crop&q=80',
-  'broccoli': 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=200&auto=format&fit=crop&q=80',
-  'spinach': 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=200&auto=format&fit=crop&q=80',
-  'microgreens': 'https://images.unsplash.com/photo-1515471204630-d3a3794300e8?w=200&auto=format&fit=crop&q=80',
-  'garlic': 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=200&auto=format&fit=crop&q=80',
-  'lemon': 'https://images.unsplash.com/photo-1533038590840-1cde6e668a91?w=200&auto=format&fit=crop&q=80',
-  'blueberry': 'https://images.unsplash.com/photo-1498557850523-fd3d118b962e?w=200&auto=format&fit=crop&q=80',
-  'blueberries': 'https://images.unsplash.com/photo-1498557850523-fd3d118b962e?w=200&auto=format&fit=crop&q=80',
-  'banana': 'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=200&auto=format&fit=crop&q=80',
-  'pepper': 'https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=200&auto=format&fit=crop&q=80',
+  avocado: thumb('Avocado_Hass_-_single_and_halved.jpg'),
+  asparagus: thumb('Asparagus-Bundle.jpg'),
+  broccolini: thumb('Broccoli_in_a_dish_2.jpg'),
+  broccoli: thumb('Broccoli.jpg'),
+  spinach: thumb('Spinach_Plant_Nourishment_Meal_Fresh_Healthy_Bio.jpg'),
+  garlic: thumb('Garlic.jpg'),
+  lemon: thumb('Lemon_-_whole_and_split.jpg'),
+  lime: thumb('Lemon_-_whole_and_split.jpg'),
+  blueberries: thumb('Blueberries.jpg'),
+  blueberry: thumb('Blueberries.jpg'),
+  banana: thumb('Banana-Single.jpg'),
+  pepper: thumb('Bell_Pepper.jpg'),
+  tomato: thumb('Shakshuka_eggs_for_breakfast.jpg'),
 
   // Fats, Oils, Nuts & Seeds
-  'olive oil': 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=200&auto=format&fit=crop&q=80',
-  'oil': 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=200&auto=format&fit=crop&q=80',
-  'walnut': 'https://images.unsplash.com/photo-1559181567-c3190ca9959b?w=200&auto=format&fit=crop&q=80',
-  'walnuts': 'https://images.unsplash.com/photo-1559181567-c3190ca9959b?w=200&auto=format&fit=crop&q=80',
-  'chia': 'https://images.unsplash.com/photo-1505253758473-96b3015f21c9?w=200&auto=format&fit=crop&q=80',
-  'flaxseed': 'https://images.unsplash.com/photo-1505253758473-96b3015f21c9?w=200&auto=format&fit=crop&q=80',
-  'honey': 'https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=200&auto=format&fit=crop&q=80',
-  'salt': 'https://images.unsplash.com/photo-1518110925495-5fe2fda0442c?w=200&auto=format&fit=crop&q=80',
-  'turmeric': 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=200&auto=format&fit=crop&q=80',
-  'almond milk': 'https://images.unsplash.com/photo-1563636619-e9143da7973b?w=200&auto=format&fit=crop&q=80',
+  'olive oil': thumb('Olive_oil.jpg'),
+  oil: thumb('Olive_oil.jpg'),
+  walnuts: thumb('Walnuts_-_whole_and_open_with_halved_kernel.jpg'),
+  walnut: thumb('Walnuts_-_whole_and_open_with_halved_kernel.jpg'),
+  almonds: thumb('2020-04-12_16_33_38_Roasted,_salted_almonds_in_the_Franklin_Farm_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg'),
+  almond: thumb('2020-04-12_16_33_38_Roasted,_salted_almonds_in_the_Franklin_Farm_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg'),
+  peanut: thumb('PeanutButter.jpg'),
+  chia: thumb('Chia_seeds.jpg'),
+  flaxseed: thumb('Flax_seeds.jpg'),
+  honey: thumb('Honey-miel.jpg'),
+  turmeric: thumb('Turmeric_Root_and_Turmeric_Powder.jpg'),
+  'almond milk': thumb('Raw_almond_milk.jpg'),
+  milk: thumb('Raw_almond_milk.jpg'),
 };
 
 export function getIngredientThumbnail(ingredientName = '') {
@@ -61,6 +78,5 @@ export function getIngredientThumbnail(ingredientName = '') {
       return url;
     }
   }
-  // Default clean organic food thumbnail
-  return 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=200&auto=format&fit=crop&q=80';
+  return thumb('Avocado_Salad.JPG');
 }

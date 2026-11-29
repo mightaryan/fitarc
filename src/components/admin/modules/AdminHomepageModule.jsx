@@ -24,7 +24,7 @@ const HOMEPAGE_SECTION_SWITCHES = [
   { key: 'heroSectionEnabled', label: 'Landing Conversion Hero & ₹99 Metrics' },
   { key: 'bodyPartLauncherEnabled', label: 'Body-Part & Duration Workout Launcher' },
   { key: 'activityRingsEnabled', label: '3-Ring Biometric & Activity Summary' },
-  { key: 'healthifySuiteEnabled', label: 'Healthify Water, Steps, Sleep & Coach Bar' },
+  { key: 'healthifySuiteEnabled', label: 'Daily Hydration, Steps, Sleep & AI Coach Bar' },
   { key: 'troubleZoneEnabled', label: '30-Day Trouble Zone Challenges' },
   { key: 'quickLaunchpadEnabled', label: 'Quick 1-Tap Launchpad Shortcuts' },
   { key: 'homeFeaturedEnabled', label: 'Curated Workouts For Today Grid' },

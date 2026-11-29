@@ -65,9 +65,9 @@ export function OverviewDashboard() {
     chartHeight - padding - ((user.targetWeight - minWeight) / (maxWeight - minWeight)) * (chartHeight - padding * 2);
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-300">
+    <div className="space-y-5 sm:space-y-8 animate-in fade-in duration-300">
       {/* Editorial Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-3xl glass-panel-glow border border-amber-500/20">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 p-4 sm:p-6 rounded-3xl glass-panel-glow border border-amber-500/20">
         <div>
           <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400">
             Biometric Performance Summary
