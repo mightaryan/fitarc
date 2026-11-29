@@ -56,14 +56,14 @@ export function Navbar() {
     },
     ...(shopEnabled
       ? [
-          {
-            id: 'shop',
-            desktopLabel: (t?.('nav.shop') || 'Shop').toUpperCase(),
-            tabletLabel: t?.('nav.shop') || 'Shop',
-            icon: ShoppingBag,
-            isEmerald: true,
-          },
-        ]
+        {
+          id: 'shop',
+          desktopLabel: (t?.('nav.shop') || 'Shop').toUpperCase(),
+          tabletLabel: t?.('nav.shop') || 'Shop',
+          icon: ShoppingBag,
+          isEmerald: true,
+        },
+      ]
       : []),
     {
       id: 'dashboard',
@@ -139,14 +139,12 @@ export function Navbar() {
                   type="button"
                   onClick={() => setActiveTab(item.id)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-semibold tracking-wide transition flex items-center gap-1.5 whitespace-nowrap ${
-                    isActive ? activeCls : idleCls
-                  }`}
+                  className={`px-3.5 py-2 rounded-xl text-xs font-semibold tracking-wide transition flex items-center gap-1.5 whitespace-nowrap ${isActive ? activeCls : idleCls
+                    }`}
                 >
                   <Icon
-                    className={`w-4 h-4 shrink-0 ${
-                      isActive ? 'text-black' : item.isEmerald ? 'text-emerald-400' : 'text-amber-400'
-                    }`}
+                    className={`w-4 h-4 shrink-0 ${isActive ? 'text-black' : item.isEmerald ? 'text-emerald-400' : 'text-amber-400'
+                      }`}
                   />
                   <span>{item.desktopLabel}</span>
                 </button>
@@ -167,13 +165,12 @@ export function Navbar() {
                   type="button"
                   onClick={() => setActiveTab(item.id)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`px-2.5 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap ${
-                    isActive
-                      ? item.isEmerald
-                        ? 'bg-emerald-500 text-black'
-                        : 'bg-amber-500 text-black'
-                      : 'text-slate-300 hover:text-white'
-                  }`}
+                  className={`px-2.5 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap ${isActive
+                    ? item.isEmerald
+                      ? 'bg-emerald-500 text-black'
+                      : 'bg-amber-500 text-black'
+                    : 'text-slate-300 hover:text-white'
+                    }`}
                 >
                   {item.tabletLabel}
                 </button>

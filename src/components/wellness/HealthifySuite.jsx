@@ -200,9 +200,8 @@ export function HealthifySuite({ compact = false }) {
               <button
                 type="button"
                 onClick={toggleFasting}
-                className={`flex-1 py-1 rounded-lg border text-[10px] font-bold ${
-                  fastingHoursElapsed ? 'bg-amber-500/20 border-amber-400 text-amber-300' : 'bg-white/5 border-white/10 text-slate-300'
-                }`}
+                className={`flex-1 py-1 rounded-lg border text-[10px] font-bold ${fastingHoursElapsed ? 'bg-amber-500/20 border-amber-400 text-amber-300' : 'bg-white/5 border-white/10 text-slate-300'
+                  }`}
               >
                 {fastingHoursElapsed ? `Fast ${fastingHoursElapsed}h` : '16:8 Fast'}
               </button>
@@ -274,11 +273,10 @@ export function HealthifySuite({ compact = false }) {
               {Array.from({ length: Math.min(14, glassesTarget) }, (_, i) => (
                 <span
                   key={i}
-                  className={`w-3.5 h-5 rounded-sm border ${
-                    i < glassesDone
-                      ? 'bg-sky-400/80 border-sky-300'
-                      : 'bg-white/5 border-white/10'
-                  }`}
+                  className={`w-3.5 h-5 rounded-sm border ${i < glassesDone
+                    ? 'bg-sky-400/80 border-sky-300'
+                    : 'bg-white/5 border-white/10'
+                    }`}
                 />
               ))}
             </div>
@@ -385,11 +383,10 @@ export function HealthifySuite({ compact = false }) {
             <button
               type="button"
               onClick={toggleFasting}
-              className={`w-full py-1.5 rounded-lg font-bold border ${
-                fastingHoursElapsed
-                  ? 'bg-rose-500/20 border-rose-400/40 text-rose-200'
-                  : 'bg-amber-500/20 border-amber-400/40 text-amber-300'
-              }`}
+              className={`w-full py-1.5 rounded-lg font-bold border ${fastingHoursElapsed
+                ? 'bg-rose-500/20 border-rose-400/40 text-rose-200'
+                : 'bg-amber-500/20 border-amber-400/40 text-amber-300'
+                }`}
             >
               {fastingHoursElapsed ? 'End Fast Window' : 'Start 16:8 Fast Timer'}
             </button>
@@ -425,11 +422,10 @@ export function HealthifySuite({ compact = false }) {
             {coachMessages.map((msg, i) => (
               <div
                 key={i}
-                className={`p-2.5 rounded-xl leading-relaxed ${
-                  msg.role === 'user'
-                    ? 'bg-amber-500/15 border border-amber-500/30 text-amber-100 ml-8 text-right'
-                    : 'bg-obsidian-900 border border-white/10 text-slate-200 mr-8'
-                }`}
+                className={`p-2.5 rounded-xl leading-relaxed ${msg.role === 'user'
+                  ? 'bg-amber-500/15 border border-amber-500/30 text-amber-100 ml-8 text-right'
+                  : 'bg-obsidian-900 border border-white/10 text-slate-200 mr-8'
+                  }`}
               >
                 {msg.text}
               </div>
