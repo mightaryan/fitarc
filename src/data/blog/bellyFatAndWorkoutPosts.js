@@ -15,8 +15,8 @@ export const BELLY_FAT_AND_WORKOUT_POSTS = [
       'Keep cooking oil measured at 3–4 teaspoons maximum per person daily',
     ],
     homeChecklist: [
-      'Combine 20 minutes of full-body FitArc HIIT with 5 minutes core braces 4x weekly',
-      'Track food portions honestly via FitArc Food Scanner without strict starving',
+      'Combine 20 minutes of full-body ThatsFitess HIIT with 5 minutes core braces 4x weekly',
+      'Track food portions honestly via ThatsFitess Food Scanner without strict starving',
       'Measure navel waist monthly rather than panicking over daily water-weight fluctuations',
     ],
     recommendedExerciseIds: ['hw-belly_fat-015', 'hiit-mountain-climbers', 'cali-010'],
@@ -57,7 +57,7 @@ export const BELLY_FAT_AND_WORKOUT_POSTS = [
       'Season home veggies with garlic, turmeric, and ginger daily',
     ],
     homeChecklist: [
-      'Accumulate 8,000+ total steps per day steadily using FitArc home step buttons',
+      'Accumulate 8,000+ total steps per day steadily using ThatsFitess home step buttons',
       'Perform 3 alternating sessions per week of Incline Side Planks and Bicycle Crunches',
       'Cut eating 2.5 hours prior to bedtime nightly',
     ],
@@ -75,7 +75,7 @@ export const BELLY_FAT_AND_WORKOUT_POSTS = [
     foodsToEat: [
       'Pack light hydrating fruits like watermelon and cucumber instead of heavy bakery snacks',
       'Keep meals structured and protein-packed so active walking stays energized',
-      'Track hydration steadily with FitArc +250ml quick buttons',
+      'Track hydration steadily with ThatsFitess +250ml quick buttons',
     ],
     homeChecklist: [
       'Take every phone conversation pacing calmly around rooms or corridors',
@@ -162,7 +162,7 @@ export const BELLY_FAT_AND_WORKOUT_POSTS = [
       'Eat balanced 25g protein dinner afterward for strong tissue remodeling',
     ],
     homeChecklist: [
-      'Complete 3 FitArc 30-Min HIIT sessions per week (toggle Beginner or No-Jumping cleanly)',
+      'Complete 3 ThatsFitess 30-Min HIIT sessions per week (toggle Beginner or No-Jumping cleanly)',
       'Keep breathing steady during rest breaks rather than flopping straight onto carpet',
       'Combine with slow walking on non-HIIT recovery days',
     ],
@@ -183,7 +183,7 @@ export const BELLY_FAT_AND_WORKOUT_POSTS = [
       'Keep dietary protein steady at ~1.2g/kg ideal weight to guard lean muscle tissue',
     ],
     homeChecklist: [
-      'Track three normal days honestly inside FitArc Food Log to spot quiet "bloat extras"',
+      'Track three normal days honestly inside ThatsFitess Food Log to spot quiet "bloat extras"',
       'Raise daily step floor subtly by +1,500 steps daily across two weeks',
       'Ensure sleep stays calm 7+ hours instead of cutting calories lower insanely',
     ],
@@ -206,7 +206,7 @@ export const BELLY_FAT_AND_WORKOUT_POSTS = [
     homeChecklist: [
       'Commit strictly to alcohol-free Monday through Friday nights',
       'Match every social drink glass 1-to-1 with plain iced water',
-      'Schedule Saturday morning FitArc HIIT movement cleanly ahead of weekend meals',
+      'Schedule Saturday morning ThatsFitess HIIT movement cleanly ahead of weekend meals',
     ],
     recommendedExerciseIds: ['hiit-jumping-jacks', 'hw-belly_fat-002', 'cali-005'],
   },
@@ -269,7 +269,7 @@ export const BELLY_FAT_AND_WORKOUT_POSTS = [
     homeChecklist: [
       'Choose morning timing strictly because fewer distractions cancel your workout',
       'Focus on progressive output quality rather than torturing hungry mornings',
-      'Log finished FitArc sessions consistently',
+      'Log finished ThatsFitess sessions consistently',
     ],
     recommendedExerciseIds: ['hiit-jumping-jacks', 'hiit-alternating-lunges-pulse', 'yoga-mat-001'],
   },
@@ -289,7 +289,7 @@ export const BELLY_FAT_AND_WORKOUT_POSTS = [
     ],
     homeChecklist: [
       'Do not label foods "forbidden"—eat 85% nourishing whole food cleanly every week',
-      'Start Saturday mornings brightly with lively 30-minute FitArc HIIT before socializing',
+      'Start Saturday mornings brightly with lively 30-minute ThatsFitess HIIT before socializing',
       'Look at 7-day rolling calorie averages rather than punishing Monday fasts',
     ],
     recommendedExerciseIds: ['hiit-burpee-chest-slam', 'hiit-skater-bounds', 'cali-012'],
@@ -330,7 +330,7 @@ export const BELLY_FAT_AND_WORKOUT_POSTS = [
       'Maintain clean 25% protein calories to protect upper torso firmness',
     ],
     homeChecklist: [
-      'Start FitArc No Man Boobs Home Challenge 3 days weekly cleanly',
+      'Start ThatsFitess No Man Boobs Home Challenge 3 days weekly cleanly',
       'Focus chest down softly rather than flaring elbows wide toward ears',
       'Roll tight front shoulders back daily using Doorway & One-Arm Wall holds',
     ],
@@ -435,7 +435,7 @@ export const BELLY_FAT_AND_WORKOUT_POSTS = [
       'Include satisfying home flavor using roasted herbs, yogurt dips, and spices',
     ],
     homeChecklist: [
-      'Use FitArc BMI & Nutrition calculators safely without starving under BMR floors',
+      'Use ThatsFitess BMI & Nutrition calculators safely without starving under BMR floors',
       'Celebrate steady 0.5 kg weekly drops—4 kg over 8 calm weeks changes waist sizes completely',
       'Keep strength resistance exercises 3x weekly so every kilo lost is fat, not muscle',
     ],
@@ -563,7 +563,7 @@ export const BELLY_FAT_AND_WORKOUT_POSTS = [
     homeChecklist: [
       'Prioritize squat, push-up, and plank strength work twice weekly minimum',
       'Keep daily step baseline firmly above 7,500 steps even during busy quarters',
-      'Track strength reps improving gradually inside FitArc',
+      'Track strength reps improving gradually inside ThatsFitess',
     ],
     recommendedExerciseIds: ['cali-010', 'cali-012', 'hw-arm_fat-003'],
   },
@@ -603,7 +603,7 @@ export const BELLY_FAT_AND_WORKOUT_POSTS = [
       'Balance raw rough salads cleanly with well-cooked moist dals and soups',
     ],
     homeChecklist: [
-      'Match every fiber bump cleanly with extra FitArc water tracking glasses',
+      'Match every fiber bump cleanly with extra ThatsFitess water tracking glasses',
       'Spend 5 minutes nightly in Ardha Matsyendrasana (Seated Twist) and Deep Squat holds',
       'Never suppress morning bathroom urges during frantic weekday mornings',
     ],
@@ -614,19 +614,19 @@ export const BELLY_FAT_AND_WORKOUT_POSTS = [
     slug: '30-day-realistic-belly-recomposition-plan',
     category: 'belly_fat',
     title: 'Your Honest 30-Day Belly Slimming Routine: Zero Gimmicks, Pure Momentum',
-    summary: 'Pair 100g+ daily food awareness, brisk daily steps, zero liquid calories, and 4 short FitArc sessions weekly cleanly.',
+    summary: 'Pair 100g+ daily food awareness, brisk daily steps, zero liquid calories, and 4 short ThatsFitess sessions weekly cleanly.',
     readTimeMin: 2,
     tags: ['30-Day Plan', 'Waist Slimming', 'Blueprint'],
-    body: 'One honest month changes belts noticeably: expect 1.5–2.5 kg steady tissue shrinkage alongside clearer skin and lighter digestion. Avoid obsessive mirror staring every day—follow clear inputs smoothly: crisp FitArc workouts 4x weekly, high-protein veggies every meal, calm sleep, and daily steps.\n\nMomentum built cleanly over days 1 to 30 carries seamlessly onward.',
+    body: 'One honest month changes belts noticeably: expect 1.5–2.5 kg steady tissue shrinkage alongside clearer skin and lighter digestion. Avoid obsessive mirror staring every day—follow clear inputs smoothly: crisp ThatsFitess workouts 4x weekly, high-protein veggies every meal, calm sleep, and daily steps.\n\nMomentum built cleanly over days 1 to 30 carries seamlessly onward.',
     foodsToEat: [
       'Every meal checklist: Palm protein + 2 handful veggies + modest whole carb + measured healthy fat',
       'Strict zero liquid sugar sodas, fancy shakes, or greasy tea biscuits',
       'Light satisfying early dinners finished peacefully',
     ],
     homeChecklist: [
-      'Days Mon/Wed/Fri: FitArc 30-Day Belly Fat Focus Challenge + Core Planks',
+      'Days Mon/Wed/Fri: ThatsFitess 30-Day Belly Fat Focus Challenge + Core Planks',
       'Day Sat: Full-Body HIIT Burner + Yoga Cooldown',
-      'Daily Baseline: 7,500+ steps and 2.5L hydration inside FitArc',
+      'Daily Baseline: 7,500+ steps and 2.5L hydration inside ThatsFitess',
     ],
     recommendedExerciseIds: ['hw-belly_fat-015', 'hiit-mountain-climbers', 'yoga-mat-009'],
   },
@@ -689,7 +689,7 @@ export const BELLY_FAT_AND_WORKOUT_POSTS = [
       'Light balanced dinner digesting peacefully prior to sleep',
     ],
     homeChecklist: [
-      'Enable FitArc No-Jumping Mode cleanly to auto-swap jumping burpees and star jumps',
+      'Enable ThatsFitess No-Jumping Mode cleanly to auto-swap jumping burpees and star jumps',
       'Focus on quiet foot placements like ninja landings on balls of feet',
       'Perform 4 rounds of Inchworms, Step-Out Jacks, and Mountain Climbers cleanly',
     ],
@@ -711,8 +711,8 @@ export const BELLY_FAT_AND_WORKOUT_POSTS = [
     ],
     homeChecklist: [
       'Lay next morning shorts and mat clearly out beside bed before sleeping',
-      'Use FitArc "Lazy Fitness" or quick 10-Min Core drills on crushing schedule days—never break twice',
-      'Log finished mini workouts proudly inside FitArc Tracker',
+      'Use ThatsFitess "Lazy Fitness" or quick 10-Min Core drills on crushing schedule days—never break twice',
+      'Log finished mini workouts proudly inside ThatsFitess Tracker',
     ],
     recommendedExerciseIds: ['hw-lazy_fitness-001', 'hw-lazy_fitness-002', 'hiit-jumping-jacks'],
   },
@@ -732,7 +732,7 @@ export const BELLY_FAT_AND_WORKOUT_POSTS = [
     ],
     homeChecklist: [
       'Practice touching glutes lightly to a sturdy dining chair and rising sharply upward first',
-      'Perform FitArc Potty Squats and Curtsey Squats slowly keeping chest proud',
+      'Perform ThatsFitess Potty Squats and Curtsey Squats slowly keeping chest proud',
       'Stop any range causing sharp stabbing knee-cap ache and check alignment in mirror',
     ],
     recommendedExerciseIds: ['cali-010', 'hw-legs_glutes-003', 'hw-legs_glutes-001'],
@@ -815,7 +815,7 @@ export const BELLY_FAT_AND_WORKOUT_POSTS = [
       'Vitamin-C fruit protecting smooth skin elasticity during gradual weight reduction',
     ],
     homeChecklist: [
-      'Run FitArc Lose Arm Fat home challenge consistently 3 days each week',
+      'Run ThatsFitess Lose Arm Fat home challenge consistently 3 days each week',
       'Keep elbows hugged gently close along ribs during Close-Grip Knee Push-ups',
       'Add One Arm Against Wall chest-posture stretch releasing front rounded tension',
     ],
@@ -899,7 +899,7 @@ export const BELLY_FAT_AND_WORKOUT_POSTS = [
       'Light clean home snacks keeping agile movement nimble',
     ],
     homeChecklist: [
-      'Explore FitArc Stability Ball Yoga Studio room containing 31 targeted routines',
+      'Explore ThatsFitess Stability Ball Yoga Studio room containing 31 targeted routines',
       'Anchor ball firmly against solid clean walls when first mastering beginner balance',
       'Combine 10 minutes ball stretches smoothly post desk work nightly',
     ],
@@ -922,7 +922,7 @@ export const BELLY_FAT_AND_WORKOUT_POSTS = [
     homeChecklist: [
       'Lock two non-negotiable morning slots plus one flexible weekend morning window initially',
       'Take extra 3 warmup minutes if training stiff at 6:30 AM dawn',
-      'Track completion streaks gladly inside FitArc History Vault',
+      'Track completion streaks gladly inside ThatsFitess History Vault',
     ],
     recommendedExerciseIds: ['yoga-mat-001', 'hiit-low-impact-march-lunge', 'cali-005'],
   },
@@ -1025,7 +1025,7 @@ export const BELLY_FAT_AND_WORKOUT_POSTS = [
       'Drink generous cooling water preventing false snack cravings',
     ],
     homeChecklist: [
-      'Start in FitArc "Lazy Fitness" & "No-Jumping Mode" zero guilt—it works remarkably!',
+      'Start in ThatsFitess "Lazy Fitness" & "No-Jumping Mode" zero guilt—it works remarkably!',
       'Track 10-minute consistency wins proudly for three full initial weeks',
       'Celebrate feeling fewer puffs ascending single home stair flights first',
     ],
@@ -1057,17 +1057,17 @@ export const BELLY_FAT_AND_WORKOUT_POSTS = [
     slug: 'calisthenics-for-complete-beginners',
     category: 'home_workouts',
     title: 'Beginner Calisthenics: Cool Street-Athlete Control Using Zero Iron Plates',
-    summary: 'Calisthenics builds balanced functional grace and joint resilience—discover accessible starting moves right inside FitArc.',
+    summary: 'Calisthenics builds balanced functional grace and joint resilience—discover accessible starting moves right inside ThatsFitess.',
     readTimeMin: 2,
     tags: ['Calisthenics', 'Mobility', 'Body Control'],
-    body: 'Watching human-flag street athletes scares complete beginners off needlessly—calisthenics actually starts gently with fundamental mastery over bodyweight squats, push-ups, inverted planks, scapular shrugs, and smooth floor transitions. Developing full-range joint control keeps everyday reaching, hoisting, and moving silky smooth into older age.\n\nExplore FitArc Calisthenics Hub starting neatly from foundational drills.',
+    body: 'Watching human-flag street athletes scares complete beginners off needlessly—calisthenics actually starts gently with fundamental mastery over bodyweight squats, push-ups, inverted planks, scapular shrugs, and smooth floor transitions. Developing full-range joint control keeps everyday reaching, hoisting, and moving silky smooth into older age.\n\nExplore ThatsFitess Calisthenics Hub starting neatly from foundational drills.',
     foodsToEat: [
       'Lean body fuel supporting favorable strength-to-weight balance cleanly',
       'Ample mineral greens and collagen-boosting Vitamin C citrus for resilient tendons',
       'High-protein meals restoring crisp neuromuscular sharpness',
     ],
     homeChecklist: [
-      'Open FitArc Calisthenics Hub choosing fundamental beginner tracks cleanly',
+      'Open ThatsFitess Calisthenics Hub choosing fundamental beginner tracks cleanly',
       'Perfect clean pauses and smooth exits rather than sloppy fast momentum',
       'Keep wrists warm gently rocking circular weight lightly on palms prior to floor planks',
     ],
@@ -1110,7 +1110,7 @@ export const BELLY_FAT_AND_WORKOUT_POSTS = [
     ],
     homeChecklist: [
       'Morning coffee brew = 2 minutes easy Side Hip raises & Inchworms safely',
-      'Evening kids study break = 10-minute FitArc family-fun Step Jacks together',
+      'Evening kids study break = 10-minute ThatsFitess family-fun Step Jacks together',
       'Post bedtime cleanup = 4 relaxing minutes Child Pose release cleanly',
     ],
     recommendedExerciseIds: ['hiit-inchworm-walkout', 'hw-lazy_fitness-002', 'yoga-mat-008'],
@@ -1130,7 +1130,7 @@ export const BELLY_FAT_AND_WORKOUT_POSTS = [
       'Nourish strong energy fueling confident stamina cleanly',
     ],
     homeChecklist: [
-      'Train strong lower body + upper push/back consistently via FitArc Home & Calisthenics suites',
+      'Train strong lower body + upper push/back consistently via ThatsFitess Home & Calisthenics suites',
       'Challenge last two repetitions softly—if easily hitting 25 reps barely blinking, upgrade variation cleanly',
       'Notice energized confidence carrying heavy kids or grocery bags easily',
     ],
@@ -1144,7 +1144,7 @@ export const BELLY_FAT_AND_WORKOUT_POSTS = [
     summary: 'Alternating Full-Body HIIT, Glutes & Legs, Upper Push & Posture, and Restorative Yoga balances total fitness cleanly.',
     readTimeMin: 2,
     tags: ['Workout Split', 'Weekly Routine', 'Structure'],
-    body: 'Picking random random movements daily burns energy yet neglects key joints unevenly—often creating tight chests beside hunched upper backs. Rotating cleanly across FitArc hubs—two lively metabolic cardio days, two targeted home strength/glute/back posture days, plus one soothing yoga day—sculpts head-to-toe balance sustainably.\n\nLeave randomness behind effortlessly inside FitArc.',
+    body: 'Picking random random movements daily burns energy yet neglects key joints unevenly—often creating tight chests beside hunched upper backs. Rotating cleanly across ThatsFitess hubs—two lively metabolic cardio days, two targeted home strength/glute/back posture days, plus one soothing yoga day—sculpts head-to-toe balance sustainably.\n\nLeave randomness behind effortlessly inside ThatsFitess.',
     foodsToEat: [
       'Match carbohydrate energy slightly higher on intense HIIT or Lower Body days cleanly',
       'Keep lean high-protein recovery habits completely uniform every single weekday',
@@ -1153,7 +1153,7 @@ export const BELLY_FAT_AND_WORKOUT_POSTS = [
     homeChecklist: [
       'Mon: HIIT Burner (20–30m) | Tue: Yoga Studio & Posture Back | Wed: Legs & Core',
       'Thu: Gentle 8k Walk | Fri: Upper Push, Arms & Chest | Sat: Calisthenics | Sun: Rest',
-      'Bookmark favorite variations inside FitArc Workout Hub',
+      'Bookmark favorite variations inside ThatsFitess Workout Hub',
     ],
     recommendedExerciseIds: ['hw-back_posture-001', 'hw-legs_glutes-003', 'hw-arm_fat-003'],
   },
@@ -1172,7 +1172,7 @@ export const BELLY_FAT_AND_WORKOUT_POSTS = [
       'Warm light protein soup dinners post gentle movement',
     ],
     homeChecklist: [
-      'Open FitArc Lazy Fitness track whenever exhaustion whispers "skip today entirely"',
+      'Open ThatsFitess Lazy Fitness track whenever exhaustion whispers "skip today entirely"',
       'Perform Side Lying Hip Adduction, Side Hip Abduction, and Floor Bridges lying gracefully comfortably',
       'Transition gently backward into Bedtime Balasana stretches smoothly afterward',
     ],
@@ -1203,11 +1203,11 @@ export const BELLY_FAT_AND_WORKOUT_POSTS = [
     id: 'blog-home_workouts-28',
     slug: 'outdoor-walk-vs-home-gym-synergy',
     category: 'home_workouts',
-    title: 'Blending Neighborhood Park Walks With 15-Min FitArc Home Strength',
+    title: 'Blending Neighborhood Park Walks With 15-Min ThatsFitess Home Strength',
     summary: 'Fresh outdoor walks nourish calm moods and fat burn while short living-room strength builds bone and sleek muscle nicely.',
     readTimeMin: 2,
     tags: ['Walking + Strength', 'Hybrid Routine', 'Wellness'],
-    body: 'Loving evening neighborhood strolls never loses to indoor workouts—yet walking alone fails to meaningfully challenge upper arms, deep abs, chest firmness, or peak leg bone signals. Combining joyful fresh park steps beside quick 15-minute FitArc living-room strength creates a near-unbeatable lifetime health combo cleanly.\n\nFresh nature sun lifts moods; home bodyweight chisels posture.',
+    body: 'Loving evening neighborhood strolls never loses to indoor workouts—yet walking alone fails to meaningfully challenge upper arms, deep abs, chest firmness, or peak leg bone signals. Combining joyful fresh park steps beside quick 15-minute ThatsFitess living-room strength creates a near-unbeatable lifetime health combo cleanly.\n\nFresh nature sun lifts moods; home bodyweight chisels posture.',
     foodsToEat: [
       'Carry plain chilled water along sunny park loops—skip salty corner fried snacks on walk return!',
       'Enjoy nutritious dinner dals, salads, and yogurt effortlessly afterward',
@@ -1215,7 +1215,7 @@ export const BELLY_FAT_AND_WORKOUT_POSTS = [
     ],
     homeChecklist: [
       'Return straight from refreshing 30-min walks while body stays warm—run 10 mins Planks, Bridges, & Pushups immediately!',
-      'Track outdoor step totals cleanly inside FitArc Dashboard',
+      'Track outdoor step totals cleanly inside ThatsFitess Dashboard',
       'Invite family members outdoors keeping evening walks cheerful social traditions',
     ],
     recommendedExerciseIds: ['hw-arm_fat-003', 'yoga-mat-009', 'cali-005'],
@@ -1257,8 +1257,8 @@ export const BELLY_FAT_AND_WORKOUT_POSTS = [
     ],
     homeChecklist: [
       'Cycle smoothly: 40s easy effort / 20s restful deep breath across all 5 exercises x 3 relaxed rounds',
-      'Click any FitArc exercise below directly opening step-by-step animated anatomical guides!',
-      'Log finished milestone joyfully inside FitArc Dashboard',
+      'Click any ThatsFitess exercise below directly opening step-by-step animated anatomical guides!',
+      'Log finished milestone joyfully inside ThatsFitess Dashboard',
     ],
     recommendedExerciseIds: ['hiit-step-out-jacks', 'cali-010', 'hw-arm_fat-003'],
   },

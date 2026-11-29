@@ -17,33 +17,33 @@ import {
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { PwaInstallPrompt } from '../common/PwaInstallPrompt';
-import { FitArcLogo } from '../common/FitArcLogo';
+import { ThatsFitessLogo } from '../common/ThatsFitessLogo';
 
 const FEATURE_MATRIX = [
-  { feature: 'Full 30-Minute Guided HIIT Cardio Arena', fitarc: true, healthify: false, leap: true },
-  { feature: 'Choose Workout by Body Part x Exact Duration (7–30m)', fitarc: true, healthify: false, leap: true },
-  { feature: 'Animated Motion Demos + Web Speech Voice Coach', fitarc: true, healthify: false, leap: true },
-  { feature: '30-Day Challenge Calendar & Streak Badges', fitarc: true, healthify: false, leap: true },
-  { feature: '200+ Health Blog Guides (Diabetes, BP, Heart, Home Fitness)', fitarc: true, healthify: false, leap: false },
-  { feature: 'Indian + Global Gram-Measured Meal & Macro Diary', fitarc: true, healthify: true, leap: false },
-  { feature: 'AI Photo Meal Scanner & Meal Slot Logging', fitarc: true, healthify: true, leap: false },
-  { feature: 'Water Intake, Step Counter, Sleep & 16:8 Fasting', fitarc: true, healthify: true, leap: false },
-  { feature: 'Interactive AI Nutrition & Fat-Loss Coach', fitarc: true, healthify: true, leap: false },
-  { feature: 'Daily Metabolic Health Score (0–100) & Weight Chart', fitarc: true, healthify: true, leap: false },
-  { feature: 'User Custom Plan Architect (Goal + Multi Exercise Types)', fitarc: true, healthify: false, leap: false },
-  { feature: 'On-Demand AI Exercise Synthesizer', fitarc: true, healthify: false, leap: false },
-  { feature: 'Trustified™ Lab-Verified Supplement Shop Magazine', fitarc: true, healthify: false, leap: false },
-  { feature: 'iOS & Android Installable PWA + ₹99 Starter Plans', fitarc: true, healthify: false, leap: false },
+  { feature: 'Full 30-Minute Guided HIIT Cardio Arena', thatsfitess: true, healthify: false, leap: true },
+  { feature: 'Choose Workout by Body Part x Exact Duration (7–30m)', thatsfitess: true, healthify: false, leap: true },
+  { feature: 'Animated Motion Demos + Web Speech Voice Coach', thatsfitess: true, healthify: false, leap: true },
+  { feature: '30-Day Challenge Calendar & Streak Badges', thatsfitess: true, healthify: false, leap: true },
+  { feature: '200+ Health Blog Guides (Diabetes, BP, Heart, Home Fitness)', thatsfitess: true, healthify: false, leap: false },
+  { feature: 'Indian + Global Gram-Measured Meal & Macro Diary', thatsfitess: true, healthify: true, leap: false },
+  { feature: 'AI Photo Meal Scanner & Meal Slot Logging', thatsfitess: true, healthify: true, leap: false },
+  { feature: 'Water Intake, Step Counter, Sleep & 16:8 Fasting', thatsfitess: true, healthify: true, leap: false },
+  { feature: 'Interactive AI Nutrition & Fat-Loss Coach', thatsfitess: true, healthify: true, leap: false },
+  { feature: 'Daily Metabolic Health Score (0–100) & Weight Chart', thatsfitess: true, healthify: true, leap: false },
+  { feature: 'User Custom Plan Architect (Goal + Multi Exercise Types)', thatsfitess: true, healthify: false, leap: false },
+  { feature: 'On-Demand AI Exercise Synthesizer', thatsfitess: true, healthify: false, leap: false },
+  { feature: 'Trustified™ Lab-Verified Supplement Shop Magazine', thatsfitess: true, healthify: false, leap: false },
+  { feature: 'iOS & Android Installable PWA + ₹99 Starter Plans', thatsfitess: true, healthify: false, leap: false },
 ];
 
 const PROBLEMS_SOLVED = [
   {
     title: 'Replacing 4 Separate Apps',
-    desc: 'People usually juggle one app for timer workouts, another for diet/water tracking, a search engine for diabetes/BP food advice, and separate shopping sites. FitArc unites everything into one fast workspace.',
+    desc: 'People usually juggle one app for timer workouts, another for diet/water tracking, a search engine for diabetes/BP food advice, and separate shopping sites. ThatsFitess unites everything into one fast workspace.',
   },
   {
     title: 'Removing Beginner Confusion & Technical Jargon',
-    desc: 'Many fitness apps overwhelm newcomers with intimidating anatomical math or complex jargon. FitArc shows crystal-clear step-by-step movements, friendly breathing tips, and hands-free voice guidance.',
+    desc: 'Many fitness apps overwhelm newcomers with intimidating anatomical math or complex jargon. ThatsFitess shows crystal-clear step-by-step movements, friendly breathing tips, and hands-free voice guidance.',
   },
   {
     title: 'No Unfair Paywalls Before You Build a Habit',
@@ -107,17 +107,17 @@ export function AboutSection() {
     setIsCustomPlanModalOpen,
   } = useApp();
 
-  const brand = siteSettings?.brandName || 'FITARC';
+  const brand = siteSettings?.brandName || 'ThatsFitess';
 
   return (
     <div className="space-y-8 animate-in fade-in duration-300 max-w-6xl mx-auto">
       {/* Editorial Mission Hero */}
       <section className="p-6 sm:p-10 rounded-3xl glass-panel-glow border border-amber-500/25 relative overflow-hidden space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <FitArcLogo
+          <ThatsFitessLogo
             brandName={brand}
             tagline={siteSettings?.tagline}
-            logoStyle={siteSettings?.logoStyle}
+            logoStyle={siteSettings?.logoStyle || 'flame_kinetic'}
             customLogoUrl={siteSettings?.customLogoUrl}
             showTagline
             size="lg"
@@ -133,7 +133,7 @@ export function AboutSection() {
           </h1>
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
             {siteSettings?.footerDescription ||
-              'FitArc combines guided home & body-part workouts with 30-minute voice-coached HIIT, HealthifyMe-grade food, water, step & sleep telemetry, 200+ actionable health blog guides, and Trustified™ certified protein curation.'}
+              'ThatsFitess combines guided home & body-part workouts with 30-minute voice-coached HIIT, HealthifyMe-grade food, water, step & sleep telemetry, 200+ actionable health blog guides, and Trustified™ certified protein curation.'}
           </p>
         </div>
 
@@ -176,14 +176,14 @@ export function AboutSection() {
         </div>
       </section>
 
-      {/* Section A: What Problem FitArc Solves */}
+      {/* Section A: What Problem ThatsFitess Solves */}
       <section className="space-y-4">
         <div>
           <span className="text-[10px] font-black uppercase tracking-widest text-rose-400 flex items-center gap-1.5">
             <AlertTriangle className="w-3.5 h-3.5" /> The Problem We Solve
           </span>
           <h2 className="text-xl sm:text-2xl font-black text-white mt-0.5">
-            Why Existing Fitness Apps Leave Beginners Stuck
+            What Problem ThatsFitess Solves For Everyday Users
           </h2>
         </div>
 
@@ -197,11 +197,11 @@ export function AboutSection() {
         </div>
       </section>
 
-      {/* Section B: What Makes FitArc Better */}
+      {/* Section B: What Makes ThatsFitess Better */}
       <section className="space-y-4">
         <div>
           <span className="text-[10px] font-black uppercase tracking-widest text-emerald-400 flex items-center gap-1.5">
-            <Compass className="w-3.5 h-3.5" /> The FitArc Advantage
+            <Compass className="w-3.5 h-3.5" /> The {brand} Advantage
           </span>
           <h2 className="text-xl sm:text-2xl font-black text-white mt-0.5">
             What Makes {brand} Better Every Single Day
@@ -218,7 +218,7 @@ export function AboutSection() {
         </div>
       </section>
 
-      {/* Section C: How FitArc Helps Beginners */}
+      {/* Section C: How ThatsFitess Helps Beginners */}
       <section className="p-5 sm:p-7 rounded-3xl bg-gradient-to-br from-amber-500/10 via-obsidian-900 to-obsidian-950 border border-amber-500/30 space-y-4">
         <div>
           <span className="text-[10px] font-black uppercase tracking-widest text-amber-400 block">
@@ -300,7 +300,7 @@ export function AboutSection() {
         </div>
       </section>
 
-      {/* Direct Comparison: FitArc vs HealthifyMe vs Leap Fitness */}
+      {/* Direct Comparison: ThatsFitess vs HealthifyMe vs Leap Fitness */}
       <section className="p-5 sm:p-7 rounded-3xl glass-panel border border-amber-500/20 space-y-4">
         <div className="space-y-1">
           <span className="text-[10px] font-black uppercase tracking-widest text-amber-400 flex items-center gap-1.5">
@@ -326,7 +326,7 @@ export function AboutSection() {
                 <tr key={row.feature} className="hover:bg-white/[0.02]">
                   <td className="py-3 pr-4 font-semibold text-slate-200">{row.feature}</td>
                   <td className="py-3 px-4">
-                    {row.fitarc ? (
+                    {row.thatsfitess ? (
                       <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                     ) : (
                       <XCircle className="w-4 h-4 text-slate-600" />

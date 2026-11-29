@@ -56,7 +56,7 @@ export function AdminSupportModule({ onFlash }) {
             </label>
             <input
               type="email"
-              value={siteSettings?.supportEmail || 'support@fitarc.app'}
+              value={siteSettings?.supportEmail || 'support@thatsfitess.app'}
               onChange={(e) => adminUpdateSiteSettings({ supportEmail: e.target.value })}
               className="w-full px-3 py-2 rounded-xl glass-input text-white"
             />

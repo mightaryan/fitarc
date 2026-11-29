@@ -37,7 +37,7 @@ function buildCoachReply(promptText, ctx) {
   if (q.includes('plateau') || q.includes('weight')) {
     return `Weight plateaus happen when NEAT steps dip or hidden cooking oils add 300+ kcal. Today you are at ${ctx.wellnessToday?.steps || 0} steps — bump to 9,000 steps, keep sleep near 7.5–8h, and stay strict on measured gram logs.`;
   }
-  return `Coach FitArc Summary (${ctx.user?.name?.split(' ')[0] || 'Athlete'}): Health Score ${ctx.healthScore}/100 · Remaining Protein: ${proteinRemaining}g · Hydration left: ${waterRemainingMl}ml · Goal: ${(ctx.user?.goal || 'fat_loss').replace('_', ' ')}. Try a 30-Min HIIT session or log your next meal slot!`;
+  return `Coach ThatsFitess Summary (${ctx.user?.name?.split(' ')[0] || 'Athlete'}): Health Score ${ctx.healthScore}/100 · Remaining Protein: ${proteinRemaining}g · Hydration left: ${waterRemainingMl}ml · Goal: ${(ctx.user?.goal || 'fat_loss').replace('_', ' ')}. Try a 30-Min HIIT session or log your next meal slot!`;
 }
 
 export function HealthifySuite({ compact = false }) {
@@ -401,7 +401,7 @@ export function HealthifySuite({ compact = false }) {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 font-black text-amber-300">
               <Bot className="w-4 h-4" />
-              <span>Coach FitArc AI (Healthify RIA-Style Nutrition &amp; Fat-Loss Assistant)</span>
+              <span>Coach ThatsFitess AI (Healthify RIA-Style Nutrition &amp; Fat-Loss Assistant)</span>
             </div>
             <div className="flex flex-wrap gap-1.5">
               {[
@@ -441,7 +441,7 @@ export function HealthifySuite({ compact = false }) {
               type="text"
               value={coachInput}
               onChange={(e) => setCoachInput(e.target.value)}
-              placeholder="Ask Coach FitArc about Indian protein swaps, calories, HIIT or water..."
+              placeholder="Ask Coach ThatsFitess about Indian protein swaps, calories, HIIT or water..."
               className="flex-1 px-3.5 py-2 rounded-xl glass-input text-white"
             />
             <button type="submit" className="gold-btn px-4 py-2 rounded-xl font-bold flex items-center gap-1">

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fitarc-pwa-v2';
+const CACHE_NAME = 'thatsfitess-pwa-v3';
 const PRECACHE_URLS = [
   '/',
   '/manifest.webmanifest',
@@ -6,6 +6,7 @@ const PRECACHE_URLS = [
   '/icons/icon-192.png',
   '/icons/icon-512.png',
   '/icons/apple-touch-icon-180.png',
+  '/icons/thatsfitess-emblem.jpg',
   '/shop/whey.svg',
   '/shop/bar.svg',
   '/shop/muesli.svg',

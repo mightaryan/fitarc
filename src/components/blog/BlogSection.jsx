@@ -102,7 +102,7 @@ export function BlogSection() {
 
   /**
    * 1-Click Exercise Redirect directly from any health article straight to that
-   * exact exercise studio and detail guide inside FitArc Fitness.
+   * exact exercise studio and detail guide inside ThatsFitess Fitness.
    */
   const handleRedirectToExercise = (ex) => {
     if (!ex) return;
@@ -248,7 +248,7 @@ export function BlogSection() {
                       <span>1-Click Recommended Home Exercises</span>
                     </h2>
                     <span className="text-[11px] text-slate-400">
-                      Tap any card to open inside FitArc Fitness, or start all {activeExercises.length} together
+                      Tap any card to open inside ThatsFitess Fitness, or start all {activeExercises.length} together
                     </span>
                   </div>
                   <button
@@ -347,7 +347,7 @@ export function BlogSection() {
                   <span>{managedPosts.length} Beginner Health & Home Guides · ≤ 400 Words Each</span>
                 </div>
                 <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                  FitArc Health Journal & Home Action Library
+                  ThatsFitess Health Journal & Home Action Library
                 </h1>
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                   Clear, jargon-free guides for managing blood sugar, BP, cholesterol, stubborn belly fat, PCOS, joint aches, and everyday protein nutrition — each paired with 1-click home exercise redirects.

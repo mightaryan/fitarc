@@ -25,15 +25,15 @@ function upsertLink(rel, href) {
 export function useDocumentSeo(pageKey = 'home', seoSettings = {}, siteSettings = {}) {
   useEffect(() => {
     if (typeof document === 'undefined') return;
-    const brandName = siteSettings?.brandName || 'FITARC';
+    const brandName = siteSettings?.brandName || 'ThatsFitess';
     const pageSeo = seoSettings?.[pageKey] || seoSettings?.home || {};
 
     const title = pageSeo.title || `${brandName} — Precision Fitness, 30-Min HIIT & Nutrition`;
     const description =
       pageSeo.description ||
       siteSettings?.footerDescription ||
-      'FitArc combines 3D biomechanical exercises, 30-minute HIIT voice coaching, Healthify-grade diet tracking, plans from ₹99, and Trustified™ nutrition.';
-    const keywords = pageSeo.keywords || 'fitarc, hiit workout, body part workouts, ai nutrition, trustified whey protein';
+      'ThatsFitess combines guided home & gym workouts, 30-minute HIIT voice coaching, Healthify-grade diet tracking, plans from ₹99, and Trustified™ nutrition.';
+    const keywords = pageSeo.keywords || 'thatsfitess, hiit workout, body part workouts, ai nutrition, trustified whey protein';
     const robots = pageSeo.robots || 'index, follow';
     const canonicalUrl =
       typeof window !== 'undefined'
@@ -58,10 +58,10 @@ export function useDocumentSeo(pageKey = 'home', seoSettings = {}, siteSettings 
     upsertLink('canonical', canonicalUrl);
 
     // Structured Data (JSON-LD)
-    let scriptEl = document.getElementById('fitarc-jsonld');
+    let scriptEl = document.getElementById('thatsfitess-jsonld');
     if (!scriptEl) {
       scriptEl = document.createElement('script');
-      scriptEl.id = 'fitarc-jsonld';
+      scriptEl.id = 'thatsfitess-jsonld';
       scriptEl.type = 'application/ld+json';
       document.head.appendChild(scriptEl);
     }

@@ -1,5 +1,5 @@
 /**
- * FITARC HOME WORKOUTS EXPANDED MASTER ARCHIVE
+ * THATSFITESS HOME WORKOUTS EXPANDED MASTER ARCHIVE
  * 530+ Zero-Equipment Home Bodyweight Exercises with 3D Animations & Form Telemetry
  * Inspired by Leap Fitness Home Workout & HealthifyMe Gym Log.
  */

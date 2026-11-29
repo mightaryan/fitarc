@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "FITARC — AI Fitness, 30-Min HIIT & Verified Nutrition",
-  "short_name": "FITARC",
-  "description": "Biomechanics 3D workouts, 30-minute HIIT cardio with voice coach, Leap-style body-part sessions, AI meal tracking, and Trustified™ high-protein shop.",
+  "name": "ThatsFitess — AI Fitness, 30-Min HIIT & Verified Nutrition",
+  "short_name": "ThatsFitess",
+  "description": "Guided home & gym workouts, 30-minute HIIT cardio with voice coach, body-part sessions, AI meal tracking, 200+ health guides, and Trustified™ high-protein shop.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

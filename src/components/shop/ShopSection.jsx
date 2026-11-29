@@ -165,7 +165,7 @@ export function ShopSection() {
             <div className="flex items-center gap-2 flex-wrap">
               <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-amber-500/20 text-amber-300 border border-amber-400/40 flex items-center gap-1.5">
                 <BookOpen className="w-3.5 h-3.5 text-amber-400" />
-                FITARC NUTRITION MAGAZINE · ISSUE 2026
+                THATSFITESS NUTRITION MAGAZINE · ISSUE 2026
               </span>
               <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
@@ -597,7 +597,7 @@ export function ShopSection() {
                           ? 'bg-emerald-500 text-black border-emerald-400'
                           : 'bg-amber-500/10 text-amber-300 border-amber-500/30 hover:bg-amber-500/20'
                       }`}
-                      title="Log 1 serving to FitArc Food Diary"
+                      title="Log 1 serving to ThatsFitess Food Diary"
                     >
                       {loggedItemId === product.id ? (
                         <>

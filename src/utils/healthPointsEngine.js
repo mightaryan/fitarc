@@ -1,5 +1,5 @@
 /**
- * FITARC HEALTH POINTS ENGINE & PRIVACY-SAFE TOP 10 LEADERBOARD
+ * THATSFITESS HEALTH POINTS ENGINE & PRIVACY-SAFE TOP 10 LEADERBOARD
  * Computes transparent Health Points from:
  *  1) Healthy nutrition quality, clean low-sugar food choices, and protein balance
  *  2) Cumulative exercise duration and multi-day active consistency

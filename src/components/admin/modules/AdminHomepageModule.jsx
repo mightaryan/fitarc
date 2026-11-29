@@ -8,13 +8,14 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import { useApp } from '../../../context/AppContext';
-import { FitArcLogo } from '../../common/FitArcLogo';
+import { ThatsFitessLogo } from '../../common/ThatsFitessLogo';
 import { INITIAL_SITE_SETTINGS } from '../../../data/adminDefaults';
 
 const LOGO_STYLES = [
+  { id: 'flame_kinetic', label: 'Gold Flame & Motion (Default)' },
+  { id: 'emblem_badge', label: '3D Gold Crest Artwork' },
   { id: 'kinetic_arc', label: 'Kinetic Arc Crest' },
   { id: 'crown_shield', label: 'Crown Shield' },
-  { id: 'flame_core', label: 'HIIT Flame Core' },
   { id: 'minimal_hex', label: 'Minimal Hex Node' },
   { id: 'custom_url', label: 'Custom Image / Upload' },
 ];
@@ -63,7 +64,7 @@ export function AdminHomepageModule({ onFlash }) {
       heroPrimaryCta: INITIAL_SITE_SETTINGS.heroPrimaryCta,
       heroSecondaryCta: INITIAL_SITE_SETTINGS.heroSecondaryCta,
     });
-    onFlash('Restored default FitArc logo & homepage hero copy.');
+    onFlash('Restored default ThatsFitess logo & homepage hero copy.');
   };
 
   return (
@@ -96,10 +97,10 @@ export function AdminHomepageModule({ onFlash }) {
             <span className="text-[10px] uppercase tracking-wider text-amber-400 font-bold block mb-2">
               Live Header Preview
             </span>
-            <FitArcLogo
-              brandName={siteSettings?.brandName || 'FITARC'}
+            <ThatsFitessLogo
+              brandName={siteSettings?.brandName || 'ThatsFitess'}
               tagline={siteSettings?.tagline || ''}
-              logoStyle={siteSettings?.logoStyle || 'kinetic_arc'}
+              logoStyle={siteSettings?.logoStyle || 'flame_kinetic'}
               customLogoUrl={siteSettings?.customLogoUrl || ''}
               showTagline
               size="lg"
@@ -115,7 +116,7 @@ export function AdminHomepageModule({ onFlash }) {
                   onFlash(`Logo style switched to ${st.label}`);
                 }}
                 className={`px-3 py-2 rounded-xl border text-[11px] font-bold transition ${
-                  (siteSettings?.logoStyle || 'kinetic_arc') === st.id
+                  (siteSettings?.logoStyle || 'flame_kinetic') === st.id
                     ? 'bg-amber-500 text-black border-amber-300'
                     : 'bg-obsidian-850 text-slate-300 border-white/10 hover:border-amber-400/50'
                 }`}

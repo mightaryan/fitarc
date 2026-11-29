@@ -13,7 +13,7 @@ import {
   AlertTriangle,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
-import { FitArcLogo } from '../common/FitArcLogo';
+import { ThatsFitessLogo } from '../common/ThatsFitessLogo';
 
 export function Navbar() {
   const {
@@ -30,6 +30,49 @@ export function Navbar() {
   } = useApp();
 
   const shopEnabled = siteSettings?.shopEnabled !== false;
+  const brandName = siteSettings?.brandName || 'ThatsFitess';
+
+  const navItems = [
+    {
+      id: 'home',
+      desktopLabel: (t?.('nav.home') || 'Home').toUpperCase(),
+      tabletLabel: t?.('nav.home') || 'Home',
+      icon: Home,
+      isEmerald: false,
+    },
+    {
+      id: 'fitness',
+      desktopLabel: (t?.('nav.fitness') || 'Fitness').toUpperCase(),
+      tabletLabel: t?.('nav.fitness') || 'Fit',
+      icon: Dumbbell,
+      isEmerald: false,
+    },
+    {
+      id: 'food',
+      desktopLabel: (t?.('nav.food') || 'Food').toUpperCase(),
+      tabletLabel: t?.('nav.food') || 'Food',
+      icon: Utensils,
+      isEmerald: false,
+    },
+    ...(shopEnabled
+      ? [
+          {
+            id: 'shop',
+            desktopLabel: (t?.('nav.shop') || 'Shop').toUpperCase(),
+            tabletLabel: t?.('nav.shop') || 'Shop',
+            icon: ShoppingBag,
+            isEmerald: true,
+          },
+        ]
+      : []),
+    {
+      id: 'dashboard',
+      desktopLabel: (t?.('nav.dashboard') || 'Overview').toUpperCase(),
+      tabletLabel: t?.('nav.dashboard') || 'Stats',
+      icon: LayoutDashboard,
+      isEmerald: false,
+    },
+  ];
 
   return (
     <>
@@ -46,6 +89,7 @@ export function Navbar() {
           <span className="truncate font-semibold">{siteSettings.announcementText}</span>
           {shopEnabled && (
             <button
+              type="button"
               onClick={() => setActiveTab('shop')}
               className="hidden sm:inline-flex px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 font-bold hover:bg-amber-500/30 transition shrink-0"
             >
@@ -58,136 +102,123 @@ export function Navbar() {
       <header className="sticky top-0 z-40 w-full glass-panel border-b border-amber-500/20 backdrop-blur-xl transition-all">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-3">
           {/* Artistic Emblem & Editorial Brand Wordmark */}
-          <div
+          <button
+            type="button"
             onClick={() => setActiveTab('home')}
-            className="cursor-pointer group shrink-0 active:scale-95 transition"
+            aria-label={`${brandName} Home`}
+            className="cursor-pointer group shrink-0 active:scale-95 transition text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded-2xl"
           >
-            <FitArcLogo
-              brandName={siteSettings?.brandName || 'FITARC'}
-              tagline={siteSettings?.tagline || 'Golden Standard Fitness & Nutrition'}
-              logoStyle={siteSettings?.logoStyle || 'kinetic_arc'}
+            <ThatsFitessLogo
+              brandName={brandName}
+              tagline={siteSettings?.tagline || 'AI Fitness · 30m HIIT · Verified Nutrition'}
+              logoStyle={siteSettings?.logoStyle || 'flame_kinetic'}
               customLogoUrl={siteSettings?.customLogoUrl || ''}
               showTagline
+              responsiveTagline
             />
-          </div>
+          </button>
 
-          {/* PRIMARY DESKTOP NAV */}
-          <nav className="hidden lg:flex items-center gap-1 bg-black/55 p-1.5 rounded-2xl border border-amber-500/20 shadow-inner">
-            <button
-              onClick={() => setActiveTab('home')}
-              className={`px-3.5 py-2 rounded-xl text-xs font-semibold tracking-wide transition flex items-center gap-1.5 relative ${
-                activeTab === 'home'
-                  ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-black shadow-gold-glow-sm font-bold'
-                  : 'text-slate-300 hover:text-white hover:bg-white/5'
-              }`}
-            >
-              <Home className={`w-4 h-4 ${activeTab === 'home' ? 'text-black' : 'text-amber-400'}`} />
-              <span>{t?.('nav.home') || 'HOME'}</span>
-            </button>
+          {/* PRIMARY DESKTOP NAV (lg+) */}
+          <nav
+            aria-label="Primary Navigation"
+            className="hidden lg:flex items-center gap-1 bg-black/55 p-1.5 rounded-2xl border border-amber-500/20 shadow-inner"
+          >
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              const isActive = activeTab === item.id;
+              const activeCls = item.isEmerald
+                ? 'bg-gradient-to-r from-emerald-400 to-teal-500 text-black shadow-[0_0_16px_rgba(16,185,129,0.4)] font-bold'
+                : 'bg-gradient-to-r from-amber-500 to-amber-600 text-black shadow-gold-glow-sm font-bold';
+              const idleCls = item.isEmerald
+                ? 'text-emerald-300 hover:text-white hover:bg-emerald-500/10'
+                : 'text-slate-300 hover:text-white hover:bg-white/5';
 
-            <button
-              onClick={() => setActiveTab('fitness')}
-              className={`px-3.5 py-2 rounded-xl text-xs font-semibold tracking-wide transition flex items-center gap-1.5 relative ${
-                activeTab === 'fitness'
-                  ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-black shadow-gold-glow-sm font-bold'
-                  : 'text-slate-300 hover:text-white hover:bg-white/5'
-              }`}
-            >
-              <Dumbbell className={`w-4 h-4 ${activeTab === 'fitness' ? 'text-black' : 'text-amber-400'}`} />
-              <span>{t?.('nav.fitness') || 'FITNESS'}</span>
-            </button>
-
-            <button
-              onClick={() => setActiveTab('food')}
-              className={`px-3.5 py-2 rounded-xl text-xs font-semibold tracking-wide transition flex items-center gap-1.5 relative ${
-                activeTab === 'food'
-                  ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-black shadow-gold-glow-sm font-bold'
-                  : 'text-slate-300 hover:text-white hover:bg-white/5'
-              }`}
-            >
-              <Utensils className={`w-4 h-4 ${activeTab === 'food' ? 'text-black' : 'text-amber-400'}`} />
-              <span>{t?.('nav.food') || 'FOOD'}</span>
-            </button>
-
-            {shopEnabled && (
-              <button
-                onClick={() => setActiveTab('shop')}
-                className={`px-3.5 py-2 rounded-xl text-xs font-semibold tracking-wide transition flex items-center gap-1.5 relative ${
-                  activeTab === 'shop'
-                    ? 'bg-gradient-to-r from-emerald-400 to-teal-500 text-black shadow-[0_0_16px_rgba(16,185,129,0.4)] font-bold'
-                    : 'text-emerald-300 hover:text-white hover:bg-emerald-500/10'
-                }`}
-              >
-                <ShoppingBag className={`w-4 h-4 ${activeTab === 'shop' ? 'text-black' : 'text-emerald-400'}`} />
-                <span>{t?.('nav.shop') || 'SHOP'}</span>
-              </button>
-            )}
-
-            <button
-              onClick={() => setActiveTab('dashboard')}
-              className={`px-3.5 py-2 rounded-xl text-xs font-medium tracking-wide transition flex items-center gap-1.5 ${
-                activeTab === 'dashboard'
-                  ? 'bg-amber-500 text-black shadow-gold-glow-sm font-bold'
-                  : 'text-slate-400 hover:text-white hover:bg-white/5'
-              }`}
-            >
-              <LayoutDashboard className="w-3.5 h-3.5" />
-              <span>{t?.('nav.dashboard') || 'OVERVIEW'}</span>
-            </button>
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setActiveTab(item.id)}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`px-3.5 py-2 rounded-xl text-xs font-semibold tracking-wide transition flex items-center gap-1.5 whitespace-nowrap ${
+                    isActive ? activeCls : idleCls
+                  }`}
+                >
+                  <Icon
+                    className={`w-4 h-4 shrink-0 ${
+                      isActive ? 'text-black' : item.isEmerald ? 'text-emerald-400' : 'text-amber-400'
+                    }`}
+                  />
+                  <span>{item.desktopLabel}</span>
+                </button>
+              );
+            })}
           </nav>
 
           {/* Compact Tablet Switcher (md only) */}
-          <nav className="hidden md:flex lg:hidden items-center gap-1 bg-black/55 p-1 rounded-2xl border border-amber-500/20">
-            {[
-              { id: 'home', label: t?.('nav.home') || 'Home' },
-              { id: 'fitness', label: t?.('nav.fitness') || 'Fit' },
-              { id: 'food', label: t?.('nav.food') || 'Food' },
-              ...(shopEnabled ? [{ id: 'shop', label: t?.('nav.shop') || 'Shop' }] : []),
-              { id: 'dashboard', label: t?.('nav.dashboard') || 'Stats' },
-            ].map((item) => (
-              <button
-                key={item.id}
-                onClick={() => setActiveTab(item.id)}
-                className={`px-2.5 py-1.5 rounded-xl text-xs font-bold transition ${
-                  activeTab === item.id ? 'bg-amber-500 text-black' : 'text-slate-300 hover:text-white'
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
+          <nav
+            aria-label="Tablet Navigation"
+            className="hidden md:flex lg:hidden items-center gap-1 bg-black/55 p-1 rounded-2xl border border-amber-500/20"
+          >
+            {navItems.map((item) => {
+              const isActive = activeTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setActiveTab(item.id)}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`px-2.5 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap ${
+                    isActive
+                      ? item.isEmerald
+                        ? 'bg-emerald-500 text-black'
+                        : 'bg-amber-500 text-black'
+                      : 'text-slate-300 hover:text-white'
+                  }`}
+                >
+                  {item.tabletLabel}
+                </button>
+              );
+            })}
           </nav>
 
-          {/* Right Side Controls */}
-          <div className="flex items-center gap-2 shrink-0">
-            <div className="hidden sm:flex md:hidden items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs font-bold">
+          {/* Right Side Utility Controls */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <div className="hidden sm:flex md:hidden items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs font-bold whitespace-nowrap">
               <Flame className="w-3.5 h-3.5 text-amber-400 animate-pulse" />
               <span>{totalCaloriesBurned}</span>
             </div>
 
             <button
+              type="button"
               onClick={() => setIsWeightModalOpen(true)}
-              className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-obsidian-850/90 border border-amber-500/25 hover:border-amber-400 hover:bg-amber-500/10 transition group"
+              className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-obsidian-850/90 border border-amber-500/25 hover:border-amber-400 hover:bg-amber-500/10 transition group whitespace-nowrap"
               title="Log or adjust today's weight"
             >
-              <Scale className="w-4 h-4 text-amber-400 group-hover:scale-110 transition" />
+              <Scale className="w-4 h-4 text-amber-400 group-hover:scale-110 transition shrink-0" />
               <div className="text-left leading-none">
-                <span className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold block">Weight</span>
+                <span className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold block">
+                  {t?.('nav.weight') || 'Weight'}
+                </span>
                 <span className="text-xs font-bold text-amber-300">{user.currentWeight} kg</span>
               </div>
             </button>
 
             <button
+              type="button"
               onClick={() => setIsMealScannerOpen(true)}
-              className="hidden sm:flex p-2 sm:px-3 sm:py-2 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 hover:bg-amber-500/25 transition items-center gap-1.5 active:scale-95"
+              className="hidden sm:flex p-2 sm:px-3 sm:py-2 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 hover:bg-amber-500/25 transition items-center gap-1.5 active:scale-95 whitespace-nowrap"
               title="Upload or snap photo of your food"
             >
-              <Camera className="w-4 h-4 text-amber-400" />
-              <span className="hidden xl:inline text-xs font-semibold">Scan Food</span>
+              <Camera className="w-4 h-4 text-amber-400 shrink-0" />
+              <span className="hidden xl:inline text-xs font-semibold">
+                {t?.('nav.scanFood') || 'Scan Food'}
+              </span>
             </button>
 
             <button
+              type="button"
               onClick={() => openAuthModal('biometrics')}
-              className="flex items-center gap-1.5 sm:gap-2 p-1 sm:p-1.5 rounded-xl bg-obsidian-800/80 border border-white/10 hover:border-amber-500/40 transition active:scale-95"
+              className="flex items-center gap-1.5 sm:gap-2 p-1 sm:p-1.5 rounded-xl bg-obsidian-800/80 border border-white/10 hover:border-amber-500/40 transition active:scale-95 shrink-0"
               title="Athlete Vault & Profile Settings"
               aria-label="Athlete Vault Settings"
             >
@@ -206,6 +237,7 @@ export function Navbar() {
             </button>
           </div>
         </div>
+        <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-amber-500/45 to-transparent pointer-events-none" />
       </header>
     </>
   );

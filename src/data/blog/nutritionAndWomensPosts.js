@@ -15,7 +15,7 @@ export const NUTRITION_AND_WOMENS_POSTS = [
       'Knead 30% roasted sattu or besan cleanly inside wheat roti dough',
     ],
     homeChecklist: [
-      'Audit average daily protein honestly using FitArc Food Scanner & Diet Tracker',
+      'Audit average daily protein honestly using ThatsFitess Food Scanner & Diet Tracker',
       'Aim gently toward 20g protein per breakfast, lunch, and dinner plate',
       'Combine strength push-ups and squats so extra protein sculpts healthy muscle cleanly',
     ],
@@ -53,12 +53,12 @@ export const NUTRITION_AND_WOMENS_POSTS = [
     body: 'Protein powders hold no dark chemical hormones or kidney poisons for healthy kidneys—it is pure milk whey strained gently off fresh paneer! Yet beginners often treat shiny scoops like magic powders while skipping salads and basic walks. Always hit real home protein staples first, adding reputable heavy-metal lab-tested shakes strictly for hectic shortfalls.\n\nBeware shady cheap online tubs lacking independent amino-spiking lab certificates.',
     foodsToEat: [
       'Prioritize boiled eggs, strained Greek yogurt, buttermilk paneer, chicken, or pulses daily',
-      'When choosing powders, pick independent third-party batch-verified unflavored or clean brands inside FitArc Shop',
+      'When choosing powders, pick independent third-party batch-verified unflavored or clean brands inside ThatsFitess Shop',
       'Pair any smoothie cleanly alongside soaked oats, chia, or fruit fiber',
     ],
     homeChecklist: [
       'Compute daily target (~1.0–1.2g/kg goal weight) before spending money on unnecessary supplements',
-      'Check verified lab-test reports comfortably via FitArc curated Protein Shop',
+      'Check verified lab-test reports comfortably via ThatsFitess curated Protein Shop',
       'Hydrate cleanly adding +500ml water whenever dietary protein ramps steadily higher',
     ],
     recommendedExerciseIds: ['cali-010', 'hw-arm_fat-003', 'hiit-mountain-climbers'],
@@ -164,7 +164,7 @@ export const NUTRITION_AND_WOMENS_POSTS = [
     homeChecklist: [
       'Buy whole seasonal village veggies fresh from local weekly mandis safely',
       'Avoid paying 4x extra money for health-washed "gluten-free slim cookies"',
-      'Use FitArc free home routines rather than unused pricy boutique memberships cleanly',
+      'Use ThatsFitess free home routines rather than unused pricy boutique memberships cleanly',
     ],
     recommendedExerciseIds: ['cali-010', 'hiit-low-impact-march-lunge', 'yoga-mat-001'],
   },
@@ -185,7 +185,7 @@ export const NUTRITION_AND_WOMENS_POSTS = [
     homeChecklist: [
       'Tie plain home dahi inside clean cloth suspended cleanly over a bowl overnight for zero-cost Greek yogurt!',
       'Reserve rich creamy butter chicken / shahi paneer styles cleanly for occasional restaurant feasts only',
-      'Track protein ratios pleasantly in FitArc Food Tab cleanly',
+      'Track protein ratios pleasantly in ThatsFitess Food Tab cleanly',
     ],
     recommendedExerciseIds: ['hw-belly_fat-005', 'cali-007', 'hw-arm_fat-003'],
   },
@@ -227,7 +227,7 @@ export const NUTRITION_AND_WOMENS_POSTS = [
     homeChecklist: [
       'Upgrade breakfast first—this one habit corrects all-day satiety quickest cleanly',
       'Keep evening heavy meat portions modest easing smooth digestive sleep cleanly',
-      'Follow morning FitArc calisthenics smoothly into protein breakfasts cleanly',
+      'Follow morning ThatsFitess calisthenics smoothly into protein breakfasts cleanly',
     ],
     recommendedExerciseIds: ['cali-012', 'cali-010', 'hw-arm_fat-003'],
   },
@@ -242,7 +242,7 @@ export const NUTRITION_AND_WOMENS_POSTS = [
     body: 'Checking brightly packaged "Honey Oat Fitness Granola" or "Natural Millet Energy Bars" frequently shocks savvy shoppers when nutrition boxes confess 14g added syrup under flattering country buzzwords: brown rice syrup, date paste concentrate, barley malt, invert sugar, and dextrose. Whether sugar originates from organic dates or white refined cane, rapid concentrated liquid sugars hit your liver similarly!\n\nTrust ingredients panels strictly over loud front marketing slogans cleanly.',
     foodsToEat: [
       'Trade sugary "fitness cereals" for warm savory or fruit-sweetened whole steel-cut oats',
-      'Read FitArc Food Scanner breakdowns checking grams Added Sugar strictly under 5g per pack',
+      'Read ThatsFitess Food Scanner breakdowns checking grams Added Sugar strictly under 5g per pack',
       'Satisfy sweet cravings cleanly using fresh crisp whole pears, apples, and berries',
     ],
     homeChecklist: [
@@ -331,7 +331,7 @@ export const NUTRITION_AND_WOMENS_POSTS = [
     ],
     homeChecklist: [
       'Start kindly with a painless 12:12 or 14:10 overnight kitchen rhythm (e.g., 8 PM dinner to 8–10 AM breakfast)',
-      'Toggle FitArc 16:8 tracker strictly when comfortable without dizzy office drops cleanly',
+      'Toggle ThatsFitess 16:8 tracker strictly when comfortable without dizzy office drops cleanly',
       'Avoid using afternoon "open windows" cleanly as binge excuses!',
     ],
     recommendedExerciseIds: ['yoga-mat-004', 'hiit-low-impact-march-lunge', 'hw-belly_fat-015'],
@@ -374,7 +374,7 @@ export const NUTRITION_AND_WOMENS_POSTS = [
     homeChecklist: [
       'Expect harmless +0.5–1 kg cellular water hydration inside healthy muscle fibers (not belly fat!)',
       'Skip supplementation completely if physician-diagnosed pre-existing chronic kidney illness applies',
-      'Pair strength consistency smoothly inside FitArc Calisthenics workouts',
+      'Pair strength consistency smoothly inside ThatsFitess Calisthenics workouts',
     ],
     recommendedExerciseIds: ['cali-010', 'cali-012', 'hw-arm_fat-003'],
   },
@@ -395,7 +395,7 @@ export const NUTRITION_AND_WOMENS_POSTS = [
     homeChecklist: [
       'Schedule vigorous cardio workouts gracefully ahead of heavy dinners rather than straight afterward',
       'Wait at least 90–120 minutes following full home lunch thalis cleanly prior to intense core planks',
-      'Log finished energised intervals safely inside FitArc',
+      'Log finished energised intervals safely inside ThatsFitess',
     ],
     recommendedExerciseIds: ['hiit-high-knees-sprint', 'hiit-mountain-climbers', 'hiit-star-jumps'],
   },
@@ -437,7 +437,7 @@ export const NUTRITION_AND_WOMENS_POSTS = [
     homeChecklist: [
       'Delete saved frictionless midnight dessert apps calmly off home smartphone screen cleanly',
       'Set playful music playlists turning 60-minute Sunday food prep fun cleanly',
-      'Spend saved time proudly rocking evening FitArc 20-Min Home Circuits',
+      'Spend saved time proudly rocking evening ThatsFitess 20-Min Home Circuits',
     ],
     recommendedExerciseIds: ['hw-full_body_hiit-002', 'cali-010', 'hw-belly_fat-011'],
   },
@@ -478,7 +478,7 @@ export const NUTRITION_AND_WOMENS_POSTS = [
     ],
     homeChecklist: [
       'Keep fat drops respectful smoothly around 0.4–0.5 kg weekly—never sprint starving insanely fast!',
-      'Explore FitArc Face & Jawline gentle tone postures cleanly alongside body weights',
+      'Explore ThatsFitess Face & Jawline gentle tone postures cleanly alongside body weights',
       'Always shield skin generously outdoors using soothing mineral SPF cleanly',
     ],
     recommendedExerciseIds: ['hw-back_posture-001', 'yoga-mat-004', 'cali-012'],
@@ -561,7 +561,7 @@ export const NUTRITION_AND_WOMENS_POSTS = [
       'Juicy natural watermelon bites dusted lightly cleanly with pinches of black salt cleanly',
     ],
     homeChecklist: [
-      'Sip steadily all day inside FitArc Water Tracker rather than downing 1L anxiously right post workouts cleanly',
+      'Sip steadily all day inside ThatsFitess Water Tracker rather than downing 1L anxiously right post workouts cleanly',
       'Notice whether dizziness after hard hot lunges dissolves rapidly with tiny pinch sea salt in cool lemon water',
       'Always train inside comfortable cool ventilated rooms cleanly',
     ],
@@ -593,17 +593,17 @@ export const NUTRITION_AND_WOMENS_POSTS = [
     slug: 'ai-food-scan-nutrition-awareness',
     category: 'nutrition_protein',
     title: 'How Snapping Meal Photos Builds Effortless Portion Intuition Within 14 Days',
-    summary: 'Two calm weeks photographing lunch and evening snacks inside FitArc exposes blind-spot oils and missing protein automatically.',
+    summary: 'Two calm weeks photographing lunch and evening snacks inside ThatsFitess exposes blind-spot oils and missing protein automatically.',
     readTimeMin: 2,
     tags: ['Food Scan', 'Awareness', 'Macro Habits'],
-    body: 'Most humans severely underestimate hidden restaurant calories by up to 40% while innocently assuming two plain snacks hold barely 80 calories! Simply using FitArc AI Food Scan cleanly across fourteen normal weekdays recalibrates inner eyes forever—suddenly noticing how swapping double cheese butter spreads neatly into tasty hummus opens 300 extra pain-free calories daily!\n\nAwareness heals faster than strict misery bans cleanly.',
+    body: 'Most humans severely underestimate hidden restaurant calories by up to 40% while innocently assuming two plain snacks hold barely 80 calories! Simply using ThatsFitess AI Food Scan cleanly across fourteen normal weekdays recalibrates inner eyes forever—suddenly noticing how swapping double cheese butter spreads neatly into tasty hummus opens 300 extra pain-free calories daily!\n\nAwareness heals faster than strict misery bans cleanly.',
     foodsToEat: [
       'Snap honest real home meals first cleanly including tea, cooking oil spoons, and snacks comfortably',
       'Use visual breakdowns spotting whether breakfast routinely drops under 12g protein cleanly',
       'Adjust one tiny balanced tweak daily based clearly on gentle visual insights',
     ],
     homeChecklist: [
-      'Tap bright center FitArc SCAN button calmly right ahead of breakfast, lunch, and dinner cleanly for 14 days',
+      'Tap bright center ThatsFitess SCAN button calmly right ahead of breakfast, lunch, and dinner cleanly for 14 days',
       'Treat logs cleanly like weather gauges—zero shame, pure curious clarity cleanly!',
       'Graduate smoothly afterward to comfortable automatic intuitive balanced portions',
     ],
@@ -613,7 +613,7 @@ export const NUTRITION_AND_WOMENS_POSTS = [
     id: 'blog-nutrition_protein-30',
     slug: 'balanced-beginners-home-thali-formula',
     category: 'nutrition_protein',
-    title: 'The Foolproof FitArc Beginner Plate: Half Veggies, Quarter Protein, Quarter Carbs',
+    title: 'The Foolproof ThatsFitess Beginner Plate: Half Veggies, Quarter Protein, Quarter Carbs',
     summary: 'Print zero complicated macros rules—divide everyday round dinner plates harmoniously once and watch fat burn gently all quarter.',
     readTimeMin: 2,
     tags: ['Balanced Plate', 'Beginner Nutrition', 'Daily Habit'],
@@ -626,7 +626,7 @@ export const NUTRITION_AND_WOMENS_POSTS = [
     homeChecklist: [
       'Serve vegetables neatly onto plates *before* carbohydrates enter table rotations cleanly',
       'Add tiny teaspoon pure cold oil/ghee cooking taste gracefully inside veggies cleanly',
-      'Take joyful post-meal walks building steady FitArc streaks weekly cleanly!',
+      'Take joyful post-meal walks building steady ThatsFitess streaks weekly cleanly!',
     ],
     recommendedExerciseIds: ['yoga-mat-001', 'hw-full_body_hiit-002', 'cali-005'],
   },
@@ -647,7 +647,7 @@ export const NUTRITION_AND_WOMENS_POSTS = [
       'Replace sugary milky coffee cups and bakery biscuits completely for steady 60-day relief',
     ],
     homeChecklist: [
-      'Swap frantic breathless hour-long punishment workouts cleanly for 3x weekly FitArc Strength & Calisthenics',
+      'Swap frantic breathless hour-long punishment workouts cleanly for 3x weekly ThatsFitess Strength & Calisthenics',
       'Include Baddha Konasana (Butterfly Pose) + Bridge Poses nourishing pelvic circulation peacefully daily',
       'Protect 7.5 hours calm sleep calming ovarian hormone clocks naturally cleanly',
     ],
@@ -711,7 +711,7 @@ export const NUTRITION_AND_WOMENS_POSTS = [
     ],
     homeChecklist: [
       'Practice 20 gentle Controlled Heel Drops ("stomp softly on barefoot heels") morning beside kitchen counters',
-      'Perform FitArc Potty Squats, Curtsey Lunges, and Push-ups cleanly 3 days every week',
+      'Perform ThatsFitess Potty Squats, Curtsey Lunges, and Push-ups cleanly 3 days every week',
       'If diagnosed osteopenia already exists cleanly, focus calmly on neutral straight spines cleanly avoiding harsh spinal flexion!',
     ],
     recommendedExerciseIds: ['cali-010', 'hw-legs_glutes-003', 'hw-back_posture-001'],
@@ -731,7 +731,7 @@ export const NUTRITION_AND_WOMENS_POSTS = [
       'Steady warm water & chamomile infusions relaxing smooth uterine tension calmly',
     ],
     homeChecklist: [
-      'Post-period Days 6–18: Tackle upbeat FitArc HIIT & Calisthenics progression happily!',
+      'Post-period Days 6–18: Tackle upbeat ThatsFitess HIIT & Calisthenics progression happily!',
       'Menstrual cramps Days 1–4: Pivot softly toward restorative Baddha Konasana, Balasana, and Reclined Floor Bridges',
       'Never judge sluggish luteal balance harshly—gentle consistency counts evenly!',
     ],
@@ -775,7 +775,7 @@ export const NUTRITION_AND_WOMENS_POSTS = [
     homeChecklist: [
       'Practice 5 relaxing restorative deep belly inhales feeling lower hips gently expand in Butterfly Pose',
       'Pair upward Floor Bridges cleanly with gentle upward pelvic lift strictly *during* long quiet exhales!',
-      'Use FitArc No-Jumping Mode softly while gradually rebuilding impact tolerance—and consult friendly pelvic physios cleanly whenever leaks continue!',
+      'Use ThatsFitess No-Jumping Mode softly while gradually rebuilding impact tolerance—and consult friendly pelvic physios cleanly whenever leaks continue!',
     ],
     recommendedExerciseIds: ['yoga-mat-009', 'yoga-mat-006', 'hw-lazy_fitness-001'],
   },
@@ -794,7 +794,7 @@ export const NUTRITION_AND_WOMENS_POSTS = [
       'Zero greasy salty deep fries bloating delicate back fluid lines cleanly',
     ],
     homeChecklist: [
-      'Run FitArc Back Posture routines cleanly 3 days weekly (One Arm Against Wall + Cobra extensions)',
+      'Run ThatsFitess Back Posture routines cleanly 3 days weekly (One Arm Against Wall + Cobra extensions)',
       'Squeeze shoulder blades softly together pulling shoulder tips comfortably away from ears hourly at laptops',
       'Combine smoothly with Close-Grip Knee Push-Ups building sculpted upper lines smoothly',
     ],
@@ -816,7 +816,7 @@ export const NUTRITION_AND_WOMENS_POSTS = [
     ],
     homeChecklist: [
       'Seek personal doctor post-delivery healing clearance cleanly ahead of active fitness (~6 wks normal / 10–12 wks C-section)',
-      'Stay strictly comfortable in FitArc Lazy Fitness & Gentle Yoga Mat first 4 weeks softly',
+      'Stay strictly comfortable in ThatsFitess Lazy Fitness & Gentle Yoga Mat first 4 weeks softly',
       'Never feel pressured by instant celebrity bounce-back photos cleanly—real moms nourish peace first',
     ],
     recommendedExerciseIds: ['hw-lazy_fitness-001', 'yoga-mat-010', 'yoga-mat-008'],
@@ -899,7 +899,7 @@ export const NUTRITION_AND_WOMENS_POSTS = [
       'Hydrate diligently moving clean tissue waste cleanly smoothly',
     ],
     homeChecklist: [
-      'Finish FitArc Butt & Glutes Home Challenge comfortably 3 non-consecutive weekdays consistently',
+      'Finish ThatsFitess Butt & Glutes Home Challenge comfortably 3 non-consecutive weekdays consistently',
       'Control smooth lowering slowly inside Curtsey Squats without slapping floor knees sharply!',
       'Focus consciously flexing side glutes atop every Side Hip Abduction safely',
     ],
@@ -1172,7 +1172,7 @@ export const NUTRITION_AND_WOMENS_POSTS = [
       'Hydrate brightly ensuring clean fluid flush softly smoothly',
     ],
     homeChecklist: [
-      'Log navel waist, hip, and cozy arm inches cleanly monthly beside Weight inside FitArc Vault!',
+      'Log navel waist, hip, and cozy arm inches cleanly monthly beside Weight inside ThatsFitess Vault!',
       'Track strength progression: "Went cleanly from 4 shaky wall pushups straight toward 12 crisp floor reps!"',
       'Celebrate steady glowing stamina gracefully cleanly',
     ],
@@ -1194,7 +1194,7 @@ export const NUTRITION_AND_WOMENS_POSTS = [
     ],
     homeChecklist: [
       'Build gentle nourishing home thalis rather than skipping carbohydrates anxiously altogether cleanly',
-      'Commit steadily toward joyful 30-min FitArc Beginner movement days four times weekly',
+      'Commit steadily toward joyful 30-min ThatsFitess Beginner movement days four times weekly',
       'Review specific myo/d-chiro ratios comfortably with personal gynecologists prior to buying powders cleanly',
     ],
     recommendedExerciseIds: ['hiit-low-impact-march-lunge', 'yoga-mat-006', 'cali-010'],
@@ -1256,9 +1256,9 @@ export const NUTRITION_AND_WOMENS_POSTS = [
       'Soothing chamomile or spearmint evenings cleanly',
     ],
     homeChecklist: [
-      'Mon & Thu: FitArc Legs, Glutes & Upper Push Strength (Squats, Pushups, Bridges)',
+      'Mon & Thu: ThatsFitess Legs, Glutes & Upper Push Strength (Squats, Pushups, Bridges)',
       'Wed: Lively Low-Impact Cardio/HIIT | Tue & Sat: Yoga Sanctuary & Posture Care',
-      'Track calm mood, steps, sleep, & hydration steadily inside FitArc Vault cleanly!',
+      'Track calm mood, steps, sleep, & hydration steadily inside ThatsFitess Vault cleanly!',
     ],
     recommendedExerciseIds: ['cali-010', 'yoga-mat-006', 'yoga-mat-009'],
   },

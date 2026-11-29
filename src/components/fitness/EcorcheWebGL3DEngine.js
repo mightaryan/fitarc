@@ -1,5 +1,5 @@
 /**
- * FITARC REAL-TIME WEBGL 3D SCULPTED ANATOMICAL ECORCHÉ ENGINE (V2)
+ * THATSFITESS REAL-TIME WEBGL 3D SCULPTED ANATOMICAL ECORCHÉ ENGINE (V2)
  * Renders GymVisual-grade dark obsidian 3D striated anatomy with seamless joint articulation,
  * exact aspect-ratio preservation across wide modals & mobile cards, fine silky ecorché striations,
  * white athletic compression shorts, terracotta active-muscle glow, and a true portrait 3D Face & Neck Bust.

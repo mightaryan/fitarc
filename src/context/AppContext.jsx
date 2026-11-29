@@ -167,27 +167,55 @@ function getInitialPlatformConfig() {
         : trx
     );
 
+    // Auto-migrate legacy FitArc defaults cleanly to ThatsFitess on returning browsers
+    const rawSite = parsed.siteSettings || {};
+    const isLegacyFitArcBrand = !rawSite.brandName || /^(fitarc|fit\s*arc)$/i.test(String(rawSite.brandName).trim());
+    const upgradedBrandName = isLegacyFitArcBrand ? defaults.siteSettings.brandName : rawSite.brandName;
+    const upgradedLogoStyle =
+      isLegacyFitArcBrand && (!rawSite.logoStyle || rawSite.logoStyle === 'kinetic_arc')
+        ? defaults.siteSettings.logoStyle
+        : rawSite.logoStyle || defaults.siteSettings.logoStyle;
+    const upgradedSupportEmail =
+      !rawSite.supportEmail || rawSite.supportEmail === 'support@fitarc.app'
+        ? defaults.siteSettings.supportEmail
+        : rawSite.supportEmail;
+    const upgradedAdminPass =
+      !rawSite.adminPasscode || rawSite.adminPasscode === 'FitArc@2026'
+        ? defaults.siteSettings.adminPasscode
+        : rawSite.adminPasscode;
+
+    const rawGw = rawSite.paymentGateway || {};
+    const upgradedGw = {
+      ...defaults.siteSettings.paymentGateway,
+      ...rawGw,
+      upiId: !rawGw.upiId || rawGw.upiId === 'fitarc.pay@okhdfcbank' ? defaults.siteSettings.paymentGateway.upiId : rawGw.upiId,
+      promoCode: !rawGw.promoCode || rawGw.promoCode === 'FITARC20' ? defaults.siteSettings.paymentGateway.promoCode : rawGw.promoCode,
+    };
+
     const mergedSeo = { ...defaults.seoSettings };
     if (parsed.seoSettings && typeof parsed.seoSettings === 'object') {
       Object.keys(parsed.seoSettings).forEach((k) => {
-        mergedSeo[k] = { ...(defaults.seoSettings[k] || {}), ...parsed.seoSettings[k] };
+        const storedSeo = parsed.seoSettings[k] || {};
+        const stillLegacyBrand = /fitarc/i.test(storedSeo.title || '') || /fitarc/i.test(storedSeo.ogTitle || '');
+        mergedSeo[k] = stillLegacyBrand ? (defaults.seoSettings[k] || storedSeo) : { ...(defaults.seoSettings[k] || {}), ...storedSeo };
       });
     }
 
     return {
       siteSettings: {
         ...defaults.siteSettings,
-        ...(parsed.siteSettings || {}),
+        ...rawSite,
+        brandName: upgradedBrandName,
+        logoStyle: upgradedLogoStyle,
+        supportEmail: upgradedSupportEmail,
+        adminPasscode: upgradedAdminPass,
         tagline: cleanTagline,
         announcementText: cleanAnnouncement,
         socialLinks: {
           ...defaults.siteSettings.socialLinks,
-          ...(parsed.siteSettings?.socialLinks || {}),
+          ...(rawSite.socialLinks || {}),
         },
-        paymentGateway: {
-          ...defaults.siteSettings.paymentGateway,
-          ...(parsed.siteSettings?.paymentGateway || {}),
-        },
+        paymentGateway: upgradedGw,
       },
       seoSettings: mergedSeo,
       pricing99Migrated: true,
@@ -461,7 +489,7 @@ export function AppProvider({ children, initialAuthTab = 'biometrics' }) {
   const adminLogin = (emailInput = '', passwordInput = '') => {
     const email = emailInput.trim().toLowerCase();
     const pass = passwordInput.trim();
-    const expectedPass = siteSettings?.adminPasscode || 'FitArc@2026';
+    const expectedPass = siteSettings?.adminPasscode || 'ThatsFitess@2026';
 
     const matchedAdminUser = Object.values(profilesVault || {}).find(
       (entry) =>
@@ -469,7 +497,11 @@ export function AppProvider({ children, initialAuthTab = 'biometrics' }) {
         (entry?.profile?.email || '').toLowerCase() === email
     )?.profile;
 
-    const isDefaultAdmin = email === 'admin@fitarc.elite' || email === 'admin@fitarc.com';
+    const isDefaultAdmin =
+      email === 'admin@thatsfitess.app' ||
+      email === 'admin@thatsfitess.elite' ||
+      email === 'admin@fitarc.elite' ||
+      email === 'admin@fitarc.com';
 
     if ((!isDefaultAdmin && !matchedAdminUser) || pass !== expectedPass) {
       return { ok: false, error: 'Invalid admin email or passcode.' };
@@ -477,7 +509,7 @@ export function AppProvider({ children, initialAuthTab = 'biometrics' }) {
 
     const sessionPayload = {
       email: matchedAdminUser?.email || email,
-      name: matchedAdminUser?.name || 'FitArc Super Admin',
+      name: matchedAdminUser?.name || 'ThatsFitess Super Admin',
       role: 'admin',
       loggedInAt: new Date().toISOString(),
     };
@@ -918,8 +950,8 @@ export function AppProvider({ children, initialAuthTab = 'biometrics' }) {
       const trx = {
         id: `TRX-${Math.floor(10000 + Math.random() * 89999)}`,
         userId: user.id,
-        userName: user.name || 'FitArc Athlete',
-        userEmail: user.email || user.phone || 'vault@fitarc.elite',
+        userName: user.name || 'ThatsFitess Athlete',
+        userEmail: user.email || user.phone || 'vault@thatsfitess.app',
         itemType: 'plan',
         itemId: plan.id,
         itemName: `${plan.title} (${paymentDetails.billingCycle === 'yearly' ? 'Yearly' : 'Monthly'} · ${plan.workoutLocation || 'home'})`,
@@ -1109,7 +1141,7 @@ export function AppProvider({ children, initialAuthTab = 'biometrics' }) {
       profile: {
         id: uid,
         name: newUserFields.name || 'New Athlete',
-        email: newUserFields.email || `${uid}@fitarc.elite`,
+        email: newUserFields.email || `${uid}@thatsfitess.app`,
         phone: newUserFields.phone || '',
         role: newUserFields.role || 'member',
         status: 'active',
@@ -1187,7 +1219,7 @@ export function AppProvider({ children, initialAuthTab = 'biometrics' }) {
         setupSteps: ['Adopt neutral alignment and controlled core bracing.'],
         formSteps: ['Execute smooth eccentric and concentric movement control.'],
         commonMistakes: ['Rushing tempo or sacrificing full range of motion.'],
-        proTip: exerciseObj?.proTip || 'Added via FitArc Admin Exercise Studio.',
+        proTip: exerciseObj?.proTip || 'Added via ThatsFitess Admin Exercise Studio.',
         isCustom: true,
       };
       setCustomExercises((prev) => [created, ...prev]);
@@ -1403,7 +1435,7 @@ export function AppProvider({ children, initialAuthTab = 'biometrics' }) {
           active: planObj.active !== false,
           recommendedExercises: ['yoga-mat-001', 'yoga-ball-001'],
           dailyChecklist: planObj.dailyChecklist || [
-            'Complete scheduled FitArc workout',
+            'Complete scheduled ThatsFitess workout',
             'Hit daily protein target',
             'Stay under daily sugar cap',
           ],
@@ -1498,7 +1530,7 @@ export function AppProvider({ children, initialAuthTab = 'biometrics' }) {
           trustifiedStatus: itemObj.trustifiedStatus || 'certified',
           trustifiedBadge:
             itemObj.trustifiedStatus === 'certified' ? 'Trustified™ Certified Pass' : 'Check Batch on Trustified.in',
-          labNote: itemObj.labNote || 'High-protein nutrition item managed via FitArc Admin Store.',
+          labNote: itemObj.labNote || 'High-protein nutrition item managed via ThatsFitess Admin Store.',
           highlights: itemObj.highlights || ['High Protein', 'Clean Label'],
           amazonUrl: itemObj.amazonUrl || 'https://www.amazon.in/s?k=' + encodeURIComponent(itemObj.name || 'whey protein'),
           flipkartUrl: itemObj.flipkartUrl || 'https://www.flipkart.com/search?q=' + encodeURIComponent(itemObj.name || 'whey protein'),
@@ -1530,7 +1562,7 @@ export function AppProvider({ children, initialAuthTab = 'biometrics' }) {
       id: `SUP-${Math.floor(1000 + Math.random() * 8999)}`,
       userId: user?.id || 'guest',
       userName: payload.userName || user?.name || 'Athlete Guest',
-      userEmail: payload.userEmail || user?.email || user?.phone || 'guest@fitarc.app',
+      userEmail: payload.userEmail || user?.email || user?.phone || 'guest@thatsfitess.app',
       category: payload.category || 'General Support',
       subject: payload.subject || 'Assistance Needed',
       message: payload.message || '',

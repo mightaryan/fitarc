@@ -5,11 +5,11 @@ import './index.css';
 
 // Capture Chrome/Android install prompt early so any Install App CTA can trigger it
 if (typeof window !== 'undefined') {
-  window.__fitarcInstallPrompt = null;
+  window.__thatsfitessInstallPrompt = null;
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
-    window.__fitarcInstallPrompt = e;
-    window.dispatchEvent(new CustomEvent('fitarc:pwa-installable'));
+    window.__thatsfitessInstallPrompt = e;
+    window.dispatchEvent(new CustomEvent('thatsfitess:pwa-installable'));
   });
 
   if ('serviceWorker' in navigator && import.meta.env.PROD) {

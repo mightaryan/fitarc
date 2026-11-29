@@ -425,7 +425,7 @@ export function AdminBlogModule({ onFlash }) {
                 <div className="p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-200 text-xs flex items-center gap-2">
                   <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0" />
                   <span>
-                    FitArc articles are strictly capped at {MAX_BLOG_POST_WORDS} total words for rapid beginner reading. Trim {draftWordCount - MAX_BLOG_POST_WORDS} words before saving.
+                    ThatsFitess articles are strictly capped at {MAX_BLOG_POST_WORDS} total words for rapid beginner reading. Trim {draftWordCount - MAX_BLOG_POST_WORDS} words before saving.
                   </span>
                 </div>
               )}

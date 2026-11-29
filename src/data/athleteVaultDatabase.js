@@ -88,7 +88,7 @@ export function createSeededVault() {
       profile: {
         id: 'user_alex',
         name: 'Alex Vance',
-        email: 'alex.vance@fitarc.elite',
+        email: 'alex.vance@thatsfitess.app',
         phone: '+1 415-890-2341',
         currentWeight: 78.5,
         targetWeight: 74.0,
@@ -142,7 +142,7 @@ export function createSeededVault() {
       profile: {
         id: 'user_priya',
         name: 'Priya Sharma',
-        email: 'priya.sharma@fitarc.elite',
+        email: 'priya.sharma@thatsfitess.app',
         phone: '+91 98201 44192',
         currentWeight: 58.2,
         targetWeight: 55.0,
@@ -206,7 +206,7 @@ export function createSeededVault() {
       profile: {
         id: 'user_marcus',
         name: 'Marcus Sterling',
-        email: 'marcus.sterling@fitarc.elite',
+        email: 'marcus.sterling@thatsfitess.app',
         phone: '+1 310-774-9012',
         currentWeight: 91.4,
         targetWeight: 93.0,
@@ -268,7 +268,7 @@ export function createSeededVault() {
       profile: {
         id: 'user_kenji',
         name: 'Kenji Takahashi',
-        email: 'kenji.t@fitarc.elite',
+        email: 'kenji.t@thatsfitess.app',
         phone: '+81 90-4122-8871',
         currentWeight: 69.5,
         targetWeight: 70.0,
@@ -325,7 +325,7 @@ export function createSeededVault() {
       profile: {
         id: 'user_elena',
         name: 'Elena Rostova',
-        email: 'elena.r@fitarc.elite',
+        email: 'elena.r@thatsfitess.app',
         phone: '+44 7700 900412',
         currentWeight: 62.0,
         targetWeight: 59.0,
@@ -382,7 +382,7 @@ export function createSeededVault() {
       profile: {
         id: 'user_arjun',
         name: 'Arjun Kapoor',
-        email: 'arjun.kapoor@fitarc.elite',
+        email: 'arjun.kapoor@thatsfitess.app',
         phone: '+91 98112 77304',
         currentWeight: 86.2,
         targetWeight: 77.0,
@@ -439,7 +439,7 @@ export function createSeededVault() {
       profile: {
         id: 'user_maya',
         name: 'Maya Lin',
-        email: 'maya.lin@fitarc.elite',
+        email: 'maya.lin@thatsfitess.app',
         phone: '+65 9123 4567',
         currentWeight: 54.8,
         targetWeight: 54.0,
@@ -493,7 +493,7 @@ export function createSeededVault() {
       profile: {
         id: 'user_dante',
         name: 'Dante Vance',
-        email: 'dante.v@fitarc.elite',
+        email: 'dante.v@thatsfitess.app',
         phone: '+1 212-555-0194',
         currentWeight: 96.0,
         targetWeight: 89.0,
@@ -546,7 +546,7 @@ export function createSeededVault() {
       profile: {
         id: 'user_zara',
         name: 'Zara Al-Mansoor',
-        email: 'zara.m@fitarc.elite',
+        email: 'zara.m@thatsfitess.app',
         phone: '+971 50-882-3109',
         currentWeight: 59.4,
         targetWeight: 58.0,
@@ -602,7 +602,7 @@ export function createSeededVault() {
       profile: {
         id: 'user_liam',
         name: "Liam O'Connor",
-        email: 'liam.oc@fitarc.elite',
+        email: 'liam.oc@thatsfitess.app',
         phone: '+353 87-419-2033',
         currentWeight: 82.6,
         targetWeight: 80.5,
@@ -658,7 +658,7 @@ export function createSeededVault() {
       profile: {
         id: 'user_nina',
         name: 'Nina Kowalski',
-        email: 'nina.k@fitarc.elite',
+        email: 'nina.k@thatsfitess.app',
         phone: '+48 601-234-891',
         currentWeight: 64.5,
         targetWeight: 61.5,
@@ -711,7 +711,7 @@ export function createSeededVault() {
       profile: {
         id: 'user_rohan',
         name: 'Rohan Deshmukh',
-        email: 'rohan.d@fitarc.elite',
+        email: 'rohan.d@thatsfitess.app',
         phone: '+91 98220 55108',
         currentWeight: 74.2,
         targetWeight: 72.0,

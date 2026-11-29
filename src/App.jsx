@@ -5,7 +5,7 @@ import { Navbar } from './components/layout/Navbar';
 import { MobileBottomNav } from './components/layout/MobileBottomNav';
 import { Footer } from './components/layout/Footer';
 import { HomeSection } from './components/home/HomeSection';
-import { FitArcLogo } from './components/common/FitArcLogo';
+import { ThatsFitessLogo } from './components/common/ThatsFitessLogo';
 import { useRoutePath, isAdminPathname } from './utils/routeHelper';
 import { useDocumentSeo } from './utils/useDocumentSeo';
 
@@ -106,10 +106,10 @@ function AppContent() {
       <div className="min-h-screen bg-[#08090C] text-slate-100 flex items-center justify-center p-6">
         <div className="max-w-md w-full glass-panel-glow p-8 rounded-3xl border border-amber-500/25 text-center space-y-5">
           <div className="flex justify-center">
-            <FitArcLogo
-              brandName={siteSettings?.brandName || 'FitArc'}
+            <ThatsFitessLogo
+              brandName={siteSettings?.brandName || 'ThatsFitess'}
               tagline={siteSettings?.tagline}
-              logoStyle={siteSettings?.logoStyle}
+              logoStyle={siteSettings?.logoStyle || 'flame_kinetic'}
               customLogoUrl={siteSettings?.customLogoUrl}
               showTagline
               size="lg"
@@ -166,7 +166,7 @@ function AppContent() {
               <div className="glass-panel p-8 rounded-2xl border border-white/10 text-center space-y-3 my-8">
                 <h2 className="text-lg font-bold text-white">Health Blog Temporarily Paused</h2>
                 <p className="text-xs text-slate-400">
-                  The FitArc Health Journal is currently paused by platform operations.
+                  The ThatsFitess Health Journal is currently paused by platform operations.
                 </p>
                 <button
                   type="button"

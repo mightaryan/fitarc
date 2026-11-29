@@ -1,5 +1,5 @@
 /**
- * FITARC CALISTHENICS & RELATIVE STRENGTH ARCHIVE
+ * THATSFITESS CALISTHENICS & RELATIVE STRENGTH ARCHIVE
  * Dedicated 100+ Pure Bodyweight Street Workout, Planche, Dips & Pull-ups
  * 100% Free of Gym Machinery and Weights.
  */

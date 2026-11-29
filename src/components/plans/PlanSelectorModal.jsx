@@ -65,7 +65,7 @@ export function PlanSelectorModal({ isOpen, onClose }) {
   if (!isOpen) return null;
 
   const gateway = siteSettings?.paymentGateway || {};
-  const validPromo = (gateway.promoCode || 'FITARC20').toUpperCase();
+  const validPromo = (gateway.promoCode || 'THATSFITESS20').toUpperCase();
   const discountPercent = promoApplied ? Number(gateway.promoDiscountPercent || 20) : 0;
   const monthlyPrice = Number(currentPlan?.priceINR ?? 99);
   const yearlyPrice = Number(currentPlan?.yearlyPriceINR ?? (monthlyPrice * 8));
@@ -439,7 +439,7 @@ export function PlanSelectorModal({ isOpen, onClose }) {
                 {paymentMethod === 'upi' && (
                   <input
                     type="text"
-                    placeholder={`Enter UPI ID (Pay to ${gateway.upiId || 'fitarc.pay@okhdfcbank'})`}
+                    placeholder={`Enter UPI ID (Pay to ${gateway.upiId || 'thatsfitess.pay@okhdfcbank'})`}
                     value={upiIdInput}
                     onChange={(e) => setUpiIdInput(e.target.value)}
                     className="w-full px-3.5 py-2.5 rounded-xl glass-input text-xs text-white mt-2"

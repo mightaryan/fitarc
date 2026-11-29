@@ -55,7 +55,7 @@ export function resolveExercisesByIds(ids = [], customExercises = [], disabledId
 }
 
 /**
- * Determines which FitArc Fitness sub-tab houses a given exercise for 1-click studio redirect.
+ * Determines which ThatsFitess Fitness sub-tab houses a given exercise for 1-click studio redirect.
  */
 export function getFitnessSubTabForExercise(ex) {
   if (!ex) return 'hiit_leap';

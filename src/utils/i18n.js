@@ -1,4 +1,4 @@
-// Multilingual Translation Registry for FITARC (English, Hindi, Arabic [RTL], Turkish, Russian, Spanish)
+// Multilingual Translation Registry for ThatsFitess (English, Hindi, Arabic [RTL], Turkish, Russian, Spanish)
 
 export const SUPPORTED_LANGUAGES = [
   { code: 'en', label: 'English', native: 'English', flag: '🇬🇧', dir: 'ltr' },
@@ -50,7 +50,7 @@ export const TRANSLATIONS = {
     'vault.support': 'Support',
     'vault.languageTitle': 'App Language',
     'vault.languageHint': 'Switch UI language across workouts, food tracker & support',
-    'support.title': 'FitArc Help & Support Center',
+    'support.title': 'ThatsFitess Help & Support Center',
     'support.subtitle': 'Message our coaching & billing team directly from your Vault',
     'support.category': 'Issue Category',
     'support.subject': 'Subject',
@@ -59,7 +59,7 @@ export const TRANSLATIONS = {
     'support.yourTickets': 'Your Support Tickets & Replies',
     'support.noTickets': 'No support tickets yet. Message our team anytime!',
     'footer.languageLabel': 'Language',
-    'footer.aboutLink': 'About FITARC',
+    'footer.aboutLink': 'About ThatsFitess',
     'footer.comparisonLink': 'vs HealthifyMe & Leap',
   },
   hi: {
@@ -102,7 +102,7 @@ export const TRANSLATIONS = {
     'vault.support': 'सहायता',
     'vault.languageTitle': 'ऐप भाषा',
     'vault.languageHint': 'वर्कआउट, भोजन ट्रैकर और सहायता के लिए अपनी भाषा चुनें',
-    'support.title': 'FitArc सहायता केंद्र',
+    'support.title': 'ThatsFitess सहायता केंद्र',
     'support.subtitle': 'अपनी वॉल्ट से सीधे हमारी कोचिंग व बिलिंग टीम को संदेश भेजें',
     'support.category': 'समस्या श्रेणी',
     'support.subject': 'विषय',
@@ -111,7 +111,7 @@ export const TRANSLATIONS = {
     'support.yourTickets': 'आपके सपोर्ट टिकट और उत्तर',
     'support.noTickets': 'अभी तक कोई टिकट नहीं। कभी भी संदेश भेजें!',
     'footer.languageLabel': 'भाषा',
-    'footer.aboutLink': 'FITARC के बारे में',
+    'footer.aboutLink': 'ThatsFitess के बारे में',
     'footer.comparisonLink': 'तुलना देखें',
   },
   ar: {
@@ -154,7 +154,7 @@ export const TRANSLATIONS = {
     'vault.support': 'الدعم',
     'vault.languageTitle': 'لغة التطبيق',
     'vault.languageHint': 'اختر لغتك المفضلة للتمارين والتغذية والدعم',
-    'support.title': 'مركز مساعدة ودعم FitArc',
+    'support.title': 'مركز مساعدة ودعم ThatsFitess',
     'support.subtitle': 'تواصل مع فريق التدريب والفوترة مباشرة من خزنتك',
     'support.category': 'فئة الطلب',
     'support.subject': 'الموضوع',
@@ -163,7 +163,7 @@ export const TRANSLATIONS = {
     'support.yourTickets': 'تذاكر الدعم والردود الخاصة بك',
     'support.noTickets': 'لا توجد تذاكر دعم بعد. راسلنا في أي وقت!',
     'footer.languageLabel': 'اللغة',
-    'footer.aboutLink': 'عن FITARC',
+    'footer.aboutLink': 'عن ThatsFitess',
     'footer.comparisonLink': 'مقارنة المزايا',
   },
   tr: {
@@ -206,7 +206,7 @@ export const TRANSLATIONS = {
     'vault.support': 'Destek',
     'vault.languageTitle': 'Uygulama Dili',
     'vault.languageHint': 'Antrenman, beslenme ve destek için dilinizi seçin',
-    'support.title': 'FitArc Yardım & Destek Merkezi',
+    'support.title': 'ThatsFitess Yardım & Destek Merkezi',
     'support.subtitle': 'Koçluk ve ödeme ekibimize doğrudan Kasa içinden ulaşın',
     'support.category': 'Konu Kategorisi',
     'support.subject': 'Başlık',
@@ -215,7 +215,7 @@ export const TRANSLATIONS = {
     'support.yourTickets': 'Talepleriniz ve Yanıtlar',
     'support.noTickets': 'Henüz destek talebiniz yok. İstediğiniz zaman yazın!',
     'footer.languageLabel': 'Dil',
-    'footer.aboutLink': 'FITARC Hakkında',
+    'footer.aboutLink': 'ThatsFitess Hakkında',
     'footer.comparisonLink': 'Özellik Karşılaştırması',
   },
   ru: {
@@ -258,7 +258,7 @@ export const TRANSLATIONS = {
     'vault.support': 'Поддержка',
     'vault.languageTitle': 'Язык приложения',
     'vault.languageHint': 'Выберите язык для тренировок, питания и поддержки',
-    'support.title': 'Центр помощи FitArc',
+    'support.title': 'Центр помощи ThatsFitess',
     'support.subtitle': 'Напишите команде тренеров и оплаты прямо из кабинета',
     'support.category': 'Категория обращения',
     'support.subject': 'Тема',
@@ -267,7 +267,7 @@ export const TRANSLATIONS = {
     'support.yourTickets': 'Ваши обращения и ответы',
     'support.noTickets': 'Обращений пока нет. Напишите нам в любое время!',
     'footer.languageLabel': 'Язык',
-    'footer.aboutLink': 'О FITARC',
+    'footer.aboutLink': 'О ThatsFitess',
     'footer.comparisonLink': 'Сравнение функций',
   },
   es: {
@@ -310,7 +310,7 @@ export const TRANSLATIONS = {
     'vault.support': 'Soporte',
     'vault.languageTitle': 'Idioma de la App',
     'vault.languageHint': 'Elige tu idioma preferido en entrenamientos, comida y soporte',
-    'support.title': 'Centro de Ayuda y Soporte FitArc',
+    'support.title': 'Centro de Ayuda y Soporte ThatsFitess',
     'support.subtitle': 'Contacta con nuestro equipo desde tu Bóveda',
     'support.category': 'Categoría',
     'support.subject': 'Asunto',
@@ -319,7 +319,7 @@ export const TRANSLATIONS = {
     'support.yourTickets': 'Tus Consultas y Respuestas',
     'support.noTickets': 'Aún no hay consultas. ¡Escríbenos cuando necesites!',
     'footer.languageLabel': 'Idioma',
-    'footer.aboutLink': 'Sobre FITARC',
+    'footer.aboutLink': 'Sobre ThatsFitess',
     'footer.comparisonLink': 'Comparativa',
   },
 };

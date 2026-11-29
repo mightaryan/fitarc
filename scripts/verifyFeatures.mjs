@@ -289,11 +289,20 @@ assert.ok(INITIAL_SEO_SETTINGS.blog?.title && INITIAL_SITE_SETTINGS.blogEnabled 
 
 const aboutSrc = fs.readFileSync('src/components/about/AboutSection.jsx', 'utf8');
 assert.ok(
-  aboutSrc.includes('What Problem FitArc Solves') &&
-    aboutSrc.includes('What Makes FitArc Better') &&
-    aboutSrc.includes('How FitArc Helps Beginners'),
+  aboutSrc.includes('What Problem ThatsFitess Solves') &&
+    aboutSrc.includes('What Makes {brand} Better') &&
+    aboutSrc.includes('How {brand} Helps Beginners'),
   'AboutSection must detail problems solved, differentiators, and beginner guidance'
 );
+assert.equal(INITIAL_SITE_SETTINGS.brandName, 'ThatsFitess', 'Default brandName must be ThatsFitess');
+assert.ok(
+  fs.existsSync('src/components/common/ThatsFitessLogo.jsx') &&
+    fs.existsSync('public/icons/thatsfitess-emblem.jpg') &&
+    navSrc.includes('ThatsFitessLogo'),
+  'Artistic ThatsFitessLogo, PWA emblem & refactored Navbar must exist cleanly'
+);
+const htmlSrc = fs.readFileSync('index.html', 'utf8');
+assert.ok(htmlSrc.includes('ThatsFitess') && !/fitarc/i.test(htmlSrc), 'index.html must be rebranded to ThatsFitess');
 const blogSrc = fs.readFileSync('src/components/blog/BlogSection.jsx', 'utf8');
 assert.ok(
   blogSrc.includes('setSelectedExerciseForModal') && blogSrc.includes('What Foods To Consume') && blogSrc.includes('What To Do From Home'),

@@ -1,5 +1,5 @@
 /**
- * FITARC YOGA SANCTUARY ARCHIVE
+ * THATSFITESS YOGA SANCTUARY ARCHIVE
  * Authentic Non-Gym Yoga Asanas on Non-Slip Yoga Mat & Stability Ball Decompression
  * Dedicated routines free from gym machines, barbells, or weights.
  */

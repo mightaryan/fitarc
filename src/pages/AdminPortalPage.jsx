@@ -28,7 +28,7 @@ import {
   BookOpen,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { FitArcLogo } from '../components/common/FitArcLogo';
+import { ThatsFitessLogo } from '../components/common/ThatsFitessLogo';
 import { navigateTo } from '../utils/routeHelper';
 import { useDocumentSeo } from '../utils/useDocumentSeo';
 import { AdminOverviewModule } from '../components/admin/modules/AdminOverviewModule';
@@ -119,15 +119,15 @@ export function AdminPortalPage() {
   };
 
   const handleFillDemoCredentials = () => {
-    setEmail('admin@fitarc.elite');
-    setPassword(siteSettings?.adminPasscode || 'FitArc@2026');
+    setEmail('admin@thatsfitess.app');
+    setPassword(siteSettings?.adminPasscode || 'ThatsFitess@2026');
     setLoginError('');
   };
 
   const handleExportBackup = () => {
     const payload = {
       exportedAt: new Date().toISOString(),
-      brandName: siteSettings?.brandName || 'FitArc',
+      brandName: siteSettings?.brandName || 'ThatsFitess',
       siteSettings,
       seoSettings,
       profilesVault,
@@ -143,7 +143,7 @@ export function AdminPortalPage() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `fitarc-admin-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    link.download = `thatsfitess-admin-backup-${new Date().toISOString().slice(0, 10)}.json`;
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -192,10 +192,10 @@ export function AdminPortalPage() {
         <div className="relative z-10 max-w-md w-full mx-auto my-8">
           <div className="glass-panel-glow p-7 sm:p-8 rounded-2xl border border-amber-500/20 shadow-2xl">
             <div className="flex flex-col items-center text-center mb-6">
-              <FitArcLogo
-                brandName={siteSettings?.brandName || 'FitArc'}
+              <ThatsFitessLogo
+                brandName={siteSettings?.brandName || 'ThatsFitess'}
                 tagline="Admin Operations & CRUD Studio"
-                logoStyle={siteSettings?.logoStyle || 'kinetic_arc'}
+                logoStyle={siteSettings?.logoStyle || 'flame_kinetic'}
                 customLogoUrl={siteSettings?.customLogoUrl || ''}
                 showTagline
                 size="lg"
@@ -231,7 +231,7 @@ export function AdminPortalPage() {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="admin@fitarc.elite"
+                    placeholder="admin@thatsfitess.app"
                     className="glass-input w-full pl-10 pr-3.5 py-2.5 text-sm text-white placeholder-slate-500"
                     autoComplete="username"
                   />
@@ -275,7 +275,7 @@ export function AdminPortalPage() {
 
             <div className="mt-5 pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2.5">
               <div className="text-[11px] text-slate-400">
-                Operator accounts: <span className="text-slate-200 font-semibold">admin@fitarc.elite</span>
+                Operator accounts: <span className="text-slate-200 font-semibold">admin@thatsfitess.app</span>
               </div>
               <button
                 type="button"
@@ -290,7 +290,7 @@ export function AdminPortalPage() {
         </div>
 
         <div className="relative z-10 text-center text-[11px] text-slate-500">
-          FitArc Isolated Operations Console • Frontend modules synchronize live across tabs
+          ThatsFitess Isolated Operations Console • Frontend modules synchronize live across tabs
         </div>
       </div>
     );
@@ -305,10 +305,10 @@ export function AdminPortalPage() {
       <header className="sticky top-0 z-40 border-b border-amber-500/15 bg-[#0A0C10]/95 backdrop-blur-xl">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <FitArcLogo
-              brandName={siteSettings?.brandName || 'FitArc'}
+            <ThatsFitessLogo
+              brandName={siteSettings?.brandName || 'ThatsFitess'}
               tagline="Admin Operations Console"
-              logoStyle={siteSettings?.logoStyle || 'kinetic_arc'}
+              logoStyle={siteSettings?.logoStyle || 'flame_kinetic'}
               customLogoUrl={siteSettings?.customLogoUrl || ''}
               showTagline
               size="sm"

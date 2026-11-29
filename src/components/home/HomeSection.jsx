@@ -293,7 +293,7 @@ export function HomeSection() {
               {todayFormatted}
             </span>
             <span className="hidden sm:inline-block w-1 h-1 rounded-full bg-slate-500" />
-            <span className="hidden sm:inline text-[11px] text-slate-400 font-medium">FITARC Golden Standard</span>
+            <span className="hidden sm:inline text-[11px] text-slate-400 font-medium">ThatsFitess Golden Standard</span>
           </div>
           <h1 className="text-xl sm:text-3xl font-extrabold text-white tracking-tight mt-0.5 truncate">
             {greeting}, <span className="gold-gradient-text">{user.name?.split(' ')[0] || 'Athlete'}</span>

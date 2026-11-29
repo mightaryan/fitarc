@@ -520,7 +520,7 @@ export function GuidedWorkoutPlayerModal({
               <Sparkles className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
               <div className="space-y-0.5">
                 <div className="font-bold text-amber-300">
-                  {voiceCoachEnabled ? 'Coach FitArc Voice Cue:' : 'Trainer Form Cue:'}
+                  {voiceCoachEnabled ? 'Coach ThatsFitess Voice Cue:' : 'Trainer Form Cue:'}
                 </div>
                 <p className="text-amber-100/90">
                   {coachSubtitle || currentExercise?.voiceCue || currentExercise?.proTip || 'Keep core braced and move with controlled breathing.'}

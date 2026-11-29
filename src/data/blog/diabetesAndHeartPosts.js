@@ -17,7 +17,7 @@ export const DIABETES_AND_HEART_POSTS = [
     homeChecklist: [
       'Walk briskly inside your corridor, living room, or terrace within 15 minutes of eating',
       'Break long sitting blocks every 45 minutes with 2 minutes of standing marches',
-      'Finish dinner 2.5 hours before bed and log steps inside the FitArc tracker',
+      'Finish dinner 2.5 hours before bed and log steps inside the ThatsFitess tracker',
     ],
     recommendedExerciseIds: ['hiit-low-impact-march-lunge', 'hw-full_body_hiit-002', 'yoga-mat-001'],
   },
@@ -101,7 +101,7 @@ export const DIABETES_AND_HEART_POSTS = [
     homeChecklist: [
       'Wean chai sugar down gradually by half a spoon every 5 days until palate adapts',
       'Read bottled condiment labels for high-fructose corn syrup and maltodextrin',
-      'Use FitArc Food Scan before buying packaged "healthy" malt or energy drinks',
+      'Use ThatsFitess Food Scan before buying packaged "healthy" malt or energy drinks',
     ],
     recommendedExerciseIds: ['hiit-jumping-jacks', 'hw-full_body_hiit-002', 'yoga-mat-004'],
   },
@@ -225,7 +225,7 @@ export const DIABETES_AND_HEART_POSTS = [
       'Strictly eliminate trans-fats, deep-fried namkeen, and bakery puffs',
     ],
     homeChecklist: [
-      'Track waist circumference monthly at navel level alongside weight in FitArc Vault',
+      'Track waist circumference monthly at navel level alongside weight in ThatsFitess Vault',
       'Perform 15 minutes of Beginner HIIT or alternating knee raises 4x weekly',
       'Maintain a gentle 300-400 kcal sustainable deficit without starvation',
     ],
@@ -269,7 +269,7 @@ export const DIABETES_AND_HEART_POSTS = [
     homeChecklist: [
       'Do 20 ankle circles and towel toe scrunches while sitting after showering',
       'Dry between toes thoroughly every single night and check for small blisters',
-      'Choose FitArc No-Jumping Mode during HIIT sessions to cushion knees and feet',
+      'Choose ThatsFitess No-Jumping Mode during HIIT sessions to cushion knees and feet',
     ],
     recommendedExerciseIds: ['hw-lazy_fitness-001', 'hw-lazy_fitness-002', 'yoga-mat-012'],
   },
@@ -288,7 +288,7 @@ export const DIABETES_AND_HEART_POSTS = [
       'Keep hydrating with lemon-mint water throughout tense office hours',
     ],
     homeChecklist: [
-      'Use FitArc Zen Sanctuary 4-4-4-4 Box Breathing when stress feels overwhelming',
+      'Use ThatsFitess Zen Sanctuary 4-4-4-4 Box Breathing when stress feels overwhelming',
       'Step away from news and doomscrolling for 20 minutes each afternoon',
       'Decompress tight neck and shoulders with Sphinx and Child poses',
     ],
@@ -330,7 +330,7 @@ export const DIABETES_AND_HEART_POSTS = [
       'Skip salty packaged soups and instant noodles that worsen fluid retention',
     ],
     homeChecklist: [
-      'Log +250ml water taps inside the FitArc Home Hydration tracker until reaching 2.5L+',
+      'Log +250ml water taps inside the ThatsFitess Home Hydration tracker until reaching 2.5L+',
       'Drink 1 full glass of water right upon waking before caffeine',
       'Check urine color daily; pale straw indicates steady hydration',
     ],
@@ -477,7 +477,7 @@ export const DIABETES_AND_HEART_POSTS = [
       'Adequate protein lunch with moong, curd, or eggs for joint collagen repair',
     ],
     homeChecklist: [
-      'Toggle FitArc No-Jumping Mode ON before pressing Start on 30-Min HIIT',
+      'Toggle ThatsFitess No-Jumping Mode ON before pressing Start on 30-Min HIIT',
       'Wear supportive cushioned sneakers even on living room carpets or yoga mats',
       'Move briskly enough to breathe deeper while still able to speak short phrases',
     ],
@@ -521,7 +521,7 @@ export const DIABETES_AND_HEART_POSTS = [
     homeChecklist: [
       'Favor whole minimally processed spices and sea salt over ultra-refined snacks',
       'Pair magnesium-rich dinners with slow calming restorative bridge holds',
-      'Stay steady with daily water tracking inside FitArc',
+      'Stay steady with daily water tracking inside ThatsFitess',
     ],
     recommendedExerciseIds: ['yoga-mat-010', 'yoga-mat-009', 'hw-legs_glutes-001'],
   },
@@ -579,7 +579,7 @@ export const DIABETES_AND_HEART_POSTS = [
     foodsToEat: [
       'Steady daily protein intake (1.0–1.2g per kg target body weight) from dals, paneer, curd, soy, or meat',
       'Rich rainbow micronutrients: Red carrots, spinach, tomatoes, amla, and bell peppers',
-      'Use FitArc Food Log & Meal Scan to keep balanced realistic calorie deficits',
+      'Use ThatsFitess Food Log & Meal Scan to keep balanced realistic calorie deficits',
     ],
     homeChecklist: [
       'Do bodyweight pushups, planks, and squats at least 3 days per week during weight loss',
@@ -624,7 +624,7 @@ export const DIABETES_AND_HEART_POSTS = [
       'Zero ultra-refined sodas, juices, or evening snack biscuits',
     ],
     homeChecklist: [
-      'Monday/Wednesday/Friday: 20 minutes FitArc Beginner HIIT or Home Challenge',
+      'Monday/Wednesday/Friday: 20 minutes ThatsFitess Beginner HIIT or Home Challenge',
       'Tuesday/Thursday: 15 minutes Calisthenics & Core Planks + Yoga recovery',
       'Daily anchor: 10-minute living-room stroll directly following dinner',
     ],
@@ -731,7 +731,7 @@ export const DIABETES_AND_HEART_POSTS = [
       'Zero partially hydrogenated vanaspati or repeatedly reheated street fry oil',
     ],
     homeChecklist: [
-      'Accumulate 150 minutes weekly of upbeat cardio like FitArc Beginner HIIT or step jacks',
+      'Accumulate 150 minutes weekly of upbeat cardio like ThatsFitess Beginner HIIT or step jacks',
       'Avoid passive secondhand smoke and quit tobacco completely',
       'Track steady heart-pumping movement habits every week',
     ],
@@ -794,7 +794,7 @@ export const DIABETES_AND_HEART_POSTS = [
       'Light magnesium-rich dinners with leafy greens and pumpkin seeds',
     ],
     homeChecklist: [
-      'Open FitArc Zen Sanctuary Box Breathing before bed or tense work calls',
+      'Open ThatsFitess Zen Sanctuary Box Breathing before bed or tense work calls',
       'Inhale gently through nose 4 seconds, exhale effortlessly 6 seconds for 5 minutes',
       'Pair breathwork with restful Butterfly Pose (Baddha Konasana)',
     ],
@@ -838,7 +838,7 @@ export const DIABETES_AND_HEART_POSTS = [
     homeChecklist: [
       'Swap fatty red meats or heavy cheese pizzas twice weekly with spiced tofu/paneer bowls',
       'Keep meals colorful rather than beige processed boxes',
-      'Pair diet cleanup with brisk 20-minute FitArc cardio',
+      'Pair diet cleanup with brisk 20-minute ThatsFitess cardio',
     ],
     recommendedExerciseIds: ['hiit-skater-bounds', 'cali-010', 'hw-legs_glutes-003'],
   },
@@ -920,7 +920,7 @@ export const DIABETES_AND_HEART_POSTS = [
       'Unsalted roasted peanuts or spiced makhana instead of salty mixtures',
     ],
     homeChecklist: [
-      'Scan nutrition labels via FitArc Food Scanner—aim under 140mg sodium per serving',
+      'Scan nutrition labels via ThatsFitess Food Scanner—aim under 140mg sodium per serving',
       'Rinse canned chickpeas or sweet corn under cold running tap water cleanly',
       'Keep heart pumping lightly through daily beginner full-body routines',
     ],
@@ -1027,7 +1027,7 @@ export const DIABETES_AND_HEART_POSTS = [
     homeChecklist: [
       'Place two fingertips softly on wrist pulse for 30 seconds x 2 before standing up',
       'If resting pulse jumps +8 BPM unexpectedly, swap intense HIIT for gentle Yoga Mat mobility',
-      'Log weekly fitness consistency inside FitArc dashboard',
+      'Log weekly fitness consistency inside ThatsFitess dashboard',
     ],
     recommendedExerciseIds: ['yoga-mat-008', 'yoga-mat-012', 'hiit-low-impact-march-lunge'],
   },
@@ -1089,8 +1089,8 @@ export const DIABETES_AND_HEART_POSTS = [
     ],
     homeChecklist: [
       'Measure waist every 30 days first thing morning after exhaling gently',
-      'Log progress accurately inside FitArc Vault Body Fat & BMI panel',
-      'Stick to FitArc 30-Day Core & Belly Fat Home routines',
+      'Log progress accurately inside ThatsFitess Vault Body Fat & BMI panel',
+      'Stick to ThatsFitess 30-Day Core & Belly Fat Home routines',
     ],
     recommendedExerciseIds: ['hw-belly_fat-015', 'hw-belly_fat-005', 'hiit-plank-twist'],
   },
@@ -1152,7 +1152,7 @@ export const DIABETES_AND_HEART_POSTS = [
     ],
     homeChecklist: [
       'Walk calmly around your room 2 minutes right after completing high-knee rounds',
-      'Follow immediately with FitArc Cobra-to-Child cooldown movement',
+      'Follow immediately with ThatsFitess Cobra-to-Child cooldown movement',
       'Never jump into scorching hot showers right while heart rate stays elevated',
     ],
     recommendedExerciseIds: ['hiit-cooldown-cobra-child', 'yoga-mat-008', 'yoga-mat-012'],
@@ -1174,7 +1174,7 @@ export const DIABETES_AND_HEART_POSTS = [
     homeChecklist: [
       'Hit 4–5 colorful servings across fruits and non-starchy veggies daily',
       'Use spices—cumin, turmeric, coriander, lemon—generously to satisfy taste with less salt',
-      'Stay active 30 minutes daily with FitArc beginner fitness tracks',
+      'Stay active 30 minutes daily with ThatsFitess beginner fitness tracks',
     ],
     recommendedExerciseIds: ['hiit-low-impact-march-lunge', 'yoga-mat-001', 'hw-full_body_hiit-002'],
   },
@@ -1237,7 +1237,7 @@ export const DIABETES_AND_HEART_POSTS = [
     homeChecklist: [
       'Set quiet 45-minute phone chimes to stand, stretch chest, and walk 100 steps',
       'Take voice calls pacing slowly around the room rather than lounging flat',
-      'Add FitArc 5-minute evening core stretches after shutting laptop',
+      'Add ThatsFitess 5-minute evening core stretches after shutting laptop',
     ],
     recommendedExerciseIds: ['hiit-step-out-jacks', 'hw-back_posture-001', 'yoga-mat-001'],
   },
@@ -1249,7 +1249,7 @@ export const DIABETES_AND_HEART_POSTS = [
     summary: 'Combine daily fiber, strict sodium restraint, gentle breathing, and 150 weekly movement minutes cleanly from home.',
     readTimeMin: 2,
     tags: ['Weekly Heart Plan', 'Cardio', 'Checklist'],
-    body: 'Supporting heart longevity comes down to boring, repeatable basics rather than extreme cleanses. Combining potassium-rich produce, soluble oat/dal fiber, joyful aerobic heart beats, and calm vagus recovery lowers systolic pressure and refreshes blood lipids steadily over 12 weeks.\n\nCelebrate completing each clean week inside your FitArc logs.',
+    body: 'Supporting heart longevity comes down to boring, repeatable basics rather than extreme cleanses. Combining potassium-rich produce, soluble oat/dal fiber, joyful aerobic heart beats, and calm vagus recovery lowers systolic pressure and refreshes blood lipids steadily over 12 weeks.\n\nCelebrate completing each clean week inside your ThatsFitess logs.',
     foodsToEat: [
       'Morning bowl of rolled oats + ground flax + 4 walnut halves',
       'Two daily servings of cooked fibrous greens paired with legumes cleanly',

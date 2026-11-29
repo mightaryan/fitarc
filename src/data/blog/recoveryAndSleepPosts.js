@@ -38,7 +38,7 @@ export const RECOVERY_AND_SLEEP_POSTS = [
     homeChecklist: [
       'Elevate smartphones upward cheerfully closer toward neutral eye heights rather than dropping chins down',
       'Perform 10 calm sliding Horizontal Chin Retractions ("slide back gently without tipping chin down") hourly',
-      'Hold FitArc One Arm Against Wall stretch 40 seconds each chest side daily',
+      'Hold ThatsFitess One Arm Against Wall stretch 40 seconds each chest side daily',
     ],
     recommendedExerciseIds: ['hw-back_posture-001', 'yoga-mat-004', 'yoga-mat-005'],
   },
@@ -122,7 +122,7 @@ export const RECOVERY_AND_SLEEP_POSTS = [
     homeChecklist: [
       'Before swinging ankles out of beds morning: pump feet softly upward/downward 15 slow circles cleanly!',
       'Slip straight inside cushioned supportive indoor ergonomic sandals—avoid barefoot hard concrete floors all day!',
-      'Switch strictly into FitArc No-Jumping Mode softly while heels recover cleanly!',
+      'Switch strictly into ThatsFitess No-Jumping Mode softly while heels recover cleanly!',
     ],
     recommendedExerciseIds: ['hiit-low-impact-march-lunge', 'yoga-mat-012', 'hw-lazy_fitness-001'],
   },
@@ -206,7 +206,7 @@ export const RECOVERY_AND_SLEEP_POSTS = [
     homeChecklist: [
       'Guard fixed regular sleepytime and wake-up alarms strictly +/- 30 mins even across fun weekends cleanly!',
       'Reserve cool bedrooms solely for quiet rest cleanly—not tense spreadsheets or thrilling late debates!',
-      'Check soothing rest consistency cleanly inside FitArc Sleep hours daily telemetry!',
+      'Check soothing rest consistency cleanly inside ThatsFitess Sleep hours daily telemetry!',
     ],
     recommendedExerciseIds: ['yoga-mat-008', 'yoga-mat-006', 'yoga-mat-010'],
   },
@@ -225,7 +225,7 @@ export const RECOVERY_AND_SLEEP_POSTS = [
       'Avoid ultra-sugary stiff inflammatory foods',
     ],
     homeChecklist: [
-      'Explore FitArc Zen Yoga Sanctuary gently enjoying 58 clear slow beginner mat routines!',
+      'Explore ThatsFitess Zen Yoga Sanctuary gently enjoying 58 clear slow beginner mat routines!',
       'Bend knees softly comfortably inside Forward Folds keeping soothing long neutral flat spines safely',
       'Measure joyful breathing ease steadily—not acrobatic pretzel photo angles cleanly!',
     ],
@@ -309,8 +309,8 @@ export const RECOVERY_AND_SLEEP_POSTS = [
       'Hydrate thoroughly nurturing delicate synovial smooth linings cleanly',
     ],
     homeChecklist: [
-      'Toggle FitArc No-Jumping Mode ON permanently protecting gentle cartilage from hard landings cleanly!',
-      'Train strong protective outer hip muscles comfortably lying down inside FitArc Lazy Fitness tracks cleanly',
+      'Toggle ThatsFitess No-Jumping Mode ON permanently protecting gentle cartilage from hard landings cleanly!',
+      'Train strong protective outer hip muscles comfortably lying down inside ThatsFitess Lazy Fitness tracks cleanly',
       'Skip deep heavy full jumping squats or stairs during angry warm swollen flare afternoons safely',
     ],
     recommendedExerciseIds: ['hw-lazy_fitness-001', 'hw-lazy_fitness-002', 'yoga-mat-010'],
@@ -351,7 +351,7 @@ export const RECOVERY_AND_SLEEP_POSTS = [
       'Moderate spicy late snacks preventing subtle chest acid heartburn mimicking stress tension',
     ],
     homeChecklist: [
-      'Open FitArc Zen Sanctuary clicking guided 4-4-4-4 Box Breathing session cleanly every workday afternoon!',
+      'Open ThatsFitess Zen Sanctuary clicking guided 4-4-4-4 Box Breathing session cleanly every workday afternoon!',
       'Drop tight resting shoulders consciously softly down three inches whenever checking phone times',
       'Finish tough mental spreadsheets resting softly across soothing Child & Sphinx lifts cleanly',
     ],
@@ -416,7 +416,7 @@ export const RECOVERY_AND_SLEEP_POSTS = [
     homeChecklist: [
       'Adjust wooden chair heights keeping typing forearms smoothly parallel rather than hinging tilted wrists aggressively upward cleanly',
       'Pause hourly opening wide spread stars & soft gentle prayer-hand drops relaxing tired forearm strings neatly cleanly',
-      'Use comfortable forearm Knee Planks inside FitArc instead of sharp heavy painful palm bending cleanly!',
+      'Use comfortable forearm Knee Planks inside ThatsFitess instead of sharp heavy painful palm bending cleanly!',
     ],
     recommendedExerciseIds: ['cali-007', 'hw-back_posture-001', 'yoga-mat-005'],
   },
@@ -435,7 +435,7 @@ export const RECOVERY_AND_SLEEP_POSTS = [
       'Keep hydration steady reducing thick sticky nighttime mucus cleanly',
     ],
     homeChecklist: [
-      'Keep comfortable quiet closed-lip gentle nasal inhales steadily throughout daily walking & calm FitArc Yoga sets!',
+      'Keep comfortable quiet closed-lip gentle nasal inhales steadily throughout daily walking & calm ThatsFitess Yoga sets!',
       'Wash sleepy noses softly using doctor-safe sterile saline spray ahead of beds if mild seasonal allergies flare',
       'Seek calm ENT sleep consultation directly whenever blocked crooked septum anatomy blocks noses perpetually',
     ],
@@ -457,7 +457,7 @@ export const RECOVERY_AND_SLEEP_POSTS = [
     ],
     homeChecklist: [
       'Before rising off beds cleanly: spend 60 peaceful seconds flexing ankles, sliding knees gently left-right, and sitting up paused!',
-      'Hold steady sturdy chairs initially learning beginner FitArc Potty Squats & Floor Bridges safely',
+      'Hold steady sturdy chairs initially learning beginner ThatsFitess Potty Squats & Floor Bridges safely',
       'Keep floors warmly lit & completely clear of bunched sliding loose throw rugs throughout home corridors!',
     ],
     recommendedExerciseIds: ['hw-lazy_fitness-001', 'yoga-mat-010', 'cali-010'],
@@ -605,7 +605,7 @@ export const RECOVERY_AND_SLEEP_POSTS = [
     homeChecklist: [
       'Set playful phone "Wind-Down Chime" gently 45 minutes prior to ideal sleeping targets—wrap dishes, dim lights cleanly!',
       'Step softly away from stressful endless work chatter after sunset cleanly preserving family calm!',
-      'Watch daytime FitArc workout sharpness surge vibrantly alongside extra consistent sleep hours!',
+      'Watch daytime ThatsFitess workout sharpness surge vibrantly alongside extra consistent sleep hours!',
     ],
     recommendedExerciseIds: ['yoga-mat-008', 'yoga-mat-012', 'hiit-low-impact-march-lunge'],
   },

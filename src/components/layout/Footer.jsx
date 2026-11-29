@@ -1,7 +1,7 @@
 import React from 'react';
 import { Globe } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
-import { FitArcLogo } from '../common/FitArcLogo';
+import { ThatsFitessLogo } from '../common/ThatsFitessLogo';
 import { SUPPORTED_LANGUAGES } from '../../utils/i18n';
 
 export function Footer() {
@@ -42,10 +42,10 @@ export function Footer() {
             onClick={() => navigateAndScrollTop('home')}
             className="cursor-pointer inline-flex flex-col gap-1.5 self-start"
           >
-            <FitArcLogo
-              brandName={siteSettings?.brandName || 'FITARC'}
+            <ThatsFitessLogo
+              brandName={siteSettings?.brandName || 'ThatsFitess'}
               tagline={siteSettings?.tagline || 'AI Fitness · 30m HIIT · Verified Nutrition'}
-              logoStyle={siteSettings?.logoStyle || 'kinetic_arc'}
+              logoStyle={siteSettings?.logoStyle || 'flame_kinetic'}
               customLogoUrl={siteSettings?.customLogoUrl || ''}
               size="sm"
             />
@@ -168,7 +168,7 @@ export function Footer() {
         {/* Bottom Copyright, About Links & Desktop Language Switcher Row */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-500">
           <p className="text-center sm:text-left">
-            © {new Date().getFullYear()} {siteSettings?.brandName || 'FITARC'}
+            © {new Date().getFullYear()} {siteSettings?.brandName || 'ThatsFitess'}
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3.5">
@@ -195,7 +195,7 @@ export function Footer() {
               onClick={() => navigateAndScrollTop('about')}
               className="text-amber-400 hover:text-amber-300 font-semibold hover:underline"
             >
-              {t?.('footer.aboutLink') || `About ${siteSettings?.brandName || 'FITARC'}`}
+              {t?.('footer.aboutLink') || `About ${siteSettings?.brandName || 'ThatsFitess'}`}
             </button>
             <span className="text-slate-700">·</span>
             <button

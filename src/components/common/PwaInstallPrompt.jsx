@@ -10,12 +10,14 @@ import {
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 
-const PWA_INSTALLED_KEY = 'FITARC_PWA_INSTALLED';
+const PWA_INSTALLED_KEY = 'THATSFITESS_PWA_INSTALLED';
 
 function detectIsAppInstalled() {
   if (typeof window === 'undefined') return false;
   try {
-    if (localStorage.getItem(PWA_INSTALLED_KEY) === '1') return true;
+    if (localStorage.getItem(PWA_INSTALLED_KEY) === '1' || localStorage.getItem('FITARC_PWA_INSTALLED') === '1') {
+      return true;
+    }
     const standalone =
       window.matchMedia('(display-mode: standalone)').matches ||
       window.matchMedia('(display-mode: fullscreen)').matches ||
@@ -29,7 +31,7 @@ function detectIsAppInstalled() {
 
 function usePwaInstall() {
   const [deferredPrompt, setDeferredPrompt] = useState(() =>
-    typeof window !== 'undefined' ? window.__fitarcInstallPrompt || null : null
+    typeof window !== 'undefined' ? window.__thatsfitessInstallPrompt || null : null
   );
   const [isInstalled, setIsInstalled] = useState(() => detectIsAppInstalled());
   const [platform, setPlatform] = useState('desktop');
@@ -42,10 +44,10 @@ function usePwaInstall() {
     setPlatform(isIOS ? 'ios' : isAndroid ? 'android' : 'desktop');
     setIsInstalled(detectIsAppInstalled());
 
-    const handleReady = () => setDeferredPrompt(window.__fitarcInstallPrompt || null);
+    const handleReady = () => setDeferredPrompt(window.__thatsfitessInstallPrompt || null);
     const handleBeforeInstall = (e) => {
       e.preventDefault();
-      window.__fitarcInstallPrompt = e;
+      window.__thatsfitessInstallPrompt = e;
       setDeferredPrompt(e);
     };
     const handleInstalled = () => {
@@ -53,22 +55,22 @@ function usePwaInstall() {
         localStorage.setItem(PWA_INSTALLED_KEY, '1');
       } catch (e) {}
       setIsInstalled(true);
-      window.__fitarcInstallPrompt = null;
+      window.__thatsfitessInstallPrompt = null;
       setDeferredPrompt(null);
     };
 
-    window.addEventListener('fitarc:pwa-installable', handleReady);
+    window.addEventListener('thatsfitess:pwa-installable', handleReady);
     window.addEventListener('beforeinstallprompt', handleBeforeInstall);
     window.addEventListener('appinstalled', handleInstalled);
     return () => {
-      window.removeEventListener('fitarc:pwa-installable', handleReady);
+      window.removeEventListener('thatsfitess:pwa-installable', handleReady);
       window.removeEventListener('beforeinstallprompt', handleBeforeInstall);
       window.removeEventListener('appinstalled', handleInstalled);
     };
   }, []);
 
   const triggerInstall = async () => {
-    const promptEvt = deferredPrompt || (typeof window !== 'undefined' ? window.__fitarcInstallPrompt : null);
+    const promptEvt = deferredPrompt || (typeof window !== 'undefined' ? window.__thatsfitessInstallPrompt : null);
     if (!promptEvt) return { outcome: 'manual' };
     try {
       await promptEvt.prompt();
@@ -78,7 +80,7 @@ function usePwaInstall() {
           localStorage.setItem(PWA_INSTALLED_KEY, '1');
         } catch (e) {}
         setIsInstalled(true);
-        window.__fitarcInstallPrompt = null;
+        window.__thatsfitessInstallPrompt = null;
         setDeferredPrompt(null);
       }
       return choice;
@@ -105,7 +107,7 @@ export function PwaInstallPrompt({ compact = false }) {
   // Strictly visible ONLY to users who have NOT installed this app yet
   if (isInstalled || siteSettings?.pwaInstallEnabled === false) return null;
 
-  const appName = siteSettings?.brandName || 'FITARC';
+  const appName = siteSettings?.brandName || 'ThatsFitess';
 
   const handleInstallClick = async () => {
     if (deferredPrompt) {

@@ -476,7 +476,7 @@ export function AuthModal({ isOpen, onClose }) {
       subject: supportSubject.trim(),
       message: supportMessage.trim(),
       userName: user?.name || 'Athlete Guest',
-      userEmail: user?.email || user?.phone || 'guest@fitarc.app',
+      userEmail: user?.email || user?.phone || 'guest@thatsfitess.app',
     });
     setSupportSubject('');
     setSupportMessage('');
@@ -1630,7 +1630,7 @@ export function AuthModal({ isOpen, onClose }) {
                         <div className="min-w-0">
                           <div className="flex items-center gap-2 flex-wrap">
                             <h3 className="text-base sm:text-lg font-black text-white truncate">
-                              {user.name || 'FitArc Athlete'}
+                              {user.name || 'ThatsFitess Athlete'}
                             </h3>
                             <span className="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 uppercase">
                               Signed In
@@ -1970,10 +1970,10 @@ export function AuthModal({ isOpen, onClose }) {
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400 block">
-                      {siteSettings?.brandName || 'FITARC'} Concierge
+                      {siteSettings?.brandName || 'ThatsFitess'} Concierge
                     </span>
                     <h3 className="text-base sm:text-lg font-black text-white mt-0.5">
-                      {t?.('support.title') || 'FitArc Help & Support Center'}
+                      {t?.('support.title') || 'ThatsFitess Help & Support Center'}
                     </h3>
                     <p className="text-xs text-slate-300 mt-0.5">
                       {t?.('support.subtitle') || 'Message our coaching & billing team directly from your Vault'}
@@ -1986,7 +1986,7 @@ export function AuthModal({ isOpen, onClose }) {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 text-[11px]">
                   <div className="p-2.5 rounded-xl bg-black/50 border border-white/10 flex items-center gap-2">
                     <Mail className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                    <span className="text-slate-200 truncate">{siteSettings?.supportEmail || 'support@fitarc.app'}</span>
+                    <span className="text-slate-200 truncate">{siteSettings?.supportEmail || 'support@thatsfitess.app'}</span>
                   </div>
                   <div className="p-2.5 rounded-xl bg-black/50 border border-white/10 flex items-center gap-2">
                     <Phone className="w-3.5 h-3.5 text-emerald-400 shrink-0" />

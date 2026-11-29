@@ -39,7 +39,7 @@ export function AdminSeoModule({ onFlash }) {
   };
 
   const handleApplyBestPracticeBoost = () => {
-    const brand = siteSettings?.brandName || 'FITARC';
+    const brand = siteSettings?.brandName || 'ThatsFitess';
     const def = INITIAL_SEO_SETTINGS[selectedPage] || {};
     adminUpdateSeoSettings(selectedPage, {
       title: `${def.title?.split('|')[0]?.trim() || def.pageLabel} | ${brand}`,
@@ -243,7 +243,7 @@ export function AdminSeoModule({ onFlash }) {
             </span>
             <div className="p-4 rounded-2xl bg-[#161922] border border-white/10 space-y-1.5">
               <div className="text-[11px] text-slate-400 font-mono">
-                https://fitarc.app{currentSeo.canonicalPath || '/'}
+                https://thatsfitess.app{currentSeo.canonicalPath || '/'}
               </div>
               <div className="text-base font-bold text-sky-400 leading-snug">
                 {currentSeo.title || 'Page Title'}
@@ -267,7 +267,7 @@ export function AdminSeoModule({ onFlash }) {
               />
               <div className="min-w-0">
                 <div className="text-[10px] uppercase tracking-wider text-slate-500 font-bold">
-                  {siteSettings?.brandName || 'FITARC'} · {currentSeo.robots}
+                  {siteSettings?.brandName || 'ThatsFitess'} · {currentSeo.robots}
                 </div>
                 <div className="text-xs font-bold text-white truncate">
                   {currentSeo.ogTitle || currentSeo.title}
@@ -290,7 +290,7 @@ export function AdminSeoModule({ onFlash }) {
     '@context': 'https://schema.org',
     '@type': currentSeo.schemaType || 'WebPage',
     name: currentSeo.ogTitle || currentSeo.title,
-    url: `https://fitarc.app${currentSeo.canonicalPath || '/'}`,
+    url: `https://thatsfitess.app${currentSeo.canonicalPath || '/'}`,
     offers: { '@type': 'Offer', price: '99', priceCurrency: 'INR' },
   },
   null,
